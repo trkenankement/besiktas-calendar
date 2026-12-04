@@ -436,20 +436,17 @@ DESCRIPTION:Basketbol · EuroLeague · 19. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:7faaf10bcc487091f80febe8@besiktas-calendar
-DTSTAMP:20261121T020651Z
-LAST-MODIFIED:20261121T020651Z
-SEQUENCE:1
+DTSTAMP:20261204T103735Z
+LAST-MODIFIED:20261204T103735Z
+SEQUENCE:2
 SUMMARY:Beşiktaş Fuzul - Biotekno Körfez Basket
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
-DTSTART;VALUE=DATE:20261226
-DTEND;VALUE=DATE:20261227
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
+DTSTART:20261226T150000Z
+DTEND:20261226T170000Z
+STATUS:CONFIRMED
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 13. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:ba4a38e65ad81d0e94e82817@besiktas-calendar
