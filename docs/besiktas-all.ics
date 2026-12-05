@@ -629,15 +629,17 @@ DESCRIPTION:Futbol · Trendyol Süper Lig · 13. Hafta\nSonuç: 1-1\nKaynak
 END:VEVENT
 BEGIN:VEVENT
 UID:eccc8b7353fce9f005dde446@besiktas-calendar
-DTSTAMP:20261109T004512Z
+DTSTAMP:20261205T025251Z
+LAST-MODIFIED:20261205T025251Z
+SEQUENCE:1
 SUMMARY:Beşiktaş - Panathinaikos
 CATEGORIES:Beşiktaş,Basketbol,EuroLeague
 DTSTART:20261204T170000Z
 DTEND:20261204T190000Z
 STATUS:CONFIRMED
 LOCATION:Turkcell Basketball Development Center
-DESCRIPTION:Basketbol · EuroLeague · 15. Hafta\nKaynak: EuroLeague Basket
- ball
+DESCRIPTION:Basketbol · EuroLeague · 15. Hafta\nSonuç: 72-84\nKaynak: Eu
+ roLeague Basketball
 END:VEVENT
 BEGIN:VEVENT
 UID:ae6cf4535944aec8963efee7@besiktas-calendar
@@ -808,20 +810,17 @@ DESCRIPTION:Basketbol · EuroLeague · 20. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:d0ca0bc95cad4f2154d379de@besiktas-calendar
-DTSTAMP:20261121T020651Z
-LAST-MODIFIED:20261121T020651Z
-SEQUENCE:1
+DTSTAMP:20261205T025251Z
+LAST-MODIFIED:20261205T025251Z
+SEQUENCE:2
 SUMMARY:Aliağa Petkim Spor - Beşiktaş Fuzul
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
-DTSTART;VALUE=DATE:20270102
-DTEND;VALUE=DATE:20270103
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
+DTSTART:20270103T100000Z
+DTEND:20270103T120000Z
+STATUS:CONFIRMED
 LOCATION:Enka Spor Salonu\, İzmir
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 14. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:0c7656f69d592509b0e940d1@besiktas-calendar
@@ -837,20 +836,17 @@ DESCRIPTION:Basketbol · EuroLeague · 21. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:983e77207aff5c6068c09edc@besiktas-calendar
-DTSTAMP:20261121T020651Z
-LAST-MODIFIED:20261121T020651Z
-SEQUENCE:1
+DTSTAMP:20261205T025251Z
+LAST-MODIFIED:20261205T025251Z
+SEQUENCE:2
 SUMMARY:Beşiktaş Fuzul - Tofaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
-DTSTART;VALUE=DATE:20270109
-DTEND;VALUE=DATE:20270110
-STATUS:TENTATIVE
-TRANSP:TRANSPARENT
+DTSTART:20270109T123000Z
+DTEND:20270109T143000Z
+STATUS:CONFIRMED
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 15. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:3000274e78ce4f0b2868866b@besiktas-calendar
