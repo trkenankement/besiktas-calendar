@@ -9,7 +9,8 @@ description = "Beşiktaş erkek futbol ve basketbol maçlarını ICS takvim akı
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "requests>=2.32,<3",
+    "requests>=2.33,<3",
+    "urllib3>=2.8,<3",
     "beautifulsoup4>=4.12,<5",
 ]
 

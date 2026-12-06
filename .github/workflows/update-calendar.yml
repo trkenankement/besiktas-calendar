@@ -28,6 +28,7 @@ concurrency:
 # commit numarasını bulup buradaki numarayı ve yorumu değiştirin.
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     # ubuntu-latest 19 Ekim 2026'da Ubuntu 26'ya geçecek; günlük iş doğrulanmış imajda kalsın.
     runs-on: ubuntu-24.04
     timeout-minutes: 35
