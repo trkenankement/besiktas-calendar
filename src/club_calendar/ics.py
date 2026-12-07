@@ -8,7 +8,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from .club import Club
-from .models import MATCH_DURATION, SOURCE_LABELS, SPORT_LABELS, Match
+from .models import MATCH_DURATION, SOURCE_LABELS, SPORT_LABELS, TURKEY_TZ, Match
 
 TIMEZONE_ID = "Europe/Istanbul"
 CRLF = "\r\n"
@@ -164,11 +164,34 @@ def _previous_events(text: str) -> dict[str, list[str]]:
     return events
 
 
+def _fixture_identity(event: list[str]) -> tuple[str | None, ...]:
+    """Match identity beyond UID, including the published kickoff and its precision."""
+    return tuple(
+        _property(event, name)
+        for name in ("UID", "SUMMARY", "CATEGORIES", "DTSTART", "DTSTART;VALUE=DATE", "DTEND", "DTEND;VALUE=DATE")
+    )
+
+
+def _preserve_completed_venue(match: Match, now: datetime, candidate: list[str], old: list[str]) -> None:
+    """Keep a known LOCATION for the same completed fixture when the source omits it."""
+    if not match.result or match.venue:
+        return
+    finished = (
+        match.start + MATCH_DURATION[match.sport] <= now
+        if match.time_confirmed else match.day < now.astimezone(TURKEY_TZ).date()
+    )
+    venue = _property(old, "LOCATION")
+    if finished and venue and venue.strip() and _fixture_identity(candidate) == _fixture_identity(old):
+        # Previous output is already RFC 5545 TEXT-escaped; keep it verbatim.
+        candidate.insert(-2, f"LOCATION:{venue}")
+
+
 def render_calendar(
     matches: Iterable[Match], name: str, description: str, club: Club, *,
     stamp: datetime | None = None, previous: str | None = None,
 ) -> str:
-    stamp_text = _utc(stamp or datetime.now(UTC))
+    now = stamp or datetime.now(UTC)
+    stamp_text = _utc(now)
     old_events = _previous_events(previous) if previous is not None else {}
     lines = [
         "BEGIN:VCALENDAR",
@@ -191,9 +214,11 @@ def render_calendar(
         seen.add(uid)
         candidate = event_lines(match, stamp_text, club)
         old = old_events.get(uid)
-        if old is not None and _event_content(old) == _event_content(candidate):
-            lines += old
-            continue
+        if old is not None:
+            _preserve_completed_venue(match, now, candidate, old)
+            if _event_content(old) == _event_content(candidate):
+                lines += old
+                continue
         sequence = int(_property(old, "SEQUENCE") or "0") + 1 if old else 0
         if sequence > 2147483647:
             raise ValueError(f"SEQUENCE overflow: {uid}")

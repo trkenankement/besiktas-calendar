@@ -27,6 +27,7 @@ def fixture_json(name: str) -> Any:
 class FakeResponse:
     def __init__(self, payload: Any) -> None:
         self._payload = payload
+        self.status_code = 200
         self.encoding: str | None = None
         self._content = b""
 
@@ -61,7 +62,7 @@ class FakeSession:
         self.route = route
         self.requests: list[tuple[str, dict[str, Any]]] = []
 
-    def get(self, url: str, params: dict[str, Any] | None = None, timeout: Any = None, headers: Any = None, stream: bool = False) -> FakeResponse:
+    def get(self, url: str, params: dict[str, Any] | None = None, timeout: Any = None, headers: Any = None, stream: bool = False, allow_redirects: bool = True) -> FakeResponse:
         params = dict(params or {})
         self.requests.append((url, params))
         payload = self.route(url, params)

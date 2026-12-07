@@ -155,12 +155,15 @@ DESCRIPTION:Futbol · UEFA Avrupa Ligi · Lig Aşaması 1. Hafta\nSonuç: 4
 END:VEVENT
 BEGIN:VEVENT
 UID:55582dc6846100811ef196c4@besiktas-calendar
-DTSTAMP:20261109T004512Z
+DTSTAMP:20261207T051232Z
+LAST-MODIFIED:20261207T051232Z
+SEQUENCE:1
 SUMMARY:Amed Sportif Faaliyetler - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20260920T170000Z
 DTEND:20260920T191500Z
 STATUS:CONFIRMED
+LOCATION:Diyarbakır Stadyumu\, Diyarbakır
 DESCRIPTION:Futbol · Trendyol Süper Lig · 6. Hafta\nSonuç: 3-2\nKaynak:
   TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pa
  geId=29&macId=317832
@@ -272,12 +275,15 @@ DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 3. Hafta
 END:VEVENT
 BEGIN:VEVENT
 UID:da422377c6f5549e9ba84c43@besiktas-calendar
-DTSTAMP:20261109T004512Z
+DTSTAMP:20261207T051232Z
+LAST-MODIFIED:20261207T051232Z
+SEQUENCE:1
 SUMMARY:Beşiktaş - Kocaelispor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261011T160000Z
 DTEND:20261011T181500Z
 STATUS:CONFIRMED
+LOCATION:Beşiktaş Park\, İstanbul
 DESCRIPTION:Futbol · Trendyol Süper Lig · 7. Hafta\nSonuç: 2-1\nKaynak:
   TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pa
  geId=29&macId=317845
@@ -335,12 +341,15 @@ DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 4. Hafta
 END:VEVENT
 BEGIN:VEVENT
 UID:edf054283518f019a23789d5@besiktas-calendar
-DTSTAMP:20261109T004512Z
+DTSTAMP:20261207T051232Z
+LAST-MODIFIED:20261207T051232Z
+SEQUENCE:1
 SUMMARY:Trabzonspor - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261019T170000Z
 DTEND:20261019T191500Z
 STATUS:CONFIRMED
+LOCATION:Papara Park\, Trabzon
 DESCRIPTION:Futbol · Trendyol Süper Lig · 8. Hafta\nSonuç: 2-0\nKaynak:
   TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pa
  geId=29&macId=317847
@@ -386,12 +395,15 @@ DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 5. Hafta
 END:VEVENT
 BEGIN:VEVENT
 UID:6490c1b44efec6a4c68e0124@besiktas-calendar
-DTSTAMP:20261109T004512Z
+DTSTAMP:20261207T051232Z
+LAST-MODIFIED:20261207T051232Z
+SEQUENCE:1
 SUMMARY:Beşiktaş - İstanbul Başakşehir FK
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261026T160000Z
 DTEND:20261026T181500Z
 STATUS:CONFIRMED
+LOCATION:Beşiktaş Park\, İstanbul
 DESCRIPTION:Futbol · Trendyol Süper Lig · 9. Hafta\nSonuç: 2-0\nKaynak:
   TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pa
  geId=29&macId=317863
@@ -473,12 +485,15 @@ DESCRIPTION:Basketbol · EuroLeague · 10. Hafta\nSonuç: 67-83\nKaynak: Eu
 END:VEVENT
 BEGIN:VEVENT
 UID:6e776253a814db9f3dc621d9@besiktas-calendar
-DTSTAMP:20261109T004512Z
+DTSTAMP:20261207T051232Z
+LAST-MODIFIED:20261207T051232Z
+SEQUENCE:1
 SUMMARY:Beşiktaş - Gençlerbirliği
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261108T180000Z
 DTEND:20261108T201500Z
 STATUS:CONFIRMED
+LOCATION:Beşiktaş Park\, İstanbul
 DESCRIPTION:Futbol · Trendyol Süper Lig · 11. Hafta\nSonuç: 3-0\nKaynak
  : TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?p
  ageId=29&macId=317881
@@ -557,14 +572,15 @@ DESCRIPTION:Basketbol · EuroLeague · 13. Hafta\nSonuç: 91-87\nKaynak: Eu
 END:VEVENT
 BEGIN:VEVENT
 UID:1635159b73df39219e15767e@besiktas-calendar
-DTSTAMP:20261123T013359Z
-LAST-MODIFIED:20261123T013359Z
-SEQUENCE:1
+DTSTAMP:20261207T051232Z
+LAST-MODIFIED:20261207T051232Z
+SEQUENCE:2
 SUMMARY:Tümosan Konyaspor - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261122T130000Z
 DTEND:20261122T151500Z
 STATUS:CONFIRMED
+LOCATION:Medaş Konya Büyükşehir Stadyumu\, Konya
 DESCRIPTION:Futbol · Trendyol Süper Lig · 12. Hafta\nSonuç: 2-4\nKaynak
  : TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?p
  ageId=29&macId=317888
@@ -614,14 +630,15 @@ DESCRIPTION:Futbol · UEFA Avrupa Ligi · Lig Aşaması 5. Hafta\nSonuç: 2
 END:VEVENT
 BEGIN:VEVENT
 UID:d29bc510166ad08333ae9859@besiktas-calendar
-DTSTAMP:20261207T022852Z
-LAST-MODIFIED:20261207T022852Z
-SEQUENCE:2
+DTSTAMP:20261207T051232Z
+LAST-MODIFIED:20261207T051232Z
+SEQUENCE:3
 SUMMARY:Beşiktaş - Galatasaray
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261130T180000Z
 DTEND:20261130T201500Z
 STATUS:CONFIRMED
+LOCATION:Beşiktaş Park\, İstanbul
 DESCRIPTION:Futbol · Trendyol Süper Lig · 13. Hafta\nSonuç: 1-1\nKaynak
  : TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?p
  ageId=29&macId=317899
@@ -642,14 +659,15 @@ DESCRIPTION:Basketbol · EuroLeague · 15. Hafta\nSonuç: 72-84\nKaynak: Eu
 END:VEVENT
 BEGIN:VEVENT
 UID:ae6cf4535944aec8963efee7@besiktas-calendar
-DTSTAMP:20261207T022852Z
-LAST-MODIFIED:20261207T022852Z
-SEQUENCE:1
+DTSTAMP:20261207T051232Z
+LAST-MODIFIED:20261207T051232Z
+SEQUENCE:2
 SUMMARY:Beşiktaş - Samsunspor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261206T130000Z
 DTEND:20261206T151500Z
 STATUS:CONFIRMED
+LOCATION:Beşiktaş Park\, İstanbul
 DESCRIPTION:Futbol · Trendyol Süper Lig · 14. Hafta\nSonuç: 6-2\nKaynak
  : TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?p
  ageId=29&macId=317908

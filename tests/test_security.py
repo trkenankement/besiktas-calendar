@@ -232,6 +232,7 @@ def test_permissions_follow_least_privilege():
     workflow = _workflow()
     assert workflow["permissions"] == {"contents": "read"}
     assert workflow["jobs"]["build"]["permissions"] == {"contents": "write"}
+    assert workflow["jobs"]["build"]["if"] == "github.ref == 'refs/heads/main'"
     assert workflow["jobs"]["deploy"]["permissions"] == {"pages": "write", "id-token": "write"}
 
 

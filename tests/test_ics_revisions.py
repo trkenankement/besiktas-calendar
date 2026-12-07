@@ -155,3 +155,55 @@ def test_explicit_metadata_changes_are_not_ignored_by_writer(tmp_path):
     text = ics.render_calendar(fixtures(), "Test", "", get_club("besiktas"), stamp=FIRST)
     assert ics.write_if_changed(path, text)
     assert ics.write_if_changed(path, text.replace("SEQUENCE:0", "SEQUENCE:1"))
+
+
+@pytest.mark.parametrize("club_key", ["galatasaray", "fenerbahce", "besiktas"])
+def test_full_scan_preserves_venue_for_completed_fixture_in_both_feeds(tmp_path, club_key):
+    club = get_club(club_key)
+    original = replace(fixtures()[0], start=FIRST - timedelta(days=2), venue="Özel Stat; İstanbul, Türkiye")
+    uid = f"{original.uid}@{club.uid_domain}"
+    build.write_outputs(tmp_path, [original], FIRST, club)
+    build.write_outputs(tmp_path, [replace(original, result="2-1", venue="")], SECOND, club)
+    after = snapshots(tmp_path, club)
+    for feed, data in after.items():
+        current = events(data)
+        if "basketball" in feed:
+            assert uid not in current
+            continue
+        assert current[uid]["LOCATION"] == original.venue
+        assert "Sonuç: 2-1" in current[uid]["DESCRIPTION"]
+        assert current[uid]["SEQUENCE"] == 1
+    build.write_outputs(tmp_path, [replace(original, result="2-1", venue="")], SECOND + timedelta(days=1), club)
+    assert snapshots(tmp_path, club) == after
+
+
+@pytest.mark.parametrize("failure", ["rescheduled", "changed_team", "changed_competition", "changed_uid", "unplayed", "in_progress"])
+def test_venue_carryover_does_not_cross_fixture_or_completion_boundaries(failure):
+    club = get_club("besiktas")
+    match = replace(fixtures()[0], start=FIRST - timedelta(days=2), venue="Önceki Stat")
+    found = replace(match, venue="", result="1-0")
+    if failure == "rescheduled":
+        found = replace(found, start=found.start + timedelta(hours=2))
+    elif failure == "changed_team":
+        found = replace(found, away="Farklı Rakip")
+    elif failure == "changed_competition":
+        found = replace(found, competition="Farklı Organizasyon")
+    elif failure == "changed_uid":
+        found = replace(found, source_id="not-the-same-match")
+    elif failure == "unplayed":
+        found = replace(found, result="")
+    elif failure == "in_progress":
+        match = replace(match, start=SECOND - timedelta(minutes=10))
+        found = replace(found, start=match.start)
+    old = ics.render_calendar([match], "Test", "", club, stamp=FIRST)
+    new = ics.render_calendar([found], "Test", "", club, stamp=SECOND, previous=old)
+    assert "LOCATION" not in events(new)[f"{found.uid}@{club.uid_domain}"]
+
+
+def test_current_venue_takes_precedence_over_history():
+    club = get_club("besiktas")
+    match = replace(fixtures()[0], start=FIRST - timedelta(days=2), venue="Önceki Stat")
+    old = ics.render_calendar([match], "Test", "", club, stamp=FIRST)
+    updated = replace(match, result="1-0", venue="Yeni Stat")
+    new = ics.render_calendar([updated], "Test", "", club, stamp=SECOND, previous=old)
+    assert events(new)[f"{match.uid}@{club.uid_domain}"]["LOCATION"] == "Yeni Stat"

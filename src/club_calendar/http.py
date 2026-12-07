@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import time
 from typing import Any
+from urllib.parse import urljoin, urlsplit
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -15,6 +16,8 @@ REQUEST_PAUSE_SECONDS = 0.15  # kaynak sitelere art arda yüklenmemek için
 MAX_RESPONSE_BYTES = 4 * 1024 * 1024
 MAX_RETRY_AFTER_SECONDS = 30
 MAX_SESSION_RETRY_AFTER_SECONDS = 60
+MAX_REDIRECTS = 3
+REDIRECT_CODES = frozenset({301, 302, 303, 307, 308})
 
 
 class SourceError(RuntimeError):
@@ -46,6 +49,25 @@ class _BoundedRetry(Retry):
         return True
 
 
+class _ProviderSession(requests.Session):
+    def get_redirect_target(self, response):
+        # Requests may otherwise buffer redirect bodies even with allow_redirects=False.
+        return None
+
+
+def _https_host(url: str) -> str:
+    if any(ord(char) <= 32 or ord(char) == 127 for char in url):
+        raise SourceError("HTTP: geçersiz kaynak adresi")
+    try:
+        parts = urlsplit(url)
+        if (parts.scheme != "https" or not parts.hostname or parts.username is not None
+                or parts.password is not None or parts.port not in (None, 443)):
+            raise SourceError("HTTP: yalnız standart HTTPS kaynakları kullanılabilir")
+        return parts.hostname
+    except ValueError as exc:
+        raise SourceError("HTTP: geçersiz kaynak adresi") from exc
+
+
 def user_agent() -> str:
     repository = os.environ.get("GITHUB_REPOSITORY")
     contact = f"; +https://github.com/{repository}" if repository else ""
@@ -61,9 +83,9 @@ def new_session() -> requests.Session:
         respect_retry_after_header=True,
     )
     adapter = HTTPAdapter(max_retries=retry)
-    session = requests.Session()
+    session = _ProviderSession()
     session.mount("https://", adapter)
-    session.mount("http://", adapter)
+    session.adapters.pop("http://", None)
     session.headers.update(
         {"User-Agent": user_agent(), "Accept-Language": "tr-TR,tr;q=0.9,en;q=0.5"}
     )
@@ -71,24 +93,40 @@ def new_session() -> requests.Session:
 
 
 def _get(session: requests.Session, url: str, params: dict[str, Any], accept: str):
-    time.sleep(REQUEST_PAUSE_SECONDS)
+    host = _https_host(url)
+    destination = url
     try:
-        response = session.get(url, params=params, timeout=TIMEOUT, headers={"Accept": accept}, stream=True)
-        try:
-            response.raise_for_status()
-            chunks = []
-            size = 0
-            for chunk in response.iter_content(chunk_size=65536):
-                size += len(chunk)
-                if size > MAX_RESPONSE_BYTES:
-                    raise SourceError(f"{url} yanıtı {MAX_RESPONSE_BYTES} bayt sınırını aştı")
-                chunks.append(chunk)
-            response._content = b"".join(chunks)
-        finally:
-            response.close()
-    except requests.RequestException as exc:
+        for hop in range(MAX_REDIRECTS + 1):
+            time.sleep(REQUEST_PAUSE_SECONDS)
+            response = session.get(
+                destination, params=params if hop == 0 else {}, timeout=TIMEOUT,
+                headers={"Accept": accept}, stream=True, allow_redirects=False,
+            )
+            try:
+                if 300 <= response.status_code < 400:
+                    location = response.headers.get("Location")
+                    if (response.status_code not in REDIRECT_CODES or not location or hop == MAX_REDIRECTS
+                            or any(ord(char) <= 32 or ord(char) == 127 for char in location)):
+                        raise SourceError("HTTP: güvenli yönlendirme sınırı aşıldı veya hedef geçersiz")
+                    destination = urljoin(response.url or destination, location)
+                    if _https_host(destination) != host:
+                        raise SourceError("HTTP: farklı bir kaynağa yönlendirme reddedildi")
+                    continue
+                response.raise_for_status()
+                chunks = []
+                size = 0
+                for chunk in response.iter_content(chunk_size=65536):
+                    size += len(chunk)
+                    if size > MAX_RESPONSE_BYTES:
+                        raise SourceError(f"{url} yanıtı {MAX_RESPONSE_BYTES} bayt sınırını aştı")
+                    chunks.append(chunk)
+                response._content = b"".join(chunks)
+                return response
+            finally:
+                response.close()
+    except (requests.RequestException, ValueError) as exc:
         raise SourceError(f"{url} alınamadı: {exc}") from exc
-    return response
+    raise SourceError("HTTP: yönlendirme sınırı aşıldı")
 
 
 def get_json(session: requests.Session, url: str, **params: Any) -> Any:
