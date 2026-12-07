@@ -291,31 +291,31 @@ DESCRIPTION:Futbol · UEFA Avrupa Ligi · Lig Aşaması 5. Hafta\nSonuç: 2
 END:VEVENT
 BEGIN:VEVENT
 UID:d29bc510166ad08333ae9859@besiktas-calendar
-DTSTAMP:20261201T095420Z
-LAST-MODIFIED:20261201T095420Z
-SEQUENCE:1
+DTSTAMP:20261207T022852Z
+LAST-MODIFIED:20261207T022852Z
+SEQUENCE:2
 SUMMARY:Beşiktaş - Galatasaray
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261130T180000Z
 DTEND:20261130T201500Z
 STATUS:CONFIRMED
-LOCATION:Beşiktaş Park\, İstanbul
 DESCRIPTION:Futbol · Trendyol Süper Lig · 13. Hafta\nSonuç: 1-1\nKaynak
  : TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?p
  ageId=29&macId=317899
 END:VEVENT
 BEGIN:VEVENT
 UID:ae6cf4535944aec8963efee7@besiktas-calendar
-DTSTAMP:20261109T004512Z
+DTSTAMP:20261207T022852Z
+LAST-MODIFIED:20261207T022852Z
+SEQUENCE:1
 SUMMARY:Beşiktaş - Samsunspor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261206T130000Z
 DTEND:20261206T151500Z
 STATUS:CONFIRMED
-LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 14. Hafta\nKaynak: TFF (Türki
- ye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pageId=29&macI
- d=317908
+DESCRIPTION:Futbol · Trendyol Süper Lig · 14. Hafta\nSonuç: 6-2\nKaynak
+ : TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?p
+ ageId=29&macId=317908
 END:VEVENT
 BEGIN:VEVENT
 UID:98b4cbe7334f765deeed2079@besiktas-calendar
