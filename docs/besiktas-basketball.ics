@@ -348,9 +348,9 @@ DESCRIPTION:Basketbol · EuroLeague · 15. Hafta\nSonuç: 72-84\nKaynak: Eu
 END:VEVENT
 BEGIN:VEVENT
 UID:2814cf31ef49bc156451bd0d@besiktas-calendar
-DTSTAMP:20261121T020651Z
-LAST-MODIFIED:20261121T020651Z
-SEQUENCE:1
+DTSTAMP:20261208T070507Z
+LAST-MODIFIED:20261208T070507Z
+SEQUENCE:2
 SUMMARY:Pizzabulls Bordo Bandırma - Beşiktaş Fuzul
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART:20261207T160000Z
@@ -358,7 +358,8 @@ DTEND:20261207T180000Z
 STATUS:CONFIRMED
 LOCATION:Bandırma 17 Eylül Üniversitesi Spor Salonu\, Balıkesir
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 10. Haft
- a\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+ a\nSonuç: 80-87\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Fede
+ rasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:e3688e02e0fbcf910ade9b70@besiktas-calendar
