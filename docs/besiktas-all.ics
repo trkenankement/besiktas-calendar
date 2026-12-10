@@ -784,6 +784,21 @@ DESCRIPTION:Basketbol · EuroLeague · 19. Hafta\nKaynak: EuroLeague Basket
  ball
 END:VEVENT
 BEGIN:VEVENT
+UID:a24f64e22d8d8bf03b901497@besiktas-calendar
+DTSTAMP:20261210T092726Z
+LAST-MODIFIED:20261210T092726Z
+SEQUENCE:0
+SUMMARY:Beşiktaş - Eskişehirspor Kulübü
+CATEGORIES:Beşiktaş,Futbol,Ziraat Türkiye Kupası
+DTSTART:20261224T173000Z
+DTEND:20261224T194500Z
+STATUS:CONFIRMED
+LOCATION:Beşiktaş Park\, İstanbul - Beşiktaş
+DESCRIPTION:Futbol · Ziraat Türkiye Kupası · 5. Tur\nKaynak: TFF (Türk
+ iye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pageId=29&mac
+ Id=376890
+END:VEVENT
+BEGIN:VEVENT
 UID:7faaf10bcc487091f80febe8@besiktas-calendar
 DTSTAMP:20261204T103735Z
 LAST-MODIFIED:20261204T103735Z
