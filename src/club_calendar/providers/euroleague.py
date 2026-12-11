@@ -59,7 +59,7 @@ def parse_game(game: dict[str, Any], competition: str, club: Club) -> Match | No
 
 
 def _current_season(session: requests.Session, code: str, today: date) -> str | None:
-    seasons = get_json(session, f"{API_URL}/{code}/seasons").get("data") or []
+    seasons = get_json(session, f"{API_URL}/{code}/seasons", format="json").get("data") or []
     started = [s for s in seasons if str(s.get("startDate", ""))[:10] <= today.isoformat()]
     if not started:
         return None
@@ -75,7 +75,7 @@ def fetch(session: requests.Session, today: date, club: Club) -> list[Match]:
         season = _current_season(session, code, today)
         if season is None:
             continue
-        payload = get_json(session, f"{API_URL}/{code}/seasons/{season}/games", teamCode=club.euroleague_code)
+        payload = get_json(session, f"{API_URL}/{code}/seasons/{season}/games", teamCode=club.euroleague_code, format="json")
         if not isinstance(payload, dict):
             raise SourceError("EuroLeague beklenmeyen yanıt biçimi döndürdü")
         for game in payload.get("data") or []:
