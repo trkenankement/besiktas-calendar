@@ -13,7 +13,7 @@ from pathlib import Path
 import requests
 
 from . import ics, site
-from .club import Club, canonical_venue
+from .club import Club, canonical_team_name, canonical_venue
 from .console import error, log, warn
 from .feeds import feeds_for
 from .http import SourceError, new_session
@@ -71,10 +71,11 @@ def collect(providers: Iterable[Provider], session: requests.Session, today: dat
 def unique(matches: Iterable[Match]) -> list[Match]:
     by_uid: dict[str, Match] = {}
     for match in matches:
+        # Önceki takvimden korunan maçlar da (eski yazımlarla) aynı kanonik adlarla yayınlanır.
         match = replace(
             match,
-            home=fan_name(match.home, match.sport),
-            away=fan_name(match.away, match.sport),
+            home=canonical_team_name(match.home) or fan_name(match.home, match.sport),
+            away=canonical_team_name(match.away) or fan_name(match.away, match.sport),
             venue=canonical_venue(match.venue),
         )
         by_uid.setdefault(match.uid, match)

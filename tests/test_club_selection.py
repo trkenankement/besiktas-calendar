@@ -68,3 +68,13 @@ def test_build_warns_when_the_clubs_own_side_is_not_canonical(tmp_path, monkeypa
     build.write_step_summary([], [match], BESIKTAS, warnings)
     assert "TEAM_ALIASES" in summary.read_text(encoding="utf-8")
     assert build.name_warnings([match.__class__(**{**match.__dict__, "home": "Beşiktaş"})], BESIKTAS) == []
+
+
+def test_published_spellings_of_the_club_are_rewritten_canonically():
+    match = Match(
+        source="tbf", source_id="1", sport=BASKETBALL, competition="Türkiye Sigorta Basketbol Süper Ligi",
+        round_label="", start=datetime(2026, 10, 1, 20, 0, tzinfo=TURKEY_TZ), home="Beşiktaş Fuzul", away="Tofaş",
+    )
+    (published,) = build.unique([match])
+    assert (published.home, published.away) == ("Beşiktaş", "Tofaş")
+    assert build.name_warnings([published], BESIKTAS) == []
