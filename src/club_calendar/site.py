@@ -20,6 +20,7 @@ MAINTAINER = "trkenankement"  # projeyi yürüten GitHub hesabı (üç depoda ay
 MAINTAINER_URL = f"https://github.com/{MAINTAINER}"
 STALE_AFTER_HOURS = 36  # son kontrol bundan eskiyse sayfa "güncel olmayabilir" uyarısı gösterir
 WEEKDAYS = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
+MONTHS = ("Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık")
 
 CSS = """
 :root{--bg:#fff;--fg:#111;--muted:#666;--line:#e3e3e3;--card:#f7f7f7;--btn-bg:#111;--btn-fg:#fff;--warn:#b3261e}
@@ -37,17 +38,21 @@ a{color:inherit}
 .feed{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;margin:10px 0}
 .feed p{margin:.15rem 0 .7rem;color:var(--muted)}
 .feed .coverage{margin-top:-.4rem;font-size:.9rem}
-.btn{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:600}
+.btn{display:inline-flex;align-items:center;box-sizing:border-box;min-height:44px;padding:9px 14px;border-radius:10px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:600}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .badge{display:inline-block;margin-left:.4rem;padding:0 .5rem;border:1px solid currentColor;border-radius:999px;font-size:.75rem;font-weight:600;vertical-align:middle}
-.feed .alt{margin:.6rem 0 0;font-size:.9rem}
+.feed .alt{display:flex;flex-wrap:wrap;align-items:center;gap:0 .35rem;margin:.4rem 0 0;font-size:.9rem}
+.alt a,.alt button,a.dl{display:inline-flex;align-items:center;min-height:44px}
+details>summary{padding:10px 0}
 .alt span{margin-right:.2rem}
 button.link{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .status{display:block;min-height:1.2em;font-size:.9rem;font-weight:600}
 [data-platform="android"] .for-apple,[data-platform="apple"] .for-google{display:none}
 ul.how{margin:.2rem 0 .6rem;padding-left:1.2rem}
 .how li{margin:.35rem 0}
-a:focus-visible{outline:3px solid #888;outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+summary:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.btn:focus-visible{outline-color:var(--fg)}
 code{display:block;margin-top:.7rem;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:.85rem;word-break:break-all}
 ul.matches{list-style:none;margin:0;padding:0}
 .matches li{padding:10px 0;border-bottom:1px solid var(--line)}
@@ -200,7 +205,7 @@ def upcoming(matches: list[Match], now: datetime) -> list[Match]:
 
 def format_when(match: Match) -> str:
     day = match.day
-    text = f"{WEEKDAYS[day.weekday()]} {day:%d.%m.%Y}"
+    text = f"{day.day} {MONTHS[day.month - 1]} {WEEKDAYS[day.weekday()]}"  # ör. "10 Aralık Perşembe"
     if match.time_confirmed:
         return f"{text} · {match.start.astimezone(TURKEY_TZ):%H:%M}"
     return f"{text} · saat belli değil"
@@ -337,6 +342,7 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
 {_how_to_subscribe()}
 </details>
 <h2>Sıradaki maçlar</h2>
+<p class="muted">Saatler Türkiye saatidir (TSİ).</p>
 <ul class="matches">
 {items}
 </ul>

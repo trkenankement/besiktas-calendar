@@ -68,8 +68,10 @@ def test_upcoming_is_limited():
 
 
 def test_format_when_uses_turkish_weekdays_and_flags_unknown_times():
-    assert format_when(match(1, at(20, 20))) == "Pazar 20.09.2026 · 20:00"
-    assert format_when(match(2, date(2026, 10, 31))) == "Cumartesi 31.10.2026 · saat belli değil"
+    assert format_when(match(1, at(20, 20))) == "20 Eylül Pazar · 20:00"
+    assert format_when(match(2, date(2026, 10, 31))) == "31 Ekim Cumartesi · saat belli değil"
+    assert format_when(match(3, datetime(2026, 12, 10, 23, 0, tzinfo=TURKEY_TZ))) == "10 Aralık Perşembe · 23:00"
+    assert format_when(match(4, datetime(2027, 2, 1, 1, 30, tzinfo=TURKEY_TZ))) == "1 Şubat Pazartesi · 01:30"
 
 
 def test_index_lists_feeds_matches_and_source_information():
@@ -291,3 +293,18 @@ def test_cards_come_right_after_the_intro_and_the_how_to_is_folded_below_them():
     assert html.index('<details class="howto" id="nasil">') < html.index("<h2>Sıradaki maçlar</h2>")
     assert "<summary>Nasıl abone olunur?</summary>" in html
     assert "if (platform === 'android') document.getElementById('nasil').open = true" in SCRIPT
+
+
+def test_times_are_labelled_as_turkish_time():
+    html = render_index([match(1, at(21, 20))], NOW, BESIKTAS)
+    assert html.index('<p class="muted">Saatler Türkiye saatidir (TSİ).</p>') < html.index('<ul class="matches">')
+
+
+def test_focus_is_visible_and_tap_targets_are_at_least_44px():
+    assert "button:focus-visible,a:focus-visible{outline:3px solid currentColor;outline-offset:2px}" in CSS
+    assert ".btn:focus-visible{outline-color:var(--fg)}" in CSS  # dışa taşan çizgi sayfa zemininde de görünsün
+    assert "min-height:44px" in CSS.split(".btn{", 1)[1].split("}", 1)[0]
+    assert ".alt a,.alt button,a.dl{display:inline-flex;align-items:center;min-height:44px}" in CSS
+    html = render_index([], NOW, BESIKTAS)
+    assert html.count('<a class="dl" href=') == 3  # .ics indir bağlantıları da bu kurala girer
+    assert 'id="copy-address-status" role="status" aria-live="polite"' in html
