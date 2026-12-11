@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import date
 
@@ -14,6 +15,7 @@ from ..console import log, warn
 from ..http import SourceError, get_html
 from ..models import FOOTBALL, Match, kickoff_or_day
 from ..names import display_name, fold, join_parts, tr_lower
+from ..published import in_season
 from ._common import is_club_side
 from ._league_history import DEFAULT_LEAGUE_NAME, recent_weeks, same_teams, season_start
 
@@ -233,9 +235,19 @@ def parse_cup(html: str, club: Club) -> list[Match]:
     return matches
 
 
-def fetch_cup(session: requests.Session, today: date, club: Club) -> list[Match]:
+def fetch_cup(
+    session: requests.Session, today: date, club: Club, *, previous: Iterable[Match] = (),
+) -> list[Match]:
+    """Kupa sayfası yalnızca güncel turu gösterir; önceki turların yayımlanmış maçları korunur.
+
+    `previous`: önceki takvimdeki maçlar. Bu sezonun kupa maçları UID (TFF macId) ile birleştirilir;
+    aynı maç sayfada da varsa sayfadaki güncel bilgi kullanılır.
+    """
     html = get_html(session, BASE_URL, encoding=ENCODING, pageID=CUP_PAGE)
-    return _with_venues(session, parse_cup(html, club))
+    fresh = _with_venues(session, parse_cup(html, club))
+    merged = {m.uid: m for m in previous if m.competition == CUP_NAME and m.sport == FOOTBALL and in_season(m, today)}
+    merged.update((m.uid, m) for m in fresh)
+    return sorted(merged.values(), key=lambda m: m.sort_key)
 
 
 # --- Süper Kupa ------------------------------------------------------------------------------

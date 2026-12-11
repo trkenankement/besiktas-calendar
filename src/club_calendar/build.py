@@ -22,6 +22,7 @@ from .names import fan_name
 from .providers import Provider, providers_for, tff
 from .providers._league_history import read_league_history
 from .providers.bein import fetch_super_lig as fetch_backup_super_lig
+from .published import read_published_file
 from .stats import load_stats
 
 MIN_MATCHES_PER_SPORT = 5  # bunun altı, kaynakların ciddi biçimde bozulduğu anlamına gelir
@@ -169,6 +170,16 @@ def run(
     providers = providers_for(club) if providers is None else providers
     session = session or new_session()
     previous = out_dir / f"{club.key}-football.ics"
+    try:
+        published = read_published_file(out_dir / feeds_for(club)[0].filename, club)
+    except (OSError, ValueError) as exc:
+        warn(f"Önceki takvim okunamadı; önceki maçlar korunamayacak: {exc}")
+        published = []
+    if use_default_sources:
+        providers = tuple(
+            replace(provider, fetch=partial(tff.fetch_cup, previous=published)) if provider.id == "tff-kupa" else provider
+            for provider in providers
+        )
     if use_default_sources and recent:
         try:
             history = read_league_history(previous, now.date(), club)

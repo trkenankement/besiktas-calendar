@@ -11,16 +11,13 @@ from ..club import Club
 from ..http import SourceError
 from ..models import FOOTBALL, SOURCE_LABELS, TURKEY_TZ, Match
 from ..names import fan_name, fold
+from ..published import season_start
 
 DEFAULT_LEAGUE_NAME = "Trendyol Süper Lig"
 RECENT_DAYS = 7
 UPCOMING_DAYS = 21
 _LEAGUE_WEEK = re.compile(rf"^Futbol · {DEFAULT_LEAGUE_NAME} · ([0-9]+)\. Hafta$")
 _UID = re.compile(r"[0-9a-f]{24}")
-
-
-def season_start(today: date) -> date:
-    return date(today.year if today.month >= 7 else today.year - 1, 7, 1)
 
 
 def recent_weeks(history: dict[int, Match], today: date) -> list[int]:
