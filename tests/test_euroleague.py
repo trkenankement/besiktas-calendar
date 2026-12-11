@@ -13,7 +13,7 @@ TODAY = date(2026, 9, 20)
 
 def route_factory(seasons=None, games=None):
     seasons = seasons if seasons is not None else fixture_json("euroleague_seasons.json")
-    games = games if games is not None else fixture_json("euroleague_games.json")
+    games = games if games is not None else fixture_json("euroleague_games_besiktas.json")
 
     def route(url, params):
         if url.endswith("/E/seasons"):
@@ -28,7 +28,7 @@ def route_factory(seasons=None, games=None):
 
 
 def test_home_game_is_parsed_with_utc_converted_to_turkey_time():
-    home_game = fixture_json("euroleague_games.json")["data"][1]
+    home_game = fixture_json("euroleague_games_besiktas.json")["data"][1]
     match = euroleague.parse_game(home_game, "EuroLeague", BESIKTAS)
     assert match.sport == BASKETBALL
     assert (match.home, match.away) == ("Beşiktaş", "Valencia")
@@ -40,7 +40,7 @@ def test_home_game_is_parsed_with_utc_converted_to_turkey_time():
 
 
 def test_away_game_uses_the_opponents_short_name_and_venue():
-    away_game = fixture_json("euroleague_games.json")["data"][0]
+    away_game = fixture_json("euroleague_games_besiktas.json")["data"][0]
     match = euroleague.parse_game(away_game, "EuroLeague", BESIKTAS)
     assert (match.home, match.away) == ("Maccabi", "Beşiktaş")
     assert match.start == datetime(2026, 9, 30, 21, 5, tzinfo=TURKEY_TZ)
@@ -48,7 +48,7 @@ def test_away_game_uses_the_opponents_short_name_and_venue():
 
 
 def test_result_is_only_reported_for_played_games():
-    game = deepcopy(fixture_json("euroleague_games.json")["data"][1])
+    game = deepcopy(fixture_json("euroleague_games_besiktas.json")["data"][1])
     game["played"] = True
     game["local"]["score"], game["road"]["score"] = 84, 79
     assert euroleague.parse_game(game, "EuroLeague", BESIKTAS).result == "84-79"
@@ -56,7 +56,7 @@ def test_result_is_only_reported_for_played_games():
 
 @pytest.mark.parametrize("flag", ["confirmedHour", "confirmedDate"])
 def test_unconfirmed_time_or_date_becomes_all_day(flag):
-    game = deepcopy(fixture_json("euroleague_games.json")["data"][1])
+    game = deepcopy(fixture_json("euroleague_games_besiktas.json")["data"][1])
     game[flag] = False
     match = euroleague.parse_game(game, "EuroLeague", BESIKTAS)
     assert not match.time_confirmed
@@ -64,7 +64,7 @@ def test_unconfirmed_time_or_date_becomes_all_day(flag):
 
 
 def test_playoff_games_use_the_round_name():
-    game = deepcopy(fixture_json("euroleague_games.json")["data"][1])
+    game = deepcopy(fixture_json("euroleague_games_besiktas.json")["data"][1])
     game["phaseType"] = {"code": "PO", "name": "Playoffs"}
     game["roundName"] = "Playoffs Game 2"
     assert euroleague.parse_game(game, "EuroLeague", BESIKTAS).round_label == "Playoffs Game 2"
@@ -98,7 +98,7 @@ def test_no_started_season_means_no_matches():
 @pytest.mark.parametrize("bad_date", [None, "", "yarın"])
 def test_game_without_a_readable_date_is_skipped_with_a_warning(bad_date, capsys, monkeypatch):
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
-    game = deepcopy(fixture_json("euroleague_games.json")["data"][1])
+    game = deepcopy(fixture_json("euroleague_games_besiktas.json")["data"][1])
     game["utcDate"] = bad_date
     assert euroleague.parse_game(game, "EuroLeague", BESIKTAS) is None
     assert "tarihi okunamadı" in capsys.readouterr().out
@@ -106,13 +106,13 @@ def test_game_without_a_readable_date_is_skipped_with_a_warning(bad_date, capsys
 
 def test_a_missing_date_key_is_handled_like_any_other_unreadable_date(capsys, monkeypatch):
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
-    game = deepcopy(fixture_json("euroleague_games.json")["data"][1])
+    game = deepcopy(fixture_json("euroleague_games_besiktas.json")["data"][1])
     del game["utcDate"]
     assert euroleague.parse_game(game, "EuroLeague", BESIKTAS) is None
 
 
 def test_nothing_readable_at_all_means_the_source_format_changed():
-    games = fixture_json("euroleague_games.json")
+    games = fixture_json("euroleague_games_besiktas.json")
     undated = deepcopy(games["data"][0])
     del undated["utcDate"]
     payload = {"data": [dict(undated, identifier=f"E2026_{n}") for n in range(3)]}

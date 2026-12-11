@@ -72,7 +72,7 @@ def test_tbf_derby_has_same_title_and_preserves_identity_and_time(home, away, wh
 @pytest.mark.parametrize("reverse", [False, True])
 @pytest.mark.parametrize("confirmed", [False, True])
 def test_euroleague_derby_is_independent_of_followed_club(reverse, confirmed):
-    game = deepcopy(fixture_json("euroleague_games.json")["data"][1])
+    game = deepcopy(fixture_json("euroleague_games_besiktas.json")["data"][1])
     teams = [
         {"code": "BES", "abbreviatedName": "Besiktas", "name": "Besiktas Gain Istanbul"},
         {"code": "ULK", "abbreviatedName": "Fenerbahce", "name": "Fenerbahce Beko Istanbul"},
@@ -108,7 +108,7 @@ def test_euroleague_prefers_known_codes_and_preserves_unknown_short_names(entity
 
 
 def test_uefa_derby_uses_the_same_names_from_either_calendar():
-    item = deepcopy(fixture_json("uefa_matches.json")[0])
+    item = deepcopy(fixture_json("uefa_matches_besiktas.json")[0])
     item["homeTeam"]["internationalName"] = "Besiktas"
     item["awayTeam"]["internationalName"] = "Fenerbahce"
     first = uefa.parse_match(item, "UEFA Avrupa Ligi", get_club("besiktas"))

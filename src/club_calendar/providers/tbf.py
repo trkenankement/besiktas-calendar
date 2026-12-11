@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
 import re
+import weakref
 from dataclasses import dataclass, replace
 from datetime import date, datetime
 from typing import Any
@@ -120,8 +122,23 @@ def _club_matches(session: requests.Session, club: Club, league_id: int, season_
     return matches
 
 
+# Aynı çalışmada lig ve kupa sağlayıcıları aynı oturumu kullanır; güncel sezon bir kez sorgulanır.
+_SEASON_CACHE: weakref.WeakKeyDictionary[Any, tuple[int, int, list[dict[str, Any]]]] = weakref.WeakKeyDictionary()
+
+
 def _current_season(session: requests.Session) -> tuple[int, int, list[dict[str, Any]]]:
     """TBF'nin güncel sezonu: Basketbol Süper Ligi'nin en yeni sezonu (programı açıklanmadıysa bir öncekisi)."""
+    try:
+        return _SEASON_CACHE[session]
+    except (KeyError, TypeError):  # TypeError: zayıf başvuru desteklemeyen oturum nesnesi
+        pass
+    season = _find_current_season(session)
+    with contextlib.suppress(TypeError):
+        _SEASON_CACHE[session] = season
+    return season
+
+
+def _find_current_season(session: requests.Session) -> tuple[int, int, list[dict[str, Any]]]:
     seasons = _seasons(session, LEAGUE_PREFIX)
     if not seasons:
         raise SourceError("TBF lig/sezon listesi boş döndü")

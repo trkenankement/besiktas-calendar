@@ -214,13 +214,9 @@ def render_calendar(
     return CRLF.join(fold_line(line) for line in lines) + CRLF
 
 
-def write_if_changed(path: Path, content: str, *, ignore_prefixes: tuple[str, ...] = ()) -> bool:
+def write_if_changed(path: Path, content: str) -> bool:
     """İçerik gerçekten değiştiyse yazar; etkinlik metadata karşılaştırması üreticide yapılır."""
-
-    def comparable(text: str) -> list[str]:
-        return [line for line in text.splitlines() if not line.startswith(ignore_prefixes)] if ignore_prefixes else text.splitlines()
-
-    if path.exists() and comparable(path.read_text(encoding="utf-8")) == comparable(content):
+    if path.exists() and path.read_text(encoding="utf-8").splitlines() == content.splitlines():
         return False
     path.write_text(content, encoding="utf-8", newline="")  # newline="" -> CRLF olduğu gibi kalır
     return True

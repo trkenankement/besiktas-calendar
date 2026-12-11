@@ -27,7 +27,7 @@ def test_season_year_follows_the_uefa_naming(today, season):
 
 
 def test_finished_qualifier_has_time_result_venue_and_turkish_round_name():
-    finished = uefa.parse_match(fixture_json("uefa_matches.json")[0], COMPETITION, BESIKTAS)
+    finished = uefa.parse_match(fixture_json("uefa_matches_besiktas.json")[0], COMPETITION, BESIKTAS)
     assert finished.sport == FOOTBALL
     assert (finished.home, finished.away) == ("Beşiktaş", "Midtjylland")
     assert finished.start == datetime(2026, 7, 23, 21, 0, tzinfo=TURKEY_TZ)  # 18:00 UTC
@@ -38,7 +38,7 @@ def test_finished_qualifier_has_time_result_venue_and_turkish_round_name():
 
 
 def test_league_phase_match_is_labelled_with_its_matchday():
-    away = uefa.parse_match(fixture_json("uefa_matches.json")[1], COMPETITION, BESIKTAS)
+    away = uefa.parse_match(fixture_json("uefa_matches_besiktas.json")[1], COMPETITION, BESIKTAS)
     assert (away.home, away.away) == ("Hoffenheim", "Beşiktaş")
     assert away.start == datetime(2026, 10, 15, 22, 0, tzinfo=TURKEY_TZ)
     assert away.round_label == "Lig Aşaması 2. Hafta"
@@ -47,25 +47,25 @@ def test_league_phase_match_is_labelled_with_its_matchday():
 
 
 def test_penalty_shootout_is_added_to_the_result():
-    item = deepcopy(fixture_json("uefa_matches.json")[0])
+    item = deepcopy(fixture_json("uefa_matches_besiktas.json")[0])
     item["score"]["penalty"] = {"home": 4, "away": 3}
     assert uefa.parse_match(item, COMPETITION, BESIKTAS).result == "1-0 (pen. 4-3)"
 
 
 def test_unfinished_match_has_no_result_even_if_a_score_object_exists():
-    item = deepcopy(fixture_json("uefa_matches.json")[0])
+    item = deepcopy(fixture_json("uefa_matches_besiktas.json")[0])
     item["status"] = "UPCOMING"
     assert uefa.parse_match(item, COMPETITION, BESIKTAS).result == ""
 
 
 def test_unknown_round_names_fall_back_to_the_original_text():
-    item = deepcopy(fixture_json("uefa_matches.json")[0])
+    item = deepcopy(fixture_json("uefa_matches_besiktas.json")[0])
     item["round"]["metaData"]["name"] = "Some new round"
     assert uefa.parse_match(item, COMPETITION, BESIKTAS).round_label == "Some new round"
 
 
 def test_fetch_queries_every_competition_for_besiktas_only():
-    items = fixture_json("uefa_matches.json")
+    items = fixture_json("uefa_matches_besiktas.json")
 
     def route(url, params):
         return items if params["competitionId"] == "14" else []
@@ -80,7 +80,7 @@ def test_fetch_queries_every_competition_for_besiktas_only():
 
 
 def test_fetch_follows_pagination():
-    template = fixture_json("uefa_matches.json")[0]
+    template = fixture_json("uefa_matches_besiktas.json")[0]
 
     def numbered(start, count):
         return [dict(template, id=str(start + i)) for i in range(count)]
@@ -96,7 +96,7 @@ def test_fetch_follows_pagination():
 
 
 def test_fetch_stops_endless_full_pages():
-    template = fixture_json("uefa_matches.json")[0]
+    template = fixture_json("uefa_matches_besiktas.json")[0]
     page = [dict(template, id=str(i)) for i in range(uefa.PAGE_SIZE)]
     session = FakeSession(lambda url, params: page)
     with pytest.raises(SourceError, match="sayfa sınırı"):
@@ -105,7 +105,7 @@ def test_fetch_stops_endless_full_pages():
 
 
 def test_ten_full_pages_followed_by_empty_page_are_allowed():
-    template = fixture_json("uefa_matches.json")[0]
+    template = fixture_json("uefa_matches_besiktas.json")[0]
 
     def route(url, params):
         if params["competitionId"] != "14" or params["offset"] >= 1000:
@@ -116,7 +116,7 @@ def test_ten_full_pages_followed_by_empty_page_are_allowed():
 
 
 def test_kickoff_with_only_a_date_becomes_an_all_day_match():
-    item = deepcopy(fixture_json("uefa_matches.json")[1])
+    item = deepcopy(fixture_json("uefa_matches_besiktas.json")[1])
     item["kickOffTime"] = {"date": "2026-10-15"}
     match = uefa.parse_match(item, COMPETITION, BESIKTAS)
     assert not match.time_confirmed
@@ -126,7 +126,7 @@ def test_kickoff_with_only_a_date_becomes_an_all_day_match():
 @pytest.mark.parametrize("kickoff", [{}, None, {"dateTime": "yarın"}, {"date": "15/10/2026"}])
 def test_match_without_a_readable_kickoff_is_skipped_with_a_warning(kickoff, capsys, monkeypatch):
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
-    item = deepcopy(fixture_json("uefa_matches.json")[1])
+    item = deepcopy(fixture_json("uefa_matches_besiktas.json")[1])
     item["kickOffTime"] = kickoff
     assert uefa.parse_match(item, COMPETITION, BESIKTAS) is None
     assert "tarihi okunamadı" in capsys.readouterr().out
@@ -134,14 +134,14 @@ def test_match_without_a_readable_kickoff_is_skipped_with_a_warning(kickoff, cap
 
 def test_a_few_undated_matches_do_not_fail_the_provider(capsys, monkeypatch):
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
-    items = fixture_json("uefa_matches.json") + [dict(fixture_json("uefa_matches.json")[0], id="9", kickOffTime={})]
+    items = fixture_json("uefa_matches_besiktas.json") + [dict(fixture_json("uefa_matches_besiktas.json")[0], id="9", kickOffTime={})]
     matches = uefa.fetch(FakeSession(lambda url, params: items if params["competitionId"] == "14" else []), date(2026, 9, 20), BESIKTAS)
     assert len(matches) == 3
     assert "UYARI" in capsys.readouterr().out
 
 
 def test_nothing_readable_at_all_means_the_source_format_changed():
-    template = fixture_json("uefa_matches.json")[0]
+    template = fixture_json("uefa_matches_besiktas.json")[0]
     items = [dict(template, id=str(i), kickOffTime={}) for i in range(3)]
     session = FakeSession(lambda url, params: items if params["competitionId"] == "14" else [])
     with pytest.raises(SourceError, match="biçimi değişmiş"):

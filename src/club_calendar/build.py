@@ -102,7 +102,7 @@ def write_outputs(out_dir: Path, matches: list[Match], now: datetime, club: Club
     for filename, content in calendars.items():
         changed[filename] = ics.write_if_changed(out_dir / filename, content)
     page = site.render_index(matches, now, club, load_stats(out_dir / "stats.json"))
-    changed["index.html"] = ics.write_if_changed(out_dir / "index.html", page, ignore_prefixes=())
+    changed["index.html"] = ics.write_if_changed(out_dir / "index.html", page)
     # Son kontrol zamanı her çalışmada değişir; bu yüzden git'te izlenmez (.gitignore) ama siteye girer.
     (out_dir / "last_check.txt").write_text(now.strftime("%d.%m.%Y %H:%M (TSİ)") + "\n", encoding="utf-8")
     return changed

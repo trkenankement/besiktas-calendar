@@ -35,3 +35,10 @@ def test_response_limit_rejects_large_body_and_keeps_small_json(monkeypatch):
 
     with pytest.raises(http.SourceError, match="bayt sınırını aştı"):
         http.get_html(FakeSession(lambda url, params: "x" * 13), "https://example.test")
+
+
+def test_user_agent_reports_the_package_version(monkeypatch):
+    from club_calendar import __version__
+
+    monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
+    assert http.user_agent().startswith(f"club-calendar/{__version__} ")

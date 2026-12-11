@@ -253,3 +253,11 @@ def test_tbf_shared_budget_limits_aggregate_rows_and_matches(monkeypatch):
     session = FakeSession(lambda url, params: {"data": [row, row]})
     with pytest.raises(SourceError, match="maç sayısı sınırı"):
         tbf._club_matches(session, BESIKTAS, NEW_LEAGUE, 174, weeks, tbf._Budget())
+
+
+def test_league_and_cups_share_one_current_season_lookup_per_session():
+    session = FakeSession(cup_route())
+    tbf.fetch_bsl(session, TODAY, BESIKTAS)
+    tbf.fetch_cups(session, TODAY, BESIKTAS)
+    bsl_lookups = [p for url, p in session.requests if url.endswith("get-leagues-and-seasons-by-prefix") and p["prefix"] == "bsl"]
+    assert len(bsl_lookups) == 1

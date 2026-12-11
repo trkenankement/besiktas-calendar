@@ -10,6 +10,8 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from . import __version__
+
 TIMEOUT = (10, 45)  # (bağlanma, okuma) saniye
 REQUEST_PAUSE_SECONDS = 0.15  # kaynak sitelere art arda yüklenmemek için
 MAX_RESPONSE_BYTES = 4 * 1024 * 1024
@@ -49,7 +51,7 @@ class _BoundedRetry(Retry):
 def user_agent() -> str:
     repository = os.environ.get("GITHUB_REPOSITORY")
     contact = f"; +https://github.com/{repository}" if repository else ""
-    return f"club-calendar/1.0 (fan-made match calendar, one run per day{contact})"
+    return f"club-calendar/{__version__} (fan-made match calendar, one run per day{contact})"
 
 
 def new_session() -> requests.Session:
