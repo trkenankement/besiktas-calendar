@@ -58,7 +58,9 @@ def test_successful_run_writes_every_output_and_splits_the_feeds_by_sport(tmp_pa
     assert len(events_in(tmp_path / "besiktas-all.ics")) == 12
     assert len(events_in(tmp_path / "besiktas-football.ics")) == 6
     assert len(events_in(tmp_path / "besiktas-basketball.ics")) == 6
+    # icalendar, X- özelliklerinde RFC 5545 kaçışını (\\,) açmaz; karşılaştırmadan önce açılır.
     description = str(Calendar.from_ical((tmp_path / "besiktas-basketball.ics").read_bytes())["X-WR-CALDESC"])
+    description = description.replace("\\,", ",").replace("\\;", ";")
     assert description.endswith("Basketbol: Süper Lig, kupalar ve EuroLeague/EuroCup.")
     assert "Sıradaki maçlar" in (tmp_path / "index.html").read_text(encoding="utf-8")
     assert (tmp_path / "last_check.txt").read_text(encoding="utf-8") == "2026-09-20T15:00:00+03:00\n"
