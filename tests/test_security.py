@@ -318,3 +318,16 @@ def test_ci_runs_tests_lint_and_security_scan_on_supported_pythons():
     assert "python -m pytest" in scripts
     assert "ruff check src tests" in scripts
     assert "bandit -r src" in scripts
+
+
+def test_dependencies_are_installed_only_from_the_hashed_lock():
+    """pip bağımlılık çözmez ve sabitlenmemiş bir paket indiremez: her şey requirements-lock.txt'teki özetlerle gelir."""
+    for path in ALL_WORKFLOWS:
+        for step in _steps(_load(path)):
+            for line in step.get("run", "").splitlines():
+                if re.search(r"\bpip install\b", line):
+                    assert ("--require-hashes -r requirements-lock.txt" in line) or (
+                        "--no-deps" in line and "--no-build-isolation" in line and line.rstrip().endswith("-e .")
+                    ), f"{path.name}: {line.strip()}"
+        uses = [s for s in _steps(_load(path)) if s.get("uses", "").startswith("actions/setup-python@")]
+        assert all(s["with"]["cache-dependency-path"] == "requirements-lock.txt" for s in uses), path.name
