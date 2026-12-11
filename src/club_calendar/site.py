@@ -10,6 +10,7 @@ from html import escape
 from .club import Club
 from .donate import ANCHOR, NETWORK_NAME, QR_FILENAME, USDT_ADDRESS
 from .feeds import feeds_for
+from .ics import SPORT_ICONS
 from .models import MATCH_DURATION, SPORT_LABELS, TURKEY_TZ, Match
 from .stats import RepoStats
 
@@ -148,7 +149,8 @@ def _match_item(match: Match) -> str:
     meta = " · ".join(p for p in (SPORT_LABELS[match.sport], match.competition, match.round_label, match.venue) if p)
     return (
         f'<li><div class="when">{escape(format_when(match))}</div>'
-        f'<div class="teams">{escape(match.home)} - {escape(match.away)}</div>'
+        f'<div class="teams"><span aria-hidden="true">{SPORT_ICONS[match.sport]}</span> '
+        f'{escape(match.home)} - {escape(match.away)}</div>'
         f'<div class="meta">{escape(meta)}</div></li>'
     )
 

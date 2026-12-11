@@ -65,6 +65,7 @@ def test_index_lists_feeds_matches_and_source_information():
     for filename in ("besiktas-all.ics", "besiktas-football.ics", "besiktas-basketball.ics"):
         assert f'data-feed="{filename}"' in html
     assert "Amed Sportif Faaliyetler - Beşiktaş" in html
+    assert '<div class="teams"><span aria-hidden="true">\u26bd</span> Amed Sportif' in html
     assert "Diyarbakır Stadyumu, Diyarbakır" in html
     assert "last_check.txt" in html
     assert '<html lang="tr">' in html
@@ -104,6 +105,11 @@ def test_page_explains_why_android_goes_through_google_calendars_web_page():
     assert "Google Takvim uygulaması telefonda URL ile abone olmayı desteklemez" in html
     assert "Masaüstü sitesi" in html
     assert "yalnızca bir kez ekler" in html  # .ics indirmek abonelik değildir
+
+
+def test_match_list_marks_basketball_games_with_their_own_icon():
+    html = render_index([match(1, at(21, 20), sport=BASKETBALL, away="Rakip Basket")], NOW, BESIKTAS)
+    assert '<span aria-hidden="true">\U0001f3c0</span> Beşiktaş - Rakip Basket' in html
 
 
 def test_index_escapes_team_names():

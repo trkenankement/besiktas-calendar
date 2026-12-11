@@ -50,9 +50,9 @@ def read_league_history(path: Path, today: date, club: Club) -> dict[int, Match]
         if not start_of_season <= day < date(start_of_season.year + 1, 7, 1):
             continue
         week = int(week_label[1])
-        home, sep, away = _unescape(ics._property(event, "SUMMARY") or "").partition(" - ")
+        home, away = ics.summary_teams(_unescape(ics._property(event, "SUMMARY") or "")) or ("", "")
         digest, _, domain = uid.partition("@")
-        if not sep or not home or not away or week in matches or not _UID.fullmatch(digest) or domain != club.uid_domain:
+        if not home or not away or week in matches or not _UID.fullmatch(digest) or domain != club.uid_domain:
             raise SourceError("Önceki Süper Lig takviminde geçersiz veya mükerrer maç kaydı")
         details = dict(line.split(": ", 1) for line in description[1:] if ": " in line)
         label, _, url = details.get("Kaynak", "").partition(" — ")

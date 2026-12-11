@@ -3,7 +3,7 @@ from datetime import UTC, date, datetime, timedelta
 from helpers import BESIKTAS
 from icalendar import Calendar
 
-from club_calendar.ics import escape_text, fold_line, render_calendar, write_if_changed
+from club_calendar.ics import escape_text, fold_line, render_calendar, summary_teams, write_if_changed
 from club_calendar.models import BASKETBALL, FOOTBALL, TURKEY_TZ, Match
 
 STAMP = datetime(2026, 9, 20, 12, 0, tzinfo=UTC)
@@ -83,7 +83,7 @@ def test_confirmed_match_is_written_in_utc_with_a_duration():
     assert event["DTSTART"].dt == datetime(2026, 10, 11, 16, 0, tzinfo=UTC)  # 19:00 TSİ
     assert event["DTEND"].dt - event["DTSTART"].dt == timedelta(hours=2, minutes=15)
     assert str(event["STATUS"]) == "CONFIRMED"
-    assert str(event["SUMMARY"]) == "Beşiktaş - Kocaelispor"
+    assert str(event["SUMMARY"]) == "\u26bd Beşiktaş - Kocaelispor"
     assert str(event["LOCATION"]) == "Beşiktaş Park, İstanbul"
 
 
@@ -91,6 +91,20 @@ def test_basketball_games_last_two_hours():
     match = basketball_tbd(start=datetime(2026, 10, 11, 18, 0, tzinfo=TURKEY_TZ))
     _, events = parse(render_calendar([match], "Test", "", BESIKTAS, stamp=STAMP))
     assert events[0]["DTEND"].dt - events[0]["DTSTART"].dt == timedelta(hours=2)
+    assert str(events[0]["SUMMARY"]) == "\U0001f3c0 Beşiktaş - Çayırova Belediyesi"
+
+
+def test_sport_marker_changes_only_the_title_not_the_uid():
+    match = football()
+    _, events = parse(render_calendar([match], "Test", "", BESIKTAS, stamp=STAMP))
+    assert str(events[0]["UID"]) == f"{match.uid}@{BESIKTAS.uid_domain}"
+
+
+def test_summary_teams_reads_marked_and_legacy_titles():
+    assert summary_teams("\u26bd Beşiktaş - Kocaelispor") == ("Beşiktaş", "Kocaelispor")
+    assert summary_teams("\U0001f3c0 Beşiktaş - Çayırova Belediyesi") == ("Beşiktaş", "Çayırova Belediyesi")
+    assert summary_teams("Beşiktaş - Kocaelispor") == ("Beşiktaş", "Kocaelispor")  # işaretsiz eski yayınlar
+    assert summary_teams("Beşiktaş") is None
 
 
 def test_unknown_time_becomes_a_tentative_all_day_event_not_a_midnight_match():
