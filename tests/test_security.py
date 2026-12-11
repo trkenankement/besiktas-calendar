@@ -340,3 +340,12 @@ def test_calendars_are_validated_before_anything_is_published():
     assert "scripts/validate_calendars.py docs --previous" in validate["run"]
     assert "--require-icalendar" in validate["run"]
     assert 'git show "HEAD:$path"' in validate["run"]
+
+
+def test_ci_drift_check_compares_with_the_canonical_repository_anonymously():
+    job = _ci()["jobs"]["drift"]
+    (step,) = [s for s in job["steps"] if "run" in s]
+    assert step["env"]["REPOSITORY"] == "${{ github.repository }}"
+    assert step["env"]["CANONICAL_REPOSITORY"] == "trkenankement/besiktas-calendar"
+    assert 'git clone --quiet --depth 1 "https://github.com/$CANONICAL_REPOSITORY"' in step["run"]
+    assert "ls-tree -r HEAD -- src tests scripts" in step["run"]

@@ -17,6 +17,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = yaml.safe_load((ROOT / ".github" / "workflows" / "update-calendar.yml").read_text(encoding="utf-8"))
+CI = yaml.safe_load((ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
 MASKED_VALUE = "dummy-" * 3  # uydurma değer; günlükte görünmemesi sınanır
 ENV = {"GITHUB_TOKEN": MASKED_VALUE, "OWNER": "octo", "OWNER_ID": "42", "GITHUB_REPOSITORY": "octo/repo", "GH_TOKEN": MASKED_VALUE}
 
@@ -221,3 +222,54 @@ def test_validation_rejects_a_broken_feed(tmp_path):
     result = run_validate_step(work, tmp_path)
 
     assert result.returncode == 1 and "CRLF" in result.stdout
+
+
+# --- CI: ortak motorun kopyaları kaynakla aynı mı? --------------------------------------------------
+
+
+def _engine_repo(path: Path, extra: str = "") -> Path:
+    for folder in ("src", "tests", "scripts"):
+        (path / folder).mkdir(parents=True)
+        (path / folder / "a.py").write_text("x = 1\n" + (extra if folder == "src" else ""), encoding="utf-8")
+    (path / "README.md").write_text(f"{path.name}\n", encoding="utf-8")  # kulübe özgü dosyalar karşılaştırılmaz
+    subprocess.run(["git", "init", "-q", "-b", "main", str(path)], check=True)
+    git("add", ".", cwd=path)
+    git("-c", "user.name=K", "-c", "user.email=k@example.com", "commit", "-q", "-m", "ilk", cwd=path)
+    return path
+
+
+def run_drift_step(work: Path, canonical: Path, repository: str):
+    step = next(s for s in CI["jobs"]["drift"]["steps"] if s.get("run"))
+    script = step["run"].replace('"https://github.com/$CANONICAL_REPOSITORY"', f'"{canonical.as_posix()}"')
+    env = {**step["env"], "REPOSITORY": repository, "RUNNER_TEMP": str(work.parent / "runner")}
+    return run_bash(script, work, env)
+
+
+@pytest.mark.parametrize("repository", ["trkenankement/besiktas-calendar", "baskasi/besiktas-calendar"])
+def test_drift_check_is_a_no_op_in_the_canonical_repository_and_its_forks(tmp_path, repository):
+    work = _engine_repo(tmp_path / "work", extra="farkli = True\n")
+
+    result = run_drift_step(work, tmp_path / "olmayan", repository)
+
+    assert result.returncode == 0, result.stderr
+    assert "karşılaştırma gerekmiyor" in result.stdout
+
+
+def test_drift_check_passes_when_the_copy_matches(tmp_path):
+    canonical = _engine_repo(tmp_path / "canonical")
+    work = _engine_repo(tmp_path / "work")
+
+    result = run_drift_step(work, canonical, "trkenankement/fenerbahce-calendar")
+
+    assert result.returncode == 0, result.stderr
+    assert "aynı." in result.stdout
+
+
+def test_drift_check_fails_and_names_the_file_when_the_copy_differs(tmp_path):
+    canonical = _engine_repo(tmp_path / "canonical")
+    work = _engine_repo(tmp_path / "work", extra="farkli = True\n")
+
+    result = run_drift_step(work, canonical, "trkenankement/galatasaray-calendar")
+
+    assert result.returncode == 1
+    assert "::error::" in result.stdout and "src/a.py" in result.stdout
