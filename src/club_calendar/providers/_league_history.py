@@ -10,7 +10,7 @@ from .. import ics
 from ..club import Club
 from ..http import SourceError
 from ..models import FOOTBALL, SOURCE_LABELS, TURKEY_TZ, Match
-from ..names import fold
+from ..names import fan_name, fold
 
 DEFAULT_LEAGUE_NAME = "Trendyol Süper Lig"
 RECENT_DAYS = 7
@@ -70,8 +70,8 @@ def read_league_history(path: Path, today: date, club: Club) -> dict[int, Match]
 
 def _team_key(name: str) -> str:
     # Only documented display differences between the two fixture sources.
-    name = fold(name)
-    return {"gaziantep futbol kulubu": "gaziantep fk", "istanbul basaksehir fk": "istanbul basaksehir"}.get(name, name)
+    name = fold(fan_name(name))
+    return {"istanbul basaksehir fk": "istanbul basaksehir"}.get(name, name)
 
 
 def same_teams(match: Match, home: str, away: str) -> bool:

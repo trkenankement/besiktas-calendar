@@ -115,3 +115,77 @@ def test_build_publishes_canonical_venues():
     )
     (published,) = unique([match])
     assert published.venue == "Movistar Arena, Madrid"
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Gaziantep Futbol Kulübü", "Gaziantep FK"),
+        ("GAZİANTEP FUTBOL KULÜBÜ", "Gaziantep FK"),
+        ("Eskişehirspor Kulübü", "Eskişehirspor"),
+        ("Muş Spor Kulübü", "Muşspor"),
+        ("Erzincan Futbol Yatırımları", "Erzincanspor"),
+        ("Amed Sportif Faaliyetler", "Amedspor"),
+        ("Bayern Munich", "Bayern Münih"),
+        ("AEK Athens", "AEK"),
+        ("Atleti", "Atletico Madrid"),
+        ("Lask", "LASK"),
+        ("Hapoel TLV", "Hapoel Tel Aviv"),
+        ("H. Beer-Sheva", "Hapoel Beer-Sheva"),
+        ("Real Madrid", "Real Madrid"),
+        ("Paris", "Paris"),  # branş bilinmeden belirsiz: dokunulmaz
+        ("Maccabi", "Maccabi"),
+    ],
+)
+def test_fan_names_for_official_and_abbreviated_opponents(raw, expected):
+    from club_calendar.names import fan_name
+
+    assert fan_name(display_name(raw)) == expected
+
+
+def test_sport_specific_fan_names_do_not_cross_sports():
+    from club_calendar.names import fan_name
+
+    assert fan_name("Paris", "basketball") == "Paris Basketball"
+    assert fan_name("Paris", "football") == "Paris Saint-Germain"
+    assert fan_name("Maccabi", "basketball") == "Maccabi Tel Aviv"
+    assert fan_name("Maccabi", "football") == "Maccabi"
+    assert fan_name("Gaziantep Futbol Kulübü", "football") == "Gaziantep FK"
+
+
+def test_opponents_get_fan_names_but_clubs_keep_their_canonical_names():
+    from club_calendar.club import get_club
+
+    besiktas = get_club("besiktas")
+    assert besiktas.team_name("AMED SPORTİF FAALİYETLER") == "Amedspor"
+    assert besiktas.team_name("Fenerbahce Beko") == "Fenerbahçe"
+
+
+def test_league_history_treats_fan_and_official_names_as_the_same_team():
+    from datetime import date
+
+    from club_calendar.models import FOOTBALL, Match
+    from club_calendar.providers._league_history import same_teams
+
+    old = Match(
+        source="tff", source_id="1", sport=FOOTBALL, competition="Trendyol Süper Lig", round_label="1. Hafta",
+        start=date(2026, 9, 1), home="Amed Sportif Faaliyetler", away="Beşiktaş",
+    )
+    assert same_teams(old, "Amedspor", "Beşiktaş")
+    assert same_teams(old, "AMED SPORTİF FAALİYETLER", "Beşiktaş")
+
+
+def test_build_publishes_fan_names_by_sport():
+    from datetime import datetime
+
+    from club_calendar.build import unique
+    from club_calendar.models import BASKETBALL, FOOTBALL, TURKEY_TZ, Match
+
+    start = datetime(2026, 10, 1, 20, 0, tzinfo=TURKEY_TZ)
+    basketball = Match(source="euroleague", source_id="E1", sport=BASKETBALL, competition="EuroLeague",
+                       round_label="", start=start, home="Paris", away="Beşiktaş")
+    football = Match(source="uefa", source_id="1", sport=FOOTBALL, competition="UEFA", round_label="",
+                     start=start, home="Paris", away="Beşiktaş")
+    assert {(m.sport, m.home) for m in unique([basketball, football])} == {
+        (BASKETBALL, "Paris Basketball"), (FOOTBALL, "Paris Saint-Germain"),
+    }

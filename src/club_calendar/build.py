@@ -18,6 +18,7 @@ from .console import error, log, warn
 from .feeds import feeds_for
 from .http import SourceError, new_session
 from .models import BASKETBALL, FOOTBALL, SPORT_LABELS, TURKEY_TZ, Match
+from .names import fan_name
 from .providers import Provider, providers_for, tff
 from .providers._league_history import read_league_history
 from .providers.bein import fetch_super_lig as fetch_backup_super_lig
@@ -68,8 +69,12 @@ def collect(providers: Iterable[Provider], session: requests.Session, today: dat
 def unique(matches: Iterable[Match]) -> list[Match]:
     by_uid: dict[str, Match] = {}
     for match in matches:
-        if match.venue:
-            match = replace(match, venue=canonical_venue(match.venue))
+        match = replace(
+            match,
+            home=fan_name(match.home, match.sport),
+            away=fan_name(match.away, match.sport),
+            venue=canonical_venue(match.venue),
+        )
         by_uid.setdefault(match.uid, match)
     return sorted(by_uid.values(), key=lambda m: m.sort_key)
 

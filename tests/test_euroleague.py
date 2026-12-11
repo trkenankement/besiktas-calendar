@@ -42,7 +42,7 @@ def test_home_game_is_parsed_with_utc_converted_to_turkey_time():
 def test_away_game_uses_the_opponents_short_name_and_venue():
     away_game = fixture_json("euroleague_games_besiktas.json")["data"][0]
     match = euroleague.parse_game(away_game, "EuroLeague", BESIKTAS)
-    assert (match.home, match.away) == ("Maccabi", "Beşiktaş")
+    assert (match.home, match.away) == ("Maccabi Tel Aviv", "Beşiktaş")  # kaynakta kısa ad: "Maccabi"
     assert match.start == datetime(2026, 9, 30, 21, 5, tzinfo=TURKEY_TZ)
     assert match.venue == "Aleksandar Nikolic Hall"
 

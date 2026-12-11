@@ -12,7 +12,7 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
-from .names import VENUE_ALIASES, display_name, fold, venue_index
+from .names import VENUE_ALIASES, display_name, fan_name, fold, venue_index
 from .names import canonical_venue as _canonical_venue
 
 
@@ -51,7 +51,7 @@ class Club:
 
     def team_name(self, raw: str) -> str:
         """Tanınan kulüpler iki tarafta da aynı sponsorsuz adla yazılır."""
-        return canonical_team_name(raw) or display_name(raw)
+        return canonical_team_name(raw) or fan_name(display_name(raw))
 
 
 CLUBS: dict[str, Club] = {

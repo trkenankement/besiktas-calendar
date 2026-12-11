@@ -79,6 +79,39 @@ def english_title(raw: str) -> str:
     return " ".join(_english_token(token, i == 0) for i, token in enumerate(text.split(" ")))
 
 
+# Rakipler taraftarın kullandığı kısa adla yazılır (resmî/ticari unvan, İngilizce kısaltma yerine).
+# Anahtarlar fold() ile karşılaştırılır; büyük harfli ve aksansız yazımlar da eşleşir.
+FAN_NAMES = {
+    "Gaziantep Futbol Kulübü": "Gaziantep FK",
+    "Eskişehirspor Kulübü": "Eskişehirspor",
+    "Muş Spor Kulübü": "Muşspor",
+    "Erzincan Futbol Yatırımları": "Erzincanspor",
+    "Amed Sportif Faaliyetler": "Amedspor",
+    "Bayern Munich": "Bayern Münih",
+    "Bayern München": "Bayern Münih",
+    "AEK Athens": "AEK",
+    "Atleti": "Atletico Madrid",
+    "Lask": "LASK",
+    "Hapoel TLV": "Hapoel Tel Aviv",
+    "H. Beer-Sheva": "Hapoel Beer-Sheva",
+}
+# Aynı kısa ad iki branşta farklı kulübü gösterir (UEFA'da "Paris" PSG, EuroLeague'de Paris Basketball).
+SPORT_FAN_NAMES = {
+    "basketball": {"Paris": "Paris Basketball", "Maccabi": "Maccabi Tel Aviv"},
+    "football": {"Paris": "Paris Saint-Germain"},
+}
+_FAN_NAMES = {fold(raw): name for raw, name in FAN_NAMES.items()}
+_SPORT_FAN_NAMES = {sport: {fold(raw): name for raw, name in names.items()} for sport, names in SPORT_FAN_NAMES.items()}
+
+
+def fan_name(name: str, sport: str | None = None) -> str:
+    """Bilinen resmî/kısaltılmış rakip adlarını taraftar biçimine çevirir; diğerleri olduğu gibi kalır."""
+    key = fold(" ".join((name or "").split()))
+    if sport is not None and key in _SPORT_FAN_NAMES.get(sport, {}):
+        return _SPORT_FAN_NAMES[sport][key]
+    return _FAN_NAMES.get(key, name)
+
+
 def join_parts(*parts: str) -> str:
     return ", ".join(part for part in parts if part)
 
