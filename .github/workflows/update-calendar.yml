@@ -25,22 +25,29 @@ concurrency:
   cancel-in-progress: false
 
 # Eylemler tam commit numarasına sabitlidir (sürüm yorumda). Güncellemek için yeni sürümün
-# commit numarasını bulup buradaki numarayı ve yorumu değiştirin.
+# commit numarasını bulup buradaki numarayı ve yorumu değiştirin (Dependabot da haftalık önerir).
+#
+# Üç iş vardır:
+# - build: yalnızca okuma yetkisiyle paketleri kurar, testleri ve üretici kodu çalıştırır, sonucu denetler ve
+#   docs/ klasörünü bir yapıt (artifact) olarak bırakır.
+# - publish: yazma yetkisi yalnızca buradadır; hiçbir paket kurmaz ve proje kodu çalıştırmaz. Yapıtta
+#   yalnızca beklenen dosyaların değiştiğini ve bağış adresinin doğru olduğunu denetleyip commit atar.
+# - deploy: GitHub Pages'e yayınlar.
 jobs:
   build:
     # ubuntu-latest 19 Ekim 2026'da Ubuntu 26'ya geçecek; günlük iş doğrulanmış imajda kalsın.
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     permissions:
-      contents: write # docs/ değişirse commit atmak için
+      contents: read
 
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 0
+          # Yalnızca son commit gerekir ("Validate calendars" onu `git show HEAD:` ile okur).
+          fetch-depth: 1
           # Token diskte kalmasın: paket kurulumu, testler ve üretici kod onu göremesin.
-          # Yalnızca aşağıdaki "Commit changes" adımına açıkça verilir.
           persist-credentials: false
 
       - name: Set up Python
@@ -48,16 +55,20 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: pyproject.toml
+          cache-dependency-path: requirements-lock.txt
 
       - name: Install
-        run: python -m pip install -e ".[dev]"
+        # Tüm paketler requirements-lock.txt'teki tam sürüm ve sha256 özetleriyle kurulur; proje kendisi
+        # bağımlılık çözmeden ve derleme ortamı indirmeden (lock'taki setuptools ile) eklenir.
+        run: |
+          python -m pip install --require-hashes -r requirements-lock.txt
+          python -m pip install --no-deps --no-build-isolation -e .
 
       - name: Run tests
         run: python -m pytest
 
-      # Sayfada gösterilen GitHub takipçi ve yıldız sayısı. Alınamazsa önceki docs/stats.json korunur.
-      # Belirteç yalnızca güvenilir `gh` komutuna verilir; proje kodu bu adımda çalışmaz.
+      # Sayfada gösterilen GitHub izleyici ve yıldız sayısı. Alınamazsa önceki docs/stats.json korunur.
+      # Belirteç (bu işte yalnızca okuma yetkili) yalnızca güvenilir `gh` komutuna verilir; proje kodu bu adımda çalışmaz.
       - name: Fetch repository stats
         env:
           GH_TOKEN: ${{ github.token }}
@@ -76,14 +87,95 @@ jobs:
           CALENDAR_SCOPE: ${{ (github.event_name == 'schedule' && endsWith(github.event.schedule, ' 1-6') && 'recent') || inputs.scope || 'full' }}
         run: python -m club_calendar --scope "$CALENDAR_SCOPE"
 
+      # Yayından önce son bir denetim: her ICS icalendar ile ve yapısal olarak geçerli mi (VCALENDAR, benzersiz
+      # UID, CRLF, ≤75 oktet satır, DTSTART), tüm-maçlar akışı futbol ∪ basketbol mu, gelecekteki maç sayısı
+      # bir önceki commit'e göre yarıdan fazla düşmüş mü? Sorun varsa hiçbir şey yayınlanmaz.
+      - name: Validate calendars
+        run: |
+          set -euo pipefail
+          previous="$RUNNER_TEMP/previous-docs"
+          mkdir -p "$previous"
+          for path in docs/*.ics; do
+            git show "HEAD:$path" > "$previous/${path#docs/}" 2>/dev/null || rm -f "$previous/${path#docs/}"
+          done
+          python scripts/validate_calendars.py docs --previous "$previous" --require-icalendar
+
+      - name: Upload site files
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: site
+          path: docs
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write # docs/ değişirse commit atmak için
+
+    # Bu işte hiçbir paket kurulmaz ve proje kodu çalışmaz: yapıttaki dosyalar yalnızca okunur, karşılaştırılır
+    # ve kopyalanır.
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Son commit yeterli: "45 gündür sessiz mi?" denetimi yalnızca son commit'in tarihine bakar,
+          # yeniden deneme de gerektiğinde eksik commit'leri kendisi çeker.
+          fetch-depth: 1
+          # Belirteç diskte kalmaz; yalnızca "Commit changes" adımına açıkça verilir.
+          persist-credentials: false
+
+      - name: Download site files
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: ${{ runner.temp }}/site
+
+      # Yapıt, paket ve proje kodu çalıştıran bir işten gelir: yalnızca beklenen dosyalar değişmiş olabilir
+      # ve sayfadaki bağış adresi depodaki (donate.py) adresle aynı olmalıdır. Denetim geçerse docs/'a kopyalanır.
+      - name: Check site files
+        env:
+          SITE: ${{ runner.temp }}/site
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$*"; exit 1; }
+          [ -f "$SITE/index.html" ] || fail "Yapıtta index.html yok."
+          if [ -n "$(find "$SITE" -mindepth 1 ! -type f ! -type d -print -quit)" ]; then
+            fail "Yapıtta normal dosya olmayan bir öğe (ör. sembolik bağlantı) var."
+          fi
+          while IFS= read -r -d '' file; do
+            name=${file#"$SITE"/}
+            [[ "$name" =~ ^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*)*$ ]] || fail "Beklenmeyen dosya adı: $name"
+            case "$name" in
+              */*) ;; # alt klasörlerdeki dosyalar ancak değişmemişse kabul edilir
+              *.ics | index.html | stats.json | og.png | last_check.txt) continue ;;
+            esac
+            cmp -s "$file" "docs/$name" || fail "Beklenmeyen değişiklik: docs/$name (yalnızca *.ics, index.html, stats.json ve og.png değişebilir)."
+          done < <(find "$SITE" -type f -print0)
+
+          # Bağış adresi proje kodu çalıştırılmadan, kaynak dosyadan metin olarak okunur.
+          expected=$(sed -nE 's/^USDT_ADDRESS = "(0x[0-9a-f]{40})"$/\1/p' src/club_calendar/donate.py)
+          [ "$(printf '%s\n' "$expected" | grep -c .)" -eq 1 ] || fail "donate.py'de tek bir USDT_ADDRESS bulunamadı."
+          found=$({ grep -oiE '0x[0-9a-f]{40}' "$SITE/index.html" || true; } | tr 'A-F' 'a-f' | sort -u)
+          if [ "$found" != "$expected" ]; then
+            fail "index.html'de tam olarak bir USDT adresi olmalı ve donate.py'deki adresle ($expected) aynı olmalı; bulunan: $(printf '%s' "$found" | tr '\n' ' ')"
+          fi
+
+          cp -R "$SITE"/. docs/
+          echo "Yapıt denetlendi ve docs/ klasörüne kopyalandı."
+
       - name: Commit changes
-        if: github.ref == 'refs/heads/main'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
           OWNER_ID: ${{ github.repository_owner_id }}
         run: |
           set -euo pipefail
+          # Her git çağrısı sistemdeki git ile ve depo kancaları (hooks) devre dışı bırakılarak yapılır.
+          git() { /usr/bin/git -c core.hooksPath=/dev/null "$@"; }
           # Otomatik commit'ler depo sahibinin (noreply) kimliğiyle atılır.
           git config user.name "$OWNER"
           git config user.email "${OWNER_ID}+${OWNER}@users.noreply.github.com"
@@ -106,15 +198,15 @@ jobs:
           fi
 
       - name: Upload site
-        if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: docs
 
   deploy:
     if: github.ref == 'refs/heads/main'
-    needs: build
+    needs: publish
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       pages: write # Pages'e yayınlamak için
       id-token: write # yayının doğru kaynaktan geldiğini doğrulamak için

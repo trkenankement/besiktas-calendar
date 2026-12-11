@@ -1,0 +1,89 @@
+name: CI
+
+# Pull request'lerde ve dallara gönderimde testler, lint ve güvenlik taraması çalışır.
+# Bu iş akışı hiçbir şey yayınlamaz: yalnızca okuma yetkisiyle çalışır, belirteç ya da gizli
+# anahtar kullanmaz. (Yayın iş akışı update-calendar.yml'dir.)
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Eylemler tam commit numarasına sabitlidir (sürüm yorumda); update-calendar.yml ile aynı sürümler.
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Install
+        # Tüm paketler requirements-lock.txt'teki tam sürüm ve sha256 özetleriyle kurulur; proje kendisi
+        # bağımlılık çözmeden ve derleme ortamı indirmeden (lock'taki setuptools ile) eklenir.
+        run: |
+          python -m pip install --require-hashes -r requirements-lock.txt
+          python -m pip install --no-deps --no-build-isolation -e .
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Lint (ruff)
+        run: ruff check src tests scripts
+
+      - name: Security scan (bandit)
+        run: bandit -r src scripts -q
+
+  # Ortak motor (src/, tests/, scripts/) üç kulüp deposunda aynıdır ve önce besiktas-calendar'da değişir.
+  # Diğer kopyalarda bu iş, kopyanın kaynakla birebir aynı olduğunu git nesne özetleriyle doğrular;
+  # kaynağın kendisinde (ve onun çatallarında) hiçbir şey yapmaz. Klonlama anonimdir, belirteç kullanılmaz.
+  drift:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare shared engine with the canonical repository
+        env:
+          REPOSITORY: ${{ github.repository }}
+          CANONICAL_REPOSITORY: trkenankement/besiktas-calendar
+        run: |
+          set -euo pipefail
+          if [ "${REPOSITORY#*/}" = "${CANONICAL_REPOSITORY#*/}" ]; then
+            echo "$REPOSITORY ortak motorun kaynağı; karşılaştırma gerekmiyor."
+            exit 0
+          fi
+          canonical="$RUNNER_TEMP/canonical"
+          rm -rf "$canonical"
+          GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 "https://github.com/$CANONICAL_REPOSITORY" "$canonical"
+          ours=$(git ls-tree -r HEAD -- src tests scripts)
+          theirs=$(git -C "$canonical" ls-tree -r HEAD -- src tests scripts)
+          if [ "$ours" != "$theirs" ]; then
+            echo "::error::src/, tests/ ya da scripts/ $CANONICAL_REPOSITORY ile aynı değil. Ortak motor önce orada değiştirilmeli ve buraya aynen taşınmalı."
+            diff <(printf '%s\n' "$theirs") <(printf '%s\n' "$ours") || true
+            exit 1
+          fi
+          echo "src/, tests/ ve scripts/ $CANONICAL_REPOSITORY ile aynı."

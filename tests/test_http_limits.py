@@ -1,7 +1,7 @@
 import pytest
+from helpers import FakeSession
 from urllib3.response import HTTPResponse
 
-from helpers import FakeSession
 from club_calendar import http
 
 
