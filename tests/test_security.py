@@ -293,19 +293,19 @@ def test_shell_scripts_do_not_interpolate_github_expressions():
             assert "${{" not in step.get("run", ""), f"{path.name}: {step['name']}"
 
 
-def test_data_is_refreshed_once_a_day_shortly_after_midnight_turkey_time():
-    """Türkiye UTC+3'tür: 21:xx UTC = gece 00:xx. Saatlik ya da sık bir zamanlama yanlışlıkla eklenemez."""
+def test_data_has_a_nightly_refresh_and_a_morning_backup():
+    """Gece taraması ve sabah yedek tetiklemesi günde iki çalışmayla sınırlıdır."""
     workflow = _workflow()
     schedule = _triggers(workflow)["schedule"]
-    assert len(schedule) == 2
-    recent, full = (entry["cron"].split() for entry in schedule)
-    assert recent[:4] == full[:4]
-    minute, hour, day, month, _ = recent
-    assert (day, month, hour) == ("*", "*", "21")
-    assert minute.isdigit() and minute != "0"
-    assert (recent[4], full[4]) == ("1-6", "0")
+    assert len(schedule) == 3
+    recent, full, backup = (entry["cron"].split() for entry in schedule)
+    minute = recent[0]
+    assert minute.isdigit() and 1 <= int(minute) <= 59
+    assert recent == [minute, "21", "*", "*", "1-6"]  # Salı–pazar 00:xx TSİ
+    assert full == [minute, "21", "*", "*", "0"]  # Pazartesi 00:xx TSİ
+    assert backup == [minute, "5", "*", "*", "*"]  # Her gün 08:xx TSİ
     update = next(step for step in workflow["jobs"]["build"]["steps"] if step["name"] == "Update calendars")
-    assert "endsWith(github.event.schedule, ' 1-6')" in update["env"]["CALENDAR_SCOPE"]
+    assert "!endsWith(github.event.schedule, ' 0') && 'recent'" in update["env"]["CALENDAR_SCOPE"]
     assert '"$CALENDAR_SCOPE"' in update["run"]
 
 
@@ -318,7 +318,7 @@ def test_runners_are_pinned_to_a_specific_image():
 def test_ci_runs_tests_lint_and_security_scan_on_supported_pythons():
     job = _ci()["jobs"]["test"]
     versions = job["strategy"]["matrix"]["python-version"]
-    assert "3.11" in versions and "3.13" in versions  # pyproject'teki en düşük sürüm ve en yenisi
+    assert {"3.11", "3.12", "3.13"} <= set(versions)
     scripts = "\n".join(step.get("run", "") for step in job["steps"])
     assert "python -m pytest" in scripts
     assert "ruff check src tests" in scripts

@@ -4,10 +4,12 @@ on:
   push:
     branches: [main]
   schedule:
-    # Günde bir kez, gece 00:07 (Türkiye saati = 21:07 UTC). Tam :00 yerine :07 seçildi: GitHub yoğun
+    # Ana çalışma gece 00:07 (Türkiye saati = 21:07 UTC). Tam :00 yerine :07 seçildi: GitHub yoğun
     # saat başlarında zamanlanmış işleri geciktirebilir ya da düşürebilir.
     - cron: "7 21 * * 1-6" # Türkiye saatiyle salı–pazar: yakın maçlar
     - cron: "7 21 * * 0"   # Türkiye saatiyle pazartesi: tam sezon
+    # Gece tetiklemesi gecikirse sabah yakın maçları yenilemek için ikinci çalışma (Türkiye saatiyle 08:07).
+    - cron: "7 5 * * *"
   workflow_dispatch:
     inputs:
       scope:
@@ -88,7 +90,7 @@ jobs:
       # ve bir önceki sağlam site yayında kalır.
       - name: Update calendars
         env:
-          CALENDAR_SCOPE: ${{ (github.event_name == 'schedule' && endsWith(github.event.schedule, ' 1-6') && 'recent') || inputs.scope || 'full' }}
+          CALENDAR_SCOPE: ${{ (github.event_name == 'schedule' && !endsWith(github.event.schedule, ' 0') && 'recent') || inputs.scope || 'full' }}
           CLUB_CALENDAR_ACCEPT_SHRINK: ${{ inputs.accept_shrink && '1' || '' }}
         run: python -m club_calendar --scope "$CALENDAR_SCOPE"
 
