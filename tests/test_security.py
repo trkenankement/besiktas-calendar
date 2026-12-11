@@ -331,3 +331,12 @@ def test_dependencies_are_installed_only_from_the_hashed_lock():
                     ), f"{path.name}: {line.strip()}"
         uses = [s for s in _steps(_load(path)) if s.get("uses", "").startswith("actions/setup-python@")]
         assert all(s["with"]["cache-dependency-path"] == "requirements-lock.txt" for s in uses), path.name
+
+
+def test_calendars_are_validated_before_anything_is_published():
+    steps = [step["name"] for step in _workflow()["jobs"]["build"]["steps"]]
+    assert steps.index("Validate calendars") == steps.index("Update calendars") + 1
+    validate = next(step for step in _workflow()["jobs"]["build"]["steps"] if step["name"] == "Validate calendars")
+    assert "scripts/validate_calendars.py docs --previous" in validate["run"]
+    assert "--require-icalendar" in validate["run"]
+    assert 'git show "HEAD:$path"' in validate["run"]

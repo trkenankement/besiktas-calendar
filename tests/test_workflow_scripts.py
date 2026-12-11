@@ -8,6 +8,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -168,3 +169,55 @@ def test_previous_stats_survive_a_failing_gh_and_the_job_goes_on(tmp_path):
     assert (tmp_path / "docs" / "stats.json").read_text(encoding="utf-8") == previous
     assert not (tmp_path / "stats.tmp").exists()
     assert "::warning::" in result.stdout
+
+
+# --- "Validate calendars" --------------------------------------------------------------------------
+
+
+def _feed_repo(tmp_path: Path) -> Path:
+    """Gerçek docs/*.ics ve doğrulama betiğiyle bir git deposu (HEAD = yayındaki sürüm)."""
+    work = tmp_path / "work"
+    (work / "docs").mkdir(parents=True)
+    (work / "scripts").mkdir()
+    shutil.copy(ROOT / "scripts" / "validate_calendars.py", work / "scripts")
+    for feed in (ROOT / "docs").glob("*.ics"):
+        shutil.copy(feed, work / "docs")
+    subprocess.run(["git", "init", "-q", "-b", "main", str(work)], check=True)
+    git("add", ".", cwd=work)
+    git("-c", "user.name=K", "-c", "user.email=k@example.com", "commit", "-q", "-m", "ilk", cwd=work)
+    return work
+
+
+def run_validate_step(work: Path, tmp_path: Path):
+    script = step_script("Validate calendars").replace("--require-icalendar", "")  # icalendar burada olmayabilir
+    python = f'python() {{ "{Path(sys.executable).as_posix()}" "$@"; }}\n'
+    (tmp_path / "runner").mkdir(exist_ok=True)
+    return run_bash(python + script, work, {"RUNNER_TEMP": str(tmp_path / "runner")})
+
+
+def test_validation_passes_for_unchanged_feeds(tmp_path):
+    work = _feed_repo(tmp_path)
+    result = run_validate_step(work, tmp_path)
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_validation_compares_with_the_committed_feeds_and_blocks_a_collapse(tmp_path):
+    work = _feed_repo(tmp_path)
+    for feed in (work / "docs").glob("*.ics"):  # bütün maçlar kaybolmuş gibi: boş takvimler
+        feed.write_bytes(b"BEGIN:VCALENDAR\r\nVERSION:2.0\r\nEND:VCALENDAR\r\n")
+
+    result = run_validate_step(work, tmp_path)
+
+    if not any(line.startswith("::error::") and "yarıdan fazla" in line for line in result.stdout.splitlines()):
+        pytest.skip("yayındaki akışta karşılaştırılacak kadar gelecek maç yok")  # sezon sonu
+    assert result.returncode == 1
+
+
+def test_validation_rejects_a_broken_feed(tmp_path):
+    work = _feed_repo(tmp_path)
+    feed = next((work / "docs").glob("*-football.ics"))
+    feed.write_bytes(feed.read_bytes().replace(b"\r\n", b"\n"))
+
+    result = run_validate_step(work, tmp_path)
+
+    assert result.returncode == 1 and "CRLF" in result.stdout

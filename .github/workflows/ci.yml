@@ -48,7 +48,7 @@ jobs:
         run: python -m pytest
 
       - name: Lint (ruff)
-        run: ruff check src tests
+        run: ruff check src tests scripts
 
       - name: Security scan (bandit)
-        run: bandit -r src -q
+        run: bandit -r src scripts -q

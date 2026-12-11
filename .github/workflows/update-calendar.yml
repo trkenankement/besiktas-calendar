@@ -80,6 +80,19 @@ jobs:
           CALENDAR_SCOPE: ${{ (github.event_name == 'schedule' && endsWith(github.event.schedule, ' 1-6') && 'recent') || inputs.scope || 'full' }}
         run: python -m club_calendar --scope "$CALENDAR_SCOPE"
 
+      # Yayından önce son bir denetim: her ICS icalendar ile ve yapısal olarak geçerli mi (VCALENDAR, benzersiz
+      # UID, CRLF, ≤75 oktet satır, DTSTART), tüm-maçlar akışı futbol ∪ basketbol mu, gelecekteki maç sayısı
+      # bir önceki commit'e göre yarıdan fazla düşmüş mü? Sorun varsa hiçbir şey yayınlanmaz.
+      - name: Validate calendars
+        run: |
+          set -euo pipefail
+          previous="$RUNNER_TEMP/previous-docs"
+          mkdir -p "$previous"
+          for path in docs/*.ics; do
+            git show "HEAD:$path" > "$previous/${path#docs/}" 2>/dev/null || rm -f "$previous/${path#docs/}"
+          done
+          python scripts/validate_calendars.py docs --previous "$previous" --require-icalendar
+
       - name: Commit changes
         if: github.ref == 'refs/heads/main'
         env:
