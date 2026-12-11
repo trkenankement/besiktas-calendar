@@ -16,7 +16,7 @@ from ..console import warn
 from ..http import SourceError, get_json
 from ..models import BASKETBALL, Match, kickoff_or_day
 from ..names import display_name, join_parts
-from ._common import guard_skipped
+from ._common import guard_skipped, is_club_side
 
 API_URL = "https://miniappapi.tbf.org.tr/webapi-service/api"
 LEAGUE_PREFIX = "bsl"
@@ -106,7 +106,7 @@ def _club_matches(session: requests.Session, club: Club, league_id: int, season_
         budget.rows += len(rows)
         for row in rows:
             teams = (row.get("homeTeam") or {}).get("name", ""), (row.get("awayTeam") or {}).get("name", "")
-            if not _in_season(row, season_id) or not any(club.matches(name) for name in teams):
+            if not _in_season(row, season_id) or not any(is_club_side(club, name) for name in teams):
                 continue
             match = parse_row(row, club)
             if match is None:

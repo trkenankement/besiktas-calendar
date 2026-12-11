@@ -87,6 +87,16 @@ def date_problems(matches: list[Match], today: date) -> list[str]:
     return [f"{m.home} - {m.away} ({m.competition}) maçının tarihi mantıksız: {m.day:%d.%m.%Y}" for m in off[:5]]
 
 
+def name_warnings(matches: list[Match], club: Club) -> list[str]:
+    """Kulübün kendi tarafı kanonik adla yazılmamışsa (yeni sponsor adı vb.) takma ad eksik demektir."""
+    unknown = sorted({
+        f"{m.home} - {m.away} ({m.competition})" for m in matches if club.name not in (m.home, m.away)
+    })
+    return [
+        f"Kulübün kendi takım adı tanınmadı: {item}; club.py'deki TEAM_ALIASES güncellenmeli" for item in unknown[:5]
+    ]
+
+
 def write_outputs(out_dir: Path, matches: list[Match], now: datetime, club: Club) -> dict[str, bool]:
     """Dosyaları yazar; yalnızca gerçekten değişenler için True döndürür."""
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -111,7 +121,9 @@ def write_outputs(out_dir: Path, matches: list[Match], now: datetime, club: Club
     return changed
 
 
-def write_step_summary(outcomes: list[Outcome], matches: list[Match], club: Club) -> None:
+def write_step_summary(
+    outcomes: list[Outcome], matches: list[Match], club: Club, warnings: Iterable[str] = (),
+) -> None:
     path = os.environ.get("GITHUB_STEP_SUMMARY")
     if not path:
         return
@@ -121,6 +133,7 @@ def write_step_summary(outcomes: list[Outcome], matches: list[Match], club: Club
         lines.append(f"| {outcome.provider.name} | {status} | {len(outcome.matches)} |")
     football = sum(1 for m in matches if m.sport == FOOTBALL)
     lines += ["", f"Toplam: **{football}** futbol, **{len(matches) - football}** basketbol maçı."]
+    lines += [f"- ⚠️ {message}" for message in warnings]
     with open(path, "a", encoding="utf-8") as handle:
         handle.write("\n".join(lines) + "\n")
 
@@ -181,7 +194,10 @@ def run(
 
     matches = unique(m for outcome in outcomes for m in outcome.matches)
     errors += coverage_problems(matches) + date_problems(matches, now.date())
-    write_step_summary(outcomes, matches, club)
+    warnings = name_warnings(matches, club)
+    for message in warnings:
+        warn(message)
+    write_step_summary(outcomes, matches, club, warnings)
 
     if errors:
         for message in errors:

@@ -15,6 +15,7 @@ from ..console import log
 from ..http import SourceError, get_html, get_json
 from ..models import TURKEY_TZ, Match
 from ..names import display_name
+from ._common import is_club_side
 from ._league_history import read_league_history, recent_weeks, same_teams, season_start
 
 FIXTURE_URL = "https://www.beinsports.com.tr/lig/super-lig/fikstur"
@@ -25,7 +26,7 @@ ORG_ID = 18
 def _updated_match(old: Match, rows: list[dict], week: int, club: Club) -> Match:
     candidates = [
         row for row in rows
-        if club.matches(row["homeTeam"]["name"]) or club.matches(row["awayTeam"]["name"])
+        if is_club_side(club, row["homeTeam"]["name"]) or is_club_side(club, row["awayTeam"]["name"])
     ]
     if len(candidates) != 1:
         raise SourceError(f"beIN SPORTS: {week}. haftada kulübün tek maçı bulunamadı")

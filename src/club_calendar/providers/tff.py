@@ -14,6 +14,7 @@ from ..console import log, warn
 from ..http import SourceError, get_html
 from ..models import FOOTBALL, Match, kickoff_or_day
 from ..names import display_name, fold, join_parts, tr_lower
+from ._common import is_club_side
 from ._league_history import DEFAULT_LEAGUE_NAME, recent_weeks, same_teams, season_start
 
 BASE_URL = "https://www.tff.org/Default.aspx"
@@ -104,7 +105,7 @@ def parse_week(html: str, club: Club) -> list[Fixture]:
     for row in soup.select("tr.haftaninMaclariTr"):
         home = _text(row.select_one("td.haftaninMaclariEv"))
         away = _text(row.select_one("td.haftaninMaclariDeplasman"))
-        if not (club.matches(home) or club.matches(away)):
+        if not (is_club_side(club, home) or is_club_side(club, away)):
             continue
         date_text = _text(row.find("span", id=re.compile(r"lblTarih$")))
         time_text = _text(row.find("span", id=re.compile(r"lblSaat$")))
@@ -209,7 +210,7 @@ def parse_cup(html: str, club: Club) -> list[Match]:
             continue
         home = _text(row.find(id=re.compile(r"lblTakim1$")))
         away = _text(row.find(id=re.compile(r"lblTakim2$")))
-        if not (club.matches(home) or club.matches(away)):
+        if not (is_club_side(club, home) or is_club_side(club, away)):
             continue
         found = _CUP_DATE.search(_text(span))
         month = _TR_MONTHS.get(tr_lower(found.group(2))) if found else None
@@ -250,7 +251,7 @@ def parse_super_cup(html: str, since: date, club: Club) -> list[Match]:
             continue
         day = _DATE.fullmatch(_text(cells[0]))
         home, away = _text(cells[2]), _text(cells[4])
-        if not day or not (club.matches(home) or club.matches(away)):
+        if not day or not (is_club_side(club, home) or is_club_side(club, away)):
             continue
         played = date(int(day.group(3)), int(day.group(2)), int(day.group(1)))
         if played < since:

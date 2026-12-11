@@ -19,7 +19,7 @@ from .names import display_name, fold
 class Club:
     key: str  # dosya adları ve UID alanı için ASCII ad, ör. "besiktas"
     name: str  # başlıklarda ve maç özetlerinde görünen ad, ör. "Beşiktaş"
-    match_terms: tuple[str, ...]  # kaynaklardaki takım adında aranan ASCII ve küçük harfli parçalar
+    match_terms: tuple[str, ...]  # tanınmayan yeni yazımları fark etmek için adda aranan ASCII ve küçük harfli parçalar
     uefa_team_id: str  # match.uefa.com takım kimliği (kulüp o sezon Avrupa'da oynamıyorsa da geçerlidir)
     euroleague_code: str | None = None  # EuroLeague/EuroCup takım kodu; kulüp orada oynamıyorsa None
 
@@ -36,7 +36,15 @@ class Club:
         """Takvim etkinliklerinin UID alanı; değişirse aboneler etkinlikleri yeniden yükler, o yüzden sabit kalmalı."""
         return f"{self.key}-calendar"
 
-    def matches(self, team_name: str) -> bool:
+    def matches(self, team_name: str | None) -> bool:
+        """Takımın kendisi mi? Yalnızca kanonik ad ve TEAM_ALIASES'taki yazımlar kabul edilir.
+
+        Alt dize eşlemesi "Fenerbahçe Koleji", "Beşiktaş Belediyesi" gibi başka takımları da seçerdi.
+        """
+        return canonical_team_name(team_name) == self.name
+
+    def mentions(self, team_name: str | None) -> bool:
+        """Adda kulübün adı geçiyor mu (kulübün kendisi olmasa da)? Yeni sponsor yazımlarını fark etmek için."""
         folded = fold(team_name or "")
         return any(term in folded for term in self.match_terms)
 
@@ -58,7 +66,7 @@ CLUBS: dict[str, Club] = {
 # Yalnızca doğrulanmış kaynak adları eşlenir; benzer adlı başka takımlar eşlenmez.
 # Yeni sponsor yazımları görüldüğünde bu sözlük ve regresyon örnekleri birlikte güncellenir.
 TEAM_ALIASES = {
-    "besiktas": ("Besiktas", "Besiktas Istanbul", "Besiktas Gain", "Besiktas Gain Istanbul"),
+    "besiktas": ("Besiktas", "Besiktas Istanbul", "Besiktas Fuzul", "Besiktas Gain", "Besiktas Gain Istanbul"),
     "fenerbahce": (
         "Fenerbahce", "Fenerbahce Tarfin", "Fenerbahce Tarfin Istanbul",
         "Fenerbahce Beko", "Fenerbahce Beko Istanbul",
