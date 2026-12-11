@@ -12,7 +12,8 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
-from .names import display_name, fold
+from .names import VENUE_ALIASES, display_name, fold, venue_index
+from .names import canonical_venue as _canonical_venue
 
 
 @dataclass(frozen=True)
@@ -90,6 +91,26 @@ TEAM_NAMES = {
 def canonical_team_name(raw: str | None) -> str | None:
     """Tanınan kaynak adını kanonik ada çevirir; bilinmeyen adlar için None döndürür."""
     return TEAM_NAMES.get(_team_key(raw))
+
+
+# Kulüp adı geçen tesisler (bkz. names.VENUE_ALIASES); kaynaklar aynı stadı farklı adlarla yazar.
+CLUB_VENUE_ALIASES: dict[str, tuple[str, ...]] = {
+    "Beşiktaş Park, İstanbul": ("Besiktas Park", "Beşiktaş Stadium", "Tüpraş Stadyumu", "Vodafone Park"),
+    "Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu, İstanbul": (
+        "Chobani Stadyumu FB Şükrü Saracoğlu Spor Kompleksi",
+        "Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu",
+        "Chobani Stadium Fenerbahçe Şükrü Saracoğlu",
+        "Fenerbahçe Şükrü Saracoğlu Spor Kompleksi",
+        "Fenerbahçe Şükrü Saracoğlu Stadyumu",
+        "Şükrü Saracoğlu Stadyumu",
+    ),
+}
+_VENUES = venue_index({**VENUE_ALIASES, **CLUB_VENUE_ALIASES})
+
+
+def canonical_venue(raw: str) -> str:
+    """Tesis adını tek biçime çevirir (ör. "Bmw Park" -> "BMW Park, Münih"); tanınmayanlar olduğu gibi kalır."""
+    return _canonical_venue(raw, _VENUES)
 
 
 def get_club(key: str) -> Club:

@@ -45,3 +45,73 @@ def test_english_title_only_touches_all_caps():
 def test_join_parts_skips_empty_values():
     assert join_parts("Stadyum", "", "Şehir") == "Stadyum, Şehir"
     assert join_parts("", "") == ""
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("CHOBANİ STADYUMU FB ŞÜKRÜ SARACOĞLU SPOR KOMPLEKSİ", "Chobani Stadyumu FB Şükrü Saracoğlu Spor Kompleksi"),
+        ("ISONEM PARK GÜRSEL AKSEL SPOR VE SAĞLIKLI YAŞAM M.", "Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam M."),
+        ("BMW PARK", "BMW Park"),
+        ("LDLC ASVEL", "LDLC ASVEL"),
+        ("AEK", "AEK"),
+    ],
+)
+def test_display_name_keeps_acronyms_foreign_words_and_lowercase_ve(raw, expected):
+    assert display_name(raw) == expected
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("BMW PARK", "BMW Park"),
+        ("SAP GARDEN", "SAP Garden"),
+        ("LDLC ARENA", "LDLC Arena"),
+        ("PEACE AND FRIENDSHIP STADIUM", "Peace and Friendship Stadium"),
+        ("ULKER SPORTS AND EVENT HALL", "Ulker Sports and Event Hall"),
+        ("THE ARENA OF THE CITY", "The Arena of the City"),
+        ("RHEIN-NECKAR-ARENA", "Rhein-Neckar-Arena"),
+        ("ARENA 8888 SOFIA", "Arena 8888 Sofia"),
+    ],
+)
+def test_english_title_keeps_acronyms_and_small_words(raw, expected):
+    assert english_title(raw) == expected
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Ulker Sports And Event Hall", "Ülker Spor ve Etkinlik Salonu, İstanbul"),
+        ("Ülker Spor ve Etkinlik Salonu, İstanbul", "Ülker Spor ve Etkinlik Salonu, İstanbul"),
+        ("Bmw Park", "BMW Park, Münih"),
+        ("BMW Park", "BMW Park, Münih"),
+        ("Sap Garden", "SAP Garden, Münih"),
+        ("Chobanı Stadyumu Fb Şükrü Saracoğlu Spor Kompleksi", "Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu, İstanbul"),
+        ("Fenerbahçe Şükrü Saracoğlu Spor Kompleksi, Istanbul", "Chobani Stadyumu Fenerbahçe Şükrü Saracoğlu, İstanbul"),
+        ("Beşiktaş Stadium, Istanbul", "Beşiktaş Park, İstanbul"),
+        ("Turkcell Basketball Development Center", "Turkcell Basketbol Gelişim Merkezi, İstanbul"),
+        ("Ali Sami Yen Spor Kompleksi, Istanbul", "Ali Sami Yen Spor Kompleksi Rams Park, İstanbul"),
+        ("Başakşehir Fatih Terim, Istanbul", "Başakşehir Fatih Terim, İstanbul"),
+        ("Celtic Park, Glasgow", "Celtic Park, Glasgow"),
+        ("", ""),
+    ],
+)
+def test_the_same_venue_gets_one_turkish_name_with_its_city(raw, expected):
+    from club_calendar.club import canonical_venue
+
+    assert canonical_venue(raw) == expected
+    assert canonical_venue(expected) == expected  # kararlı: önceki takvimden okunan ad değişmez
+
+
+def test_build_publishes_canonical_venues():
+    from datetime import datetime
+
+    from club_calendar.build import unique
+    from club_calendar.models import BASKETBALL, TURKEY_TZ, Match
+
+    match = Match(
+        source="euroleague", source_id="E1", sport=BASKETBALL, competition="EuroLeague", round_label="",
+        start=datetime(2026, 10, 1, 20, 0, tzinfo=TURKEY_TZ), home="Real Madrid", away="Rakip", venue="Movistar Arena",
+    )
+    (published,) = unique([match])
+    assert published.venue == "Movistar Arena, Madrid"

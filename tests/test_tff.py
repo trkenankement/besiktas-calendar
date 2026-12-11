@@ -88,6 +88,19 @@ def test_venue_comes_from_the_match_page():
     assert tff.parse_venue(EMPTY_PAGE) == ""
 
 
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("BEŞİKTAŞ PARK - İSTANBUL - BEŞİKTAŞ", "Beşiktaş Park, İstanbul"),
+        ("ALİ SAMİ YEN SPOR KOMPLEKSİ RAMS PARK - İSTANBUL -", "Ali Sami Yen Spor Kompleksi Rams Park, İstanbul"),
+        ("RHEİN-NECKAR-ARENA - SİNSHEİM", "Rhein-Neckar-Arena, Sinsheim"),
+        (" - ", ""),
+    ],
+)
+def test_venue_parts_are_split_on_every_separator_and_empty_parts_dropped(raw, expected):
+    assert tff.parse_venue(f'<a id="ctl00_lnkStad" href="#">{raw}</a>') == expected
+
+
 def test_excessive_fixture_count_stops_before_venue_requests():
     fixture = tff.parse_week(fixture_text("tff_week_6.html"), BESIKTAS)[0]
     match = tff._to_match(fixture, "Trendyol Süper Lig", "6. Hafta", BESIKTAS)

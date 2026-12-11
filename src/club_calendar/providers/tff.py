@@ -31,6 +31,7 @@ _PENALTIES = re.compile(r"\((\d+)\s*-\s*(\d+)\s*P\.?\)", re.IGNORECASE)
 _TIME = re.compile(r"(\d{1,2}):(\d{2})")
 _MAC_ID = re.compile(r"macId=(\d+)", re.IGNORECASE)
 _SCORE = re.compile(r"(\d+)\s*-\s*(\d+)")
+_VENUE_SEPARATOR = re.compile(r"\s+-(?:\s+|$)")
 _WEEK_LABEL = re.compile(r"\d+\.\s*Hafta")
 _CUP_DATE = re.compile(r"(\d{1,2})\s+([^\d\s]+)\s+(\d{4})(?:\s+(\d{1,2}):(\d{2}))?")
 _TR_MONTHS = {
@@ -132,8 +133,9 @@ def parse_week(html: str, club: Club) -> list[Fixture]:
 def parse_venue(html: str) -> str:
     """Maç detay sayfasından "Stadyum, Şehir" bilgisini çıkarır."""
     link = BeautifulSoup(html, "html.parser").find("a", id=re.compile(r"lnkStad$"))
-    stadium, _, city = _text(link).partition(" - ")
-    return join_parts(display_name(stadium), display_name(city))
+    # Biçim "STADYUM - ŞEHİR - İLÇE"; ilçe boş olabilir ("... - İSTANBUL -"). İlçe şehirle birlikte gereksizdir.
+    parts = [part for part in _VENUE_SEPARATOR.split(_text(link)) if part.strip(" -")]
+    return join_parts(*(display_name(part) for part in parts[:2]))
 
 
 def _with_venues(session: requests.Session, matches: list[Match]) -> list[Match]:

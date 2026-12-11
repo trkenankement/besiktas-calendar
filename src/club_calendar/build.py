@@ -13,7 +13,7 @@ from pathlib import Path
 import requests
 
 from . import ics, site
-from .club import Club
+from .club import Club, canonical_venue
 from .console import error, log, warn
 from .feeds import feeds_for
 from .http import SourceError, new_session
@@ -68,6 +68,8 @@ def collect(providers: Iterable[Provider], session: requests.Session, today: dat
 def unique(matches: Iterable[Match]) -> list[Match]:
     by_uid: dict[str, Match] = {}
     for match in matches:
+        if match.venue:
+            match = replace(match, venue=canonical_venue(match.venue))
         by_uid.setdefault(match.uid, match)
     return sorted(by_uid.values(), key=lambda m: m.sort_key)
 
