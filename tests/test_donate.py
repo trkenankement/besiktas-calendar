@@ -74,7 +74,7 @@ def test_qr_file_scales_and_is_static_content_only():
 def test_donation_sits_collapsed_at_the_very_bottom_after_the_last_check_line():
     assert PAGE.index("Son kontrol") < PAGE.index(f'<details class="donate" id="{donate.ANCHOR}">')
     assert "<summary>Projeyi destekle</summary>" in PAGE
-    assert PAGE.index("</details>") > PAGE.index('id="copy-address"')
+    assert PAGE.rindex("</details>") > PAGE.index('id="copy-address"')
     assert PAGE.rindex("</details>") > PAGE.index('id="maintainer"')  # sayfanın en altındaki bölüm
 
 

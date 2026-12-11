@@ -19,12 +19,13 @@ from icalendar import Calendar
 from club_calendar.ics import escape_text, render_calendar
 from club_calendar.models import FOOTBALL, TURKEY_TZ, Match
 from club_calendar.names import display_name
-from club_calendar.site import CONTENT_SECURITY_POLICY, SCRIPT, STALE_AFTER_HOURS, render_index
+from club_calendar.site import SCRIPT, STALE_AFTER_HOURS, content_security_policy, page_style, render_index
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "update-calendar.yml"
 STAMP = datetime(2026, 9, 20, 12, 0, tzinfo=UTC)
 NOW = datetime(2026, 9, 20, 15, 0, tzinfo=TURKEY_TZ)
+CONTENT_SECURITY_POLICY = content_security_policy(page_style(BESIKTAS))
 
 ICS_PAYLOAD = "Evil\r\nATTENDEE:mailto:evil@example.com\r\nX-INJECT:1\nEND:VEVENT\nBEGIN:VEVENT"
 HTML_PAYLOAD = "<img src=x onerror=alert(1)><script>alert(2)</script>"

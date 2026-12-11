@@ -6,6 +6,7 @@ import base64
 import hashlib
 from datetime import datetime
 from html import escape
+from urllib.parse import quote
 
 from .club import Club
 from .donate import ANCHOR, NETWORK_NAME, QR_FILENAME, USDT_ADDRESS
@@ -23,11 +24,11 @@ WEEKDAYS = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"
 CSS = """
 :root{--bg:#fff;--fg:#111;--muted:#666;--line:#e3e3e3;--card:#f7f7f7;--btn-bg:#111;--btn-fg:#fff;--warn:#b3261e}
 @media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--fg:#f2f2f2;--muted:#a0a0a0;--line:#2a2a2a;--card:#171717;--btn-bg:#f2f2f2;--btn-fg:#111;--warn:#ff8a80}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;border-top:6px solid var(--btn-bg);box-shadow:inset 0 3px var(--accent-2);background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main,footer{max-width:760px;margin:0 auto;padding:32px 16px 0}
 footer{padding-bottom:48px;margin-top:1.5rem;border-top:1px solid var(--line)}
-details.donate{margin-top:1rem}
-details.donate>summary{cursor:pointer;font-weight:600}
+details.donate,details.howto{margin-top:1rem}
+details>summary{cursor:pointer;font-weight:600}
 h1{font-size:1.8rem;margin:0}
 .subtitle{margin:0 0 .8rem;color:var(--muted);font-weight:600}
 h2{font-size:1.15rem;margin:2rem 0 .6rem}
@@ -66,6 +67,7 @@ const ua = navigator.userAgent;
 const platform = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'apple'
   : /Android/.test(ua) ? 'android' : 'other';
 document.documentElement.dataset.platform = platform;
+if (platform === 'android') document.getElementById('nasil').open = true; // Android'de ek adımlar gerekir
 for (const a of document.querySelectorAll('[data-feed]')) {
   const url = new URL(a.dataset.feed, location.href);
   a.href = 'webcal://' + url.host + url.pathname;
@@ -136,18 +138,53 @@ def _csp_hash(inline_source: str) -> str:
     return "'sha256-" + base64.b64encode(digest).decode("ascii") + "'"
 
 
-# Satır içi betik ve stil yalnızca kendi özet değerleriyle çalışır; dışarıdan hiçbir şey yüklenmez.
-CONTENT_SECURITY_POLICY = "; ".join(
-    [
-        "default-src 'none'",
-        f"script-src {_csp_hash(SCRIPT)}",
-        f"style-src {_csp_hash(CSS)}",
-        "img-src 'self' data:",
-        "connect-src 'self'",
-        "base-uri 'none'",
-        "form-action 'none'",
-    ]
+def page_style(club: Club) -> str:
+    """Ortak stil ve kulübün vurgu rengi; renkler Theme'de #RRGGBB olarak doğrulanmıştır."""
+    theme = club.theme
+    return (
+        CSS
+        + f":root{{--btn-bg:{theme.accent};--btn-fg:{theme.on_accent};--accent-2:{theme.highlight}}}\n"
+        + f"@media (prefers-color-scheme:dark){{:root{{--btn-bg:{theme.dark_accent};--btn-fg:{theme.dark_on_accent}}}}}\n"
+    )
+
+
+def content_security_policy(style: str) -> str:
+    """Satır içi betik ve stil yalnızca kendi özet değerleriyle çalışır; dışarıdan hiçbir şey yüklenmez."""
+    return "; ".join(
+        [
+            "default-src 'none'",
+            f"script-src {_csp_hash(SCRIPT)}",
+            f"style-src {_csp_hash(style)}",
+            "img-src 'self' data:",  # data: yalnızca satır içi SVG simge (favicon) için
+            "connect-src 'self'",
+            "base-uri 'none'",
+            "form-action 'none'",
+        ]
+    )
+
+
+# Satır içi SVG emoji simgesi: ayrı dosya ya da dış kaynak gerektirmez.
+FAVICON = "data:image/svg+xml," + quote(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>\U0001f4c5</text></svg>",
+    safe="/:=' .",
 )
+OG_IMAGE = "og.png"  # 1200x630, yalnızca yazı ve kulüp rengi (tools/og_image.py üretir)
+
+
+def _share_tags(club: Club) -> str:
+    """Bağlantı önizlemesi ve canonical; kök adres bilinmiyorsa yalnızca göreli olmayan etiketler atlanır."""
+    if not club.pages_url:
+        return '<meta name="twitter:card" content="summary">\n'
+    url = escape(club.pages_url)
+    return (
+        f'<link rel="canonical" href="{url}">\n'
+        f'<meta property="og:url" content="{url}">\n'
+        f'<meta property="og:image" content="{url}{OG_IMAGE}">\n'
+        '<meta property="og:image:width" content="1200">\n'
+        '<meta property="og:image:height" content="630">\n'
+        f'<meta property="og:image:alt" content="{escape(club.name)} Maç Takvimi: resmî olmayan taraftar takvimi">\n'
+        '<meta name="twitter:card" content="summary_large_image">\n'
+    )
 
 
 def upcoming(matches: list[Match], now: datetime) -> list[Match]:
@@ -267,22 +304,24 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
     name = escape(club.name)
     title = f"{name} Maç Takvimi"
     summary = f"{name} erkek futbol ve basketbol maçları için her gün otomatik güncellenen takvim aboneliği."
+    style = page_style(club)
     return f"""<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="{CONTENT_SECURITY_POLICY}">
+<meta http-equiv="Content-Security-Policy" content="{content_security_policy(style)}">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="{club.theme.accent}">
 <title>{title}</title>
 <meta name="description" content="{summary}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{summary}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
-<link rel="icon" href="data:,">
-<style>{CSS}</style>
+{_share_tags(club)}<link rel="icon" href="{FAVICON}">
+<style>{style}</style>
 </head>
 <body>
 <main>
@@ -292,8 +331,11 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
 <p id="stale" class="warn" role="alert" hidden></p>
 <h2>Takvime abone ol</h2>
 <p class="pick">Yalnızca birini seçin; "Tüm maçlar" futbol ve basketbolu birlikte içerir.</p>
-{_how_to_subscribe()}
 {feeds}
+<details class="howto" id="nasil">
+<summary>Nasıl abone olunur?</summary>
+{_how_to_subscribe()}
+</details>
 <h2>Sıradaki maçlar</h2>
 <ul class="matches">
 {items}

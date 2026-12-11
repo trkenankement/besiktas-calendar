@@ -1,14 +1,26 @@
 import re
+import struct
 from datetime import date, datetime, timedelta
+from pathlib import Path
 
 import pytest
 from helpers import BESIKTAS
 
-from club_calendar.club import CLUBS
+from club_calendar.club import CLUBS, Theme
 from club_calendar.donate import ANCHOR
 from club_calendar.feeds import feeds_for
 from club_calendar.models import BASKETBALL, FOOTBALL, TURKEY_TZ, Match
-from club_calendar.site import CSS, SCRIPT, UPCOMING_LIMIT, format_when, render_index, upcoming
+from club_calendar.site import (
+    CSS,
+    FAVICON,
+    OG_IMAGE,
+    SCRIPT,
+    UPCOMING_LIMIT,
+    format_when,
+    page_style,
+    render_index,
+    upcoming,
+)
 
 NOW = datetime(2026, 9, 20, 15, 0, tzinfo=TURKEY_TZ)
 
@@ -195,3 +207,87 @@ def test_page_says_it_is_an_unofficial_fan_project(club):
 
 def test_script_opens_the_donation_section_when_its_anchor_is_linked():
     assert f"location.hash === '#{ANCHOR}'" in SCRIPT and "donate.open = true" in SCRIPT
+
+
+# --- Kulüp rengi, karşıtlık ve paylaşım etiketleri --------------------------------------------
+
+ROOT = Path(__file__).resolve().parents[1]
+every_club = pytest.mark.parametrize("club", list(CLUBS.values()), ids=list(CLUBS))
+
+
+def contrast(foreground: str, background: str) -> float:
+    """WCAG 2.x karşıtlık oranı."""
+
+    def luminance(colour: str) -> float:
+        channels = [int(colour[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    high, low = sorted((luminance(foreground), luminance(background)), reverse=True)
+    return (high + 0.05) / (low + 0.05)
+
+
+def palette(css: str, dark: bool) -> dict[str, str]:
+    """Stildeki :root değişkenleri (koyu temada @media bloklarındaki değerler üstüne yazılır)."""
+    values: dict[str, str] = {}
+    for media, body in re.findall(r"(@media \(prefers-color-scheme:dark\)\{)?:root\{([^}]*)\}", css):
+        if media and not dark:
+            continue
+        for name, colour in re.findall(r"--([a-z0-9-]+):#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{3})\b", body):
+            values[name] = "#" + (colour if len(colour) == 6 else "".join(c * 2 for c in colour))
+    return values
+
+
+@every_club
+@pytest.mark.parametrize("dark", [False, True], ids=["açık", "koyu"])
+def test_text_and_buttons_have_at_least_4_5_to_1_contrast(club, dark):
+    colours = palette(page_style(club), dark)
+    assert contrast(colours["btn-fg"], colours["btn-bg"]) >= 4.5  # düğme metni
+    for text in ("fg", "muted", "warn"):
+        for background in ("bg", "card"):
+            assert contrast(colours[text], colours[background]) >= 4.5, (text, background)
+
+
+@every_club
+def test_club_colour_is_used_for_buttons_top_border_and_theme_colour_only(club):
+    html = render_index([], NOW, club)
+    style = page_style(club)
+    assert f'<meta name="theme-color" content="{club.theme.accent}">' in html
+    assert f"--btn-bg:{club.theme.accent};--btn-fg:{club.theme.on_accent}" in style
+    assert f"--btn-bg:{club.theme.dark_accent};--btn-fg:{club.theme.dark_on_accent}" in style
+    assert "border-top:6px solid var(--btn-bg)" in CSS
+    assert set(re.findall(r"var\(--(btn-bg|accent-2)\)", CSS)) == {"btn-bg", "accent-2"}
+    assert f"<style>{style}</style>" in html
+
+
+@pytest.mark.parametrize("value", ["#fff", "#ffffff", "red", "#FFFFFF;}body{x:1", "url(x)"])
+def test_theme_colours_must_be_plain_uppercase_hex(value):
+    with pytest.raises(ValueError, match="RRGGBB"):
+        Theme(value, "#FFFFFF", "#FFFFFF", "#FFFFFF", "#000000")
+
+
+@every_club
+def test_page_has_canonical_share_tags_and_an_inline_favicon(club):
+    html = render_index([], NOW, club)
+    assert club.pages_url.startswith("https://") and club.pages_url.endswith(f"/{club.key}-calendar/")
+    assert f'<link rel="canonical" href="{club.pages_url}">' in html
+    assert f'<meta property="og:url" content="{club.pages_url}">' in html
+    assert f'<meta property="og:image" content="{club.pages_url}{OG_IMAGE}">' in html
+    assert '<meta name="twitter:card" content="summary_large_image">' in html
+    assert f'<meta property="og:description" content="{club.name} erkek futbol' in html
+    assert f'<link rel="icon" href="{FAVICON}">' in html
+    assert FAVICON.startswith("data:image/svg+xml,") and '"' not in FAVICON and "<" not in FAVICON
+
+
+def test_share_image_is_committed_at_the_size_the_page_announces():
+    data = (ROOT / "docs" / OG_IMAGE).read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR"
+    assert struct.unpack(">II", data[16:24]) == (1200, 630)
+
+
+def test_cards_come_right_after_the_intro_and_the_how_to_is_folded_below_them():
+    html = render_index([], NOW, BESIKTAS)
+    assert html.index('<section class="feed" id="all">') < html.index('<details class="howto" id="nasil">')
+    assert html.index('<details class="howto" id="nasil">') < html.index("<h2>Sıradaki maçlar</h2>")
+    assert "<summary>Nasıl abone olunur?</summary>" in html
+    assert "if (platform === 'android') document.getElementById('nasil').open = true" in SCRIPT
