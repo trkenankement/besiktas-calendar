@@ -22,7 +22,10 @@ from club_calendar.names import display_name
 from club_calendar.site import CONTENT_SECURITY_POLICY, SCRIPT, STALE_AFTER_HOURS, render_index
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = ROOT / ".github" / "workflows" / "update-calendar.yml"
+WORKFLOWS_DIR = ROOT / ".github" / "workflows"
+WORKFLOW = WORKFLOWS_DIR / "update-calendar.yml"  # takvimleri üretip yayınlayan iş akışı
+CI_WORKFLOW = WORKFLOWS_DIR / "ci.yml"  # pull request / dal gönderimi denetimi
+ALL_WORKFLOWS = (WORKFLOW, CI_WORKFLOW)
 STAMP = datetime(2026, 9, 20, 12, 0, tzinfo=UTC)
 NOW = datetime(2026, 9, 20, 15, 0, tzinfo=TURKEY_TZ)
 
@@ -192,40 +195,67 @@ def test_name_normalisation_stays_fast_on_pathological_input():
 
 
 # --- İş akışı politikası ------------------------------------------------------------------------
+#
+# İki iş akışı var: update-calendar.yml takvimleri üretip yayınlar (yazma yetkisi yalnızca orada ve yalnızca
+# gereken işte); ci.yml pull request ve dal gönderimlerinde yalnızca okuma yetkisiyle test eder.
+
+
+def _load(path: Path):
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
 def _workflow():
-    return yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
+    return _load(WORKFLOW)
+
+
+def _ci():
+    return _load(CI_WORKFLOW)
+
+
+def _triggers(workflow) -> dict:
+    return workflow.get("on", workflow.get(True))  # YAML 1.1'de `on:` anahtarı True olarak okunur
+
+
+def _steps(workflow):
+    for job in workflow["jobs"].values():
+        yield from job.get("steps", [])
+
+
+def test_the_expected_workflows_and_no_others_exist():
+    assert sorted(p.name for p in WORKFLOWS_DIR.iterdir()) == sorted([WORKFLOW.name, CI_WORKFLOW.name])
 
 
 def test_every_action_is_pinned_to_a_full_commit_sha():
-    uses = re.findall(r"^\s*(?:-\s*)?uses:\s*(\S+)", WORKFLOW.read_text(encoding="utf-8"), re.MULTILINE)
-    assert uses, "iş akışında hiç eylem bulunamadı"
-    for reference in uses:
-        assert re.fullmatch(r"[\w.-]+/[\w./-]+@[0-9a-f]{40}", reference), f"sabitlenmemiş eylem: {reference}"
+    for path in ALL_WORKFLOWS:
+        uses = re.findall(r"^\s*(?:-\s*)?uses:\s*(\S+)", path.read_text(encoding="utf-8"), re.MULTILINE)
+        assert uses, f"{path.name}: hiç eylem bulunamadı"
+        for reference in uses:
+            assert re.fullmatch(r"[\w.-]+/[\w./-]+@[0-9a-f]{40}", reference), f"{path.name}: sabitlenmemiş eylem: {reference}"
 
 
 def test_checkout_does_not_persist_the_token():
-    steps = _workflow()["jobs"]["build"]["steps"]
-    (checkout,) = [s for s in steps if s.get("uses", "").startswith("actions/checkout@")]
-    assert checkout["with"]["persist-credentials"] is False
+    for path in ALL_WORKFLOWS:
+        checkouts = [s for s in _steps(_load(path)) if s.get("uses", "").startswith("actions/checkout@")]
+        assert checkouts, path.name
+        for checkout in checkouts:
+            assert checkout["with"]["persist-credentials"] is False, path.name
 
 
 def test_token_is_given_only_to_the_trusted_gh_and_git_steps():
-    """Proje kodunu ve paket kurulumunu çalıştıran adımlar belirteci hiç görmez."""
-    trusted = {"Fetch repository stats", "Commit changes"}
-    for job in _workflow()["jobs"].values():
-        for step in job["steps"]:
+    """Proje kodunu ve paket kurulumunu çalıştıran adımlar belirteci hiç görmez; CI belirteci hiç kullanmaz."""
+    trusted = {WORKFLOW.name: {"Fetch repository stats", "Commit changes"}, CI_WORKFLOW.name: set()}
+    for path in ALL_WORKFLOWS:
+        for step in _steps(_load(path)):
             has_token = "github.token" in str(step.get("env", {})) or "GITHUB_TOKEN" in str(step.get("with", {}))
-            assert has_token == (step["name"] in trusted), step["name"]
+            has_token = has_token or "token" in str(step.get("with", {})).lower()
+            assert has_token == (step["name"] in trusted[path.name]), f"{path.name}: {step['name']}"
 
 
 def test_token_steps_run_no_project_code():
-    for job in _workflow()["jobs"].values():
-        for step in job["steps"]:
-            if "github.token" in str(step.get("env", {})):
-                script = step["run"]
-                assert not re.search(r"\b(python|pip|pytest|club-calendar)\b", script), step["name"]
+    for step in _steps(_workflow()):
+        if "github.token" in str(step.get("env", {})):
+            script = step["run"]
+            assert not re.search(r"\b(python|pip|pytest|club-calendar)\b", script), step["name"]
 
 
 def test_permissions_follow_least_privilege():
@@ -235,25 +265,33 @@ def test_permissions_follow_least_privilege():
     assert workflow["jobs"]["deploy"]["permissions"] == {"pages": "write", "id-token": "write"}
 
 
+def test_ci_is_read_only():
+    ci = _ci()
+    assert ci["permissions"] == {"contents": "read"}
+    for name, job in ci["jobs"].items():
+        assert job.get("permissions", {"contents": "read"}) == {"contents": "read"}, name
+        assert "environment" not in job, name
+
+
 def test_workflow_avoids_dangerous_triggers_and_secrets():
-    workflow = _workflow()
-    triggers = set(workflow.get("on", workflow.get(True)))
-    assert triggers == {"push", "schedule", "workflow_dispatch"}
-    text = WORKFLOW.read_text(encoding="utf-8")
-    assert "secrets." not in text and "secrets: inherit" not in text
+    assert set(_triggers(_workflow())) == {"push", "schedule", "workflow_dispatch"}
+    assert set(_triggers(_ci())) == {"pull_request", "push"}  # pull_request_target / workflow_run yok
+    for path in ALL_WORKFLOWS:
+        text = path.read_text(encoding="utf-8")
+        assert "secrets." not in text and "secrets: inherit" not in text, path.name
 
 
 def test_shell_scripts_do_not_interpolate_github_expressions():
     """`run:` içinde ${{ }} kullanmak şablon enjeksiyonuna yol açar; değerler env ile verilir."""
-    for job in _workflow()["jobs"].values():
-        for step in job["steps"]:
-            assert "${{" not in step.get("run", ""), step["name"]
+    for path in ALL_WORKFLOWS:
+        for step in _steps(_load(path)):
+            assert "${{" not in step.get("run", ""), f"{path.name}: {step['name']}"
 
 
 def test_data_is_refreshed_once_a_day_shortly_after_midnight_turkey_time():
     """Türkiye UTC+3'tür: 21:xx UTC = gece 00:xx. Saatlik ya da sık bir zamanlama yanlışlıkla eklenemez."""
     workflow = _workflow()
-    schedule = workflow.get("on", workflow.get(True))["schedule"]
+    schedule = _triggers(workflow)["schedule"]
     assert len(schedule) == 2
     recent, full = (entry["cron"].split() for entry in schedule)
     assert recent[:4] == full[:4]
@@ -267,5 +305,16 @@ def test_data_is_refreshed_once_a_day_shortly_after_midnight_turkey_time():
 
 
 def test_runners_are_pinned_to_a_specific_image():
-    for job in _workflow()["jobs"].values():
-        assert not job["runs-on"].endswith("-latest")
+    for path in ALL_WORKFLOWS:
+        for job in _load(path)["jobs"].values():
+            assert not job["runs-on"].endswith("-latest"), path.name
+
+
+def test_ci_runs_tests_lint_and_security_scan_on_supported_pythons():
+    job = _ci()["jobs"]["test"]
+    versions = job["strategy"]["matrix"]["python-version"]
+    assert "3.11" in versions and "3.13" in versions  # pyproject'teki en düşük sürüm ve en yenisi
+    scripts = "\n".join(step.get("run", "") for step in job["steps"])
+    assert "python -m pytest" in scripts
+    assert "ruff check src tests" in scripts
+    assert "bandit -r src" in scripts
