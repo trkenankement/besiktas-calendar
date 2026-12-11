@@ -95,7 +95,7 @@ def write_outputs(out_dir: Path, matches: list[Match], now: datetime, club: Club
     for feed in feeds_for(club):
         path = out_dir / feed.filename
         calendars[feed.filename] = ics.render_calendar(
-            feed.select(matches), feed.calendar_name, feed.description, club, stamp=now.astimezone(UTC),
+            feed.select(matches), feed.calendar_name, feed.calendar_description, club, stamp=now.astimezone(UTC),
             previous=path.read_text(encoding="utf-8") if path.exists() else None,
         )
     # Validate every feed's history before changing any published output.

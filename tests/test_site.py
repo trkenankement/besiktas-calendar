@@ -1,8 +1,11 @@
 import re
 from datetime import date, datetime, timedelta
 
+import pytest
 from helpers import BESIKTAS
 
+from club_calendar.club import CLUBS
+from club_calendar.feeds import feeds_for
 from club_calendar.models import BASKETBALL, FOOTBALL, TURKEY_TZ, Match
 from club_calendar.site import CSS, SCRIPT, UPCOMING_LIMIT, format_when, render_index, upcoming
 
@@ -135,3 +138,18 @@ def test_index_has_social_preview_and_accessibility_basics():
 def test_index_is_deterministic_for_the_same_input():
     matches = [match(1, at(20, 20)), match(2, at(25, 20), sport=BASKETBALL)]
     assert render_index(matches, NOW, BESIKTAS) == render_index(matches, NOW, BESIKTAS)
+
+
+@pytest.mark.parametrize("club", list(CLUBS.values()), ids=list(CLUBS))
+def test_each_feed_card_states_its_coverage_derived_from_the_club_profile(club):
+    html = render_index([], NOW, club)
+    football, basketball = "Süper Lig, Türkiye Kupası, Süper Kupa ve UEFA kupaları", (
+        "Süper Lig, kupalar ve EuroLeague/EuroCup" if club.euroleague_code else "Süper Lig ve kupalar; Avrupa maçları henüz yok"
+    )
+    all_feed, football_feed, basketball_feed = feeds_for(club)
+    assert all_feed.coverage == f"Futbol: {football}. Basketbol: {basketball}"
+    assert football_feed.coverage == f"Futbol: {football}"
+    assert basketball_feed.coverage == f"Basketbol: {basketball}"
+    for feed in (all_feed, football_feed, basketball_feed):
+        assert f'<p class="coverage">{feed.coverage}.</p>' in html
+        assert feed.calendar_description == f"{feed.description}. {feed.coverage}."

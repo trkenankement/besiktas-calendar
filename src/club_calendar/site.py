@@ -29,6 +29,7 @@ h3{margin:0;font-size:1.05rem}
 a{color:inherit}
 .feed{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 16px;margin:10px 0}
 .feed p{margin:.15rem 0 .7rem;color:var(--muted)}
+.feed .coverage{margin-top:-.4rem;font-size:.9rem}
 .btn{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:600}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 [data-platform="android"] .for-apple,[data-platform="apple"] .for-google{display:none}
@@ -160,6 +161,7 @@ def _feed_card(feed) -> str:
     # bilgisayarda ikisi de görünür. Betik çalışmazsa iki düğme de dosyanın kendisine gider (indirme/açma).
     return (
         f'<section class="feed" id="{feed.slug}"><h3>{escape(feed.label)}</h3><p>{escape(feed.description)}</p>'
+        f'<p class="coverage">{escape(feed.coverage)}.</p>'
         '<div class="actions">'
         f'<a class="btn for-apple" data-feed="{feed.filename}" href="{feed.filename}">Apple Takvim\'e abone ol</a>'
         f'<a class="btn for-google" data-google="{feed.filename}" href="{feed.filename}" target="_blank" rel="noopener noreferrer">Google Takvim\'e abone ol</a>'
