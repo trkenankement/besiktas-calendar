@@ -2,7 +2,7 @@
 
 [![Update calendars](https://github.com/trkenankement/besiktas-calendar/actions/workflows/update-calendar.yml/badge.svg)](https://github.com/trkenankement/besiktas-calendar/actions/workflows/update-calendar.yml)
 [![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-blue.svg)](LICENSE)
-[![Takipçi](https://img.shields.io/github/watchers/trkenankement/besiktas-calendar?label=takip%C3%A7i&style=flat)](https://github.com/trkenankement/besiktas-calendar)
+[![GitHub izleyici](https://img.shields.io/github/watchers/trkenankement/besiktas-calendar?label=GitHub%20izleyici&style=flat)](https://github.com/trkenankement/besiktas-calendar)
 [![Yıldız](https://img.shields.io/github/stars/trkenankement/besiktas-calendar?label=y%C4%B1ld%C4%B1z&style=flat)](https://github.com/trkenankement/besiktas-calendar)
 
 Beşiktaş **erkek A takım futbol ve basketbol** maçlarını her gün otomatik güncellenen takvim
@@ -22,9 +22,13 @@ Web sayfası: **<https://trkenankement.github.io/besiktas-calendar/>**
 
 Düğmeler siteye götürür; oradaki düğme cihazınıza göre Apple Takvim'e ya da Google Takvim'e ekler.
 
+Masaüstünde doğrudan abone olmak için takvim uygulamanızın "URL ile abone ol" / "İnternetten takvim ekle"
+seçeneğine şu adresi yapıştırın: `webcal://trkenankement.github.io/besiktas-calendar/besiktas-all.ics`
+(yalnızca futbol için `besiktas-football.ics`, yalnızca basketbol için `besiktas-basketball.ics`).
+
 **Abone sayısı neden yok?** Takvim abonelikleri anonimdir: Google, Apple ve Outlook takvimi kendi
 sunucularından çeker ve GitHub Pages erişim kaydı vermez; bu yüzden gerçek abone sayısı ölçülemez. Yukarıdaki
-rozetler ve web sayfasındaki sayı, GitHub'da projeyi **takip eden** ve **yıldızlayan** kişi sayısıdır; günlük
+rozetler ve web sayfasındaki sayı, GitHub'da projeyi **izleyen** (watch) ve **yıldızlayan** kişi sayısıdır; günlük
 iş akışıyla kendiliğinden güncellenir. (Tahmini abone sayısı için takvim adresinin önüne sayaçlı bir ara
 katman koymak gerekir; bu, adresi değiştirdiği ve bir dış hizmet gerektirdiği için şimdilik yapılmadı.)
 
@@ -36,18 +40,27 @@ katman koymak gerekir; bu, adresi değiştirdiği ve bir dış hizmet gerektirdi
   takvimden alınır. Pazartesi bütün sezon yeniden taranır. Kupa ve UEFA akışları günlük kontrol edilir.
 - **Basketbol kupaları** (Cumhurbaşkanlığı, Türkiye ve Federasyon Kupası) TBF'den güncel sezonun turnuvası
   oluşturulur oluşturulmaz otomatik eklenir; henüz oluşturulmamış olanlar atlanır.
-- **Ziraat Türkiye Kupası** (futbol): TFF sayfası yalnızca güncel turu gösterir; Beşiktaş'ın maçı listelenince
-  eklenir (Beşiktaş kupaya henüz girmedi).
+- **Ziraat Türkiye Kupası** (futbol): TFF sayfası yalnızca güncel turu gösterir; kupa maçları bu sayfada ilan
+  edildikçe eklenir.
 - **Süper Kupa** (futbol): TFF'nin arşiv tablosunda maç göründüğünde eklenir. Tabloda saat olmadığı için tüm gün
   etkinliği olarak yayınlanır.
 - Yalnızca erkek A takımlar; altyapı ve kadın takımları yok.
+
+### Takım adları
+
+Tanınan kulüpler, hem ev sahibi hem deplasman tarafında aynı sponsorsuz Türkçe adla
+(Beşiktaş, Fenerbahçe, Galatasaray) gösterilir. Doğrulanmış sponsor ve sağlayıcı
+karşılıkları `club.py` içindeki ortak sözlükte tutulur; bilinmeyen takım adlarının
+sponsorları otomatik silinmez. EuroLeague takım kodları ad metninden önce değerlendirilir.
+Bu gösterim politikası maç kimliklerini, tarihleri veya mevcut abonelik adreslerini değiştirmez.
 
 ## Güvenlik
 
 Ayrıntılar [SECURITY.md](SECURITY.md) dosyasında. Kısaca: kaynak verisi ICS'e kaçışlanarak yazılır; web
 sayfası sıkı bir içerik güvenlik politikasıyla (CSP) yayınlanır; iş akışı en az yetkiyle çalışır, kullanılan
 Actions tam commit numarasına sabitlidir ve depo belirteci yalnızca güvenilir `gh`/`git` adımlarına verilir
-(paket kurulumu, testler ve üretici kod onu hiç görmez). Bu kurallar
+(paket kurulumu, testler ve üretici kod onu hiç görmez). Python paketleri sürüm ve özet değeriyle sabitlenir;
+depoya yazma yetkisi yalnızca hiçbir paket kurmayan yayın işindedir. Bu kurallar
 `tests/test_security.py` ile her çalışmada denetlenir. Bir açık bulursanız lütfen herkese açık issue yerine
 [özel bildirim](https://github.com/trkenankement/besiktas-calendar/security/advisories/new) gönderin.
 
@@ -70,11 +83,3 @@ olabilirsiniz; herhangi bir borsa ya da cüzdandan gönderebilirsiniz.
 ## Lisans
 
 [MIT](LICENSE)
-
-### Takım adları
-
-Tanınan kulüpler, hem ev sahibi hem deplasman tarafında aynı sponsorsuz Türkçe adla
-(Beşiktaş, Fenerbahçe, Galatasaray) gösterilir. Doğrulanmış sponsor ve sağlayıcı
-karşılıkları `club.py` içindeki ortak sözlükte tutulur; bilinmeyen takım adlarının
-sponsorları otomatik silinmez. EuroLeague takım kodları ad metninden önce değerlendirilir.
-Bu gösterim politikası maç kimliklerini, tarihleri veya mevcut abonelik adreslerini değiştirmez.
