@@ -50,11 +50,12 @@ def test_anything_but_plain_non_negative_integers_is_rejected(tmp_path, payload)
     assert load_stats(write(tmp_path / "stats.json", payload)) is None
 
 
-def test_page_shows_the_counts_when_available():
+def test_page_shows_only_the_star_count_and_only_in_the_footer():
     page = render_index([], NOW, BESIKTAS, RepoStats(stars=3, watchers=2))
-    assert '<p class="muted" id="stats">' in page
-    assert "<strong>2</strong> takipçi" in page
-    assert "<strong>3</strong> yıldız" in page
+    footer = page[page.index("<footer>"):]
+    assert "<span id=\"stats\"> · GitHub'da <strong>3</strong> yıldız</span>" in footer
+    assert 'id="stats"' not in page[: page.index("<footer>")]  # ekranın üst kısmında sayı yok
+    assert "takipçi" not in page
 
 
 def test_page_without_stats_shows_no_stats_line():
@@ -88,7 +89,7 @@ def test_build_reads_stats_json_from_the_output_folder(tmp_path):
     assert build.run(tmp_path, BESIKTAS, providers=providers, session=object(), now=NOW) == 0
 
     page = (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert "<strong>4</strong> takipçi" in page and "<strong>7</strong> yıldız" in page
+    assert "<strong>7</strong> yıldız" in page and "takipçi" not in page
     assert json.loads((tmp_path / "stats.json").read_text(encoding="utf-8")) == {"stars": 7, "watchers": 4}
 
 

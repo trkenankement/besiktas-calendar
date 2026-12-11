@@ -5,6 +5,7 @@ import pytest
 from helpers import BESIKTAS
 
 from club_calendar.club import CLUBS
+from club_calendar.donate import ANCHOR
 from club_calendar.feeds import feeds_for
 from club_calendar.models import BASKETBALL, FOOTBALL, TURKEY_TZ, Match
 from club_calendar.site import CSS, SCRIPT, UPCOMING_LIMIT, format_when, render_index, upcoming
@@ -164,3 +165,7 @@ def test_page_says_it_is_an_unofficial_fan_project(club):
         f"Bu site bağımsız bir taraftar projesidir; {club.name}, {organisations} ile resmî bir bağlantısı yoktur." in html
     )
     assert html.count("<img") == 1  # yalnızca bağış QR'ı: arma ya da logo yok
+
+
+def test_script_opens_the_donation_section_when_its_anchor_is_linked():
+    assert f"location.hash === '#{ANCHOR}'" in SCRIPT and "donate.open = true" in SCRIPT

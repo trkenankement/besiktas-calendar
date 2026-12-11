@@ -15,6 +15,8 @@ from .models import MATCH_DURATION, SPORT_LABELS, TURKEY_TZ, Match
 from .stats import RepoStats
 
 UPCOMING_LIMIT = 10
+MAINTAINER = "trkenankement"  # projeyi yürüten GitHub hesabı (üç depoda aynı)
+MAINTAINER_URL = f"https://github.com/{MAINTAINER}"
 STALE_AFTER_HOURS = 36  # son kontrol bundan eskiyse sayfa "güncel olmayabilir" uyarısı gösterir
 WEEKDAYS = ("Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar")
 
@@ -22,7 +24,10 @@ CSS = """
 :root{--bg:#fff;--fg:#111;--muted:#666;--line:#e3e3e3;--card:#f7f7f7;--btn-bg:#111;--btn-fg:#fff;--warn:#b3261e}
 @media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--fg:#f2f2f2;--muted:#a0a0a0;--line:#2a2a2a;--card:#171717;--btn-bg:#f2f2f2;--btn-fg:#111;--warn:#ff8a80}}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 16px 48px}
+main,footer{max-width:760px;margin:0 auto;padding:32px 16px 0}
+footer{padding-bottom:48px;margin-top:1.5rem;border-top:1px solid var(--line)}
+details.donate{margin-top:1rem}
+details.donate>summary{cursor:pointer;font-weight:600}
 h1{font-size:1.8rem;margin:0}
 .subtitle{margin:0 0 .8rem;color:var(--muted);font-weight:600}
 h2{font-size:1.15rem;margin:2rem 0 .6rem}
@@ -87,6 +92,10 @@ fetch('last_check.txt', { cache: 'no-store' })
     }
   })
   .catch(() => { checked.textContent = 'bilinmiyor'; });
+const donate = document.getElementById('__ANCHOR__');
+const openDonate = () => { if (location.hash === '#__ANCHOR__') donate.open = true; };
+openDonate();
+window.addEventListener('hashchange', openDonate);
 const copyButton = document.getElementById('copy-address');
 if (copyButton) {
   copyButton.addEventListener('click', () => {
@@ -106,7 +115,7 @@ if (location.hostname.endsWith('.github.io')) {
     link.hidden = false;
   }
 }
-""".replace("__STALE_AFTER_HOURS__", str(STALE_AFTER_HOURS))
+""".replace("__STALE_AFTER_HOURS__", str(STALE_AFTER_HOURS)).replace("__ANCHOR__", ANCHOR)
 
 
 def _csp_hash(inline_source: str) -> str:
@@ -182,7 +191,9 @@ def _how_to_subscribe() -> str:
 
 
 def _donate_section() -> str:
-    return f"""<h2 id="{ANCHOR}">Projeyi destekle</h2>
+    # Sayfanın en altında, kapalı bir bölümde durur; README'deki #bagis bağlantısı betikle bu bölümü açar.
+    return f"""<details class="donate" id="{ANCHOR}">
+<summary>Projeyi destekle</summary>
 <p class="muted">Takvim ücretsizdir ve öyle kalacak. Beğendiyseniz isteğe bağlı olarak USDT (Tether) ile destek olabilirsiniz; herhangi bir borsa ya da cüzdandan gönderebilirsiniz.</p>
 <section class="feed">
 <div class="donate-row">
@@ -195,13 +206,13 @@ def _donate_section() -> str:
 </div>
 <p class="note">⚠ Yalnızca USDT'yi ve yalnızca <strong>BSC (BEP-20)</strong> ağı üzerinden gönderin. Başka bir ağdan ya da başka bir coin ile gönderilen tutarlar geri alınamaz.</p>
 </section>
+</details>
 """
 
 
-def _stats_line(stats: RepoStats | None) -> str:
-    if stats is None:
-        return ""
-    return f'<p class="muted" id="stats">GitHub\'da <strong>{stats.watchers}</strong> takipçi · <strong>{stats.stars}</strong> yıldız</p>\n'
+def _stars_text(stats: RepoStats | None) -> str:
+    # Yalnızca altbilgide, yalnızca yıldız sayısı (takipçi sayısı gösterilmez).
+    return "" if stats is None else f'<span id="stats"> · GitHub\'da <strong>{stats.stars}</strong> yıldız</span>'
 
 
 def _organisations(club: Club) -> list[str]:
@@ -253,7 +264,7 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
 <h1>{title}</h1>
 <p class="subtitle">Resmî olmayan taraftar takvimi</p>
 <p>Erkek A takım futbol ve basketbol maçları. Takvim her gün otomatik güncellenir; bir kez abone olmanız yeterli.</p>
-{_stats_line(stats)}<p id="stale" class="warn" role="alert" hidden></p>
+<p id="stale" class="warn" role="alert" hidden></p>
 <h2>Takvime abone ol</h2>
 {_how_to_subscribe()}
 {feeds}
@@ -262,10 +273,13 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
 {items}
 </ul>
 <p class="muted">Saati henüz açıklanmamış maçlar, yanlış bir gece yarısı saati yazılmasın diye tüm gün etkinliği olarak gösterilir; saat kesinleşince aynı etkinlik güncellenir.</p>
-{_donate_section()}<p class="muted">Son kontrol: <span id="checked">yükleniyor…</span></p>
-<p class="muted">Kaynaklar: {_sources_text(club)}. <a id="repo" rel="noopener noreferrer" hidden>Kaynak kod (GitHub)</a></p>
-<p class="muted" id="unofficial">{_unofficial_notice(club)}</p>
 </main>
+<footer>
+<p class="muted">Son kontrol: <span id="checked">yükleniyor…</span></p>
+<p class="muted">Kaynaklar: {_sources_text(club)}. <a id="repo" rel="noopener noreferrer" hidden>Kaynak kod (GitHub)</a>{_stars_text(stats)}</p>
+<p class="muted" id="unofficial">{_unofficial_notice(club)}</p>
+<p class="muted" id="maintainer">Projeyi <a href="{MAINTAINER_URL}" rel="noopener noreferrer">{MAINTAINER}</a> gönüllü olarak yürütüyor.</p>
+{_donate_section()}</footer>
 <script>{SCRIPT}</script>
 </body>
 </html>
