@@ -193,7 +193,7 @@ def test_last_check_time_is_read_as_iso_8601_without_a_hard_coded_offset():
 def test_each_feed_card_states_its_coverage_derived_from_the_club_profile(club):
     html = render_index([], NOW, club)
     football, basketball = "Süper Lig, Türkiye Kupası, Süper Kupa ve UEFA kupaları", (
-        "Süper Lig, kupalar ve EuroLeague/EuroCup" if club.euroleague_code else "Süper Lig ve kupalar; Avrupa maçları henüz yok"
+        "Süper Lig, kupalar ve EuroLeague/EuroCup" if club.euroleague_code else "Süper Lig ve kupalar; FIBA Avrupa maçları bu takvimde yok"
     )
     all_feed, football_feed, basketball_feed = feeds_for(club)
     assert all_feed.coverage == f"Futbol: {football}. Basketbol: {basketball}"

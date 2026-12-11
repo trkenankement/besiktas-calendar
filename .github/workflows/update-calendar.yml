@@ -15,6 +15,10 @@ on:
         type: choice
         options: [full, recent]
         default: full
+      accept_shrink:
+        description: Maç sayısındaki büyük düşüş gerçek (örn. kaynak maçları yeniden numaraladı); bu çalışmada yine de yayınla
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -85,12 +89,15 @@ jobs:
       - name: Update calendars
         env:
           CALENDAR_SCOPE: ${{ (github.event_name == 'schedule' && endsWith(github.event.schedule, ' 1-6') && 'recent') || inputs.scope || 'full' }}
+          CLUB_CALENDAR_ACCEPT_SHRINK: ${{ inputs.accept_shrink && '1' || '' }}
         run: python -m club_calendar --scope "$CALENDAR_SCOPE"
 
       # Yayından önce son bir denetim: her ICS icalendar ile ve yapısal olarak geçerli mi (VCALENDAR, benzersiz
       # UID, CRLF, ≤75 oktet satır, DTSTART), tüm-maçlar akışı futbol ∪ basketbol mu, gelecekteki maç sayısı
       # bir önceki commit'e göre yarıdan fazla düşmüş mü? Sorun varsa hiçbir şey yayınlanmaz.
       - name: Validate calendars
+        env:
+          CLUB_CALENDAR_ACCEPT_SHRINK: ${{ inputs.accept_shrink && '1' || '' }}
         run: |
           set -euo pipefail
           previous="$RUNNER_TEMP/previous-docs"
@@ -153,7 +160,7 @@ jobs:
               */*) ;; # alt klasörlerdeki dosyalar ancak değişmemişse kabul edilir
               *.ics | index.html | stats.json | og.png | last_check.txt) continue ;;
             esac
-            cmp -s "$file" "docs/$name" || fail "Beklenmeyen değişiklik: docs/$name (yalnızca *.ics, index.html, stats.json ve og.png değişebilir)."
+            cmp -s "$file" "docs/$name" || fail "Beklenmeyen değişiklik: docs/$name (yalnızca *.ics, index.html, stats.json, og.png ve last_check.txt değişebilir)."
           done < <(find "$SITE" -type f -print0)
 
           # Bağış adresi proje kodu çalıştırılmadan, kaynak dosyadan metin olarak okunur.

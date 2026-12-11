@@ -75,7 +75,7 @@ def test_a_required_source_returning_nothing_stops_the_publication(tmp_path, mon
                      session=object(), now=NOW) == 1
 
     assert feed_texts(tmp_path) == before
-    assert "hiçbiri kaynakta bulunamadı" in capsys.readouterr().out
+    assert "kaynak hiç maç döndürmedi" in capsys.readouterr().out
 
 
 @pytest.mark.parametrize(("kept", "status"), [(1, 1), (2, 0), (4, 0)])
@@ -95,3 +95,19 @@ def test_only_future_events_of_the_current_season_are_guarded():
     outcome = build.Outcome(source("uefa", owns=is_uefa), [])
     build.apply_published([outcome], last_season, NOW.date())
     assert outcome.error is None
+
+
+def test_one_vanished_match_does_not_stop_the_publish():
+    # Ertelenen ya da yeniden numaralanan tek bir maç, bütün takvimlerin güncellenmesini haftalarca durdurmamalı.
+    assert build.shrink_problem(EUROPE[:2], EUROPE[:1], NOW.date()) is None
+    assert build.shrink_problem(EUROPE[:1], EUROPE[1:2], NOW.date()) is None
+    assert build.shrink_problem(EUROPE, EUROPE[3:], NOW.date()) is not None
+
+
+def test_the_owner_can_accept_a_real_drop_for_one_run(tmp_path, monkeypatch):
+    assert build.run(tmp_path, BESIKTAS, providers=[*LEAGUES, source("uefa", EUROPE, owns=is_uefa)],
+                     session=object(), now=NOW) == 0
+    shrunk = [*LEAGUES, source("uefa", EUROPE[:1], owns=is_uefa)]
+    assert build.run(tmp_path, BESIKTAS, providers=shrunk, session=object(), now=NOW) == 1
+    monkeypatch.setenv(build.ACCEPT_SHRINK_ENV, "1")
+    assert build.run(tmp_path, BESIKTAS, providers=shrunk, session=object(), now=NOW) == 0

@@ -22,13 +22,13 @@ Web sayfası: **<https://trkenankement.github.io/besiktas-calendar/>**
 
 Düğmeler siteye götürür; oradaki düğme cihazınıza göre Apple Takvim'e ya da Google Takvim'e ekler.
 
-Masaüstünde doğrudan abone olmak için takvim uygulamanızın "URL ile abone ol" / "İnternetten takvim ekle"
-seçeneğine şu adresi yapıştırın: `webcal://trkenankement.github.io/besiktas-calendar/besiktas-all.ics`
+Masaüstünde doğrudan abone olmak için şu adresi takvim uygulamanıza ekleyin (Google Takvim: **Diğer takvimler →
+\+ → URL'den**; Outlook: **Takvim ekle → Web'den abone ol**; Apple Takvim: **Dosya → Yeni Takvim Aboneliği**): `webcal://trkenankement.github.io/besiktas-calendar/besiktas-all.ics`
 (yalnızca futbol için `besiktas-football.ics`, yalnızca basketbol için `besiktas-basketball.ics`).
 
 **Abone sayısı neden yok?** Takvim abonelikleri anonimdir: Google, Apple ve Outlook takvimi kendi
 sunucularından çeker ve GitHub Pages erişim kaydı vermez; bu yüzden gerçek abone sayısı ölçülemez. Yukarıdaki
-rozetler ve web sayfasındaki sayı, GitHub'da projeyi **izleyen** (watch) ve **yıldızlayan** kişi sayısıdır; günlük
+rozetler GitHub'da projeyi **izleyen** (watch) ve **yıldızlayan** kişi sayısını, web sayfası yalnızca yıldız sayısını gösterir; günlük
 iş akışıyla kendiliğinden güncellenir. (Tahmini abone sayısı için takvim adresinin önüne sayaçlı bir ara
 katman koymak gerekir; bu, adresi değiştirdiği ve bir dış hizmet gerektirdiği için şimdilik yapılmadı.)
 

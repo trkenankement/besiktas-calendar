@@ -13,6 +13,7 @@ Kullanım: python scripts/validate_calendars.py docs --previous ÖNCEKİ_KLASÖR
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta, timezone
@@ -229,7 +230,11 @@ def validate(
                 continue
             before, after = future_count(old_events, now), future_count(events, now)
             if before >= MIN_PREVIOUS_FUTURE and after * 2 < before:
-                problems.append(f"{paths[kind].name}: gelecekteki maç sayısı {before} → {after} (yarıdan fazla düştü)")
+                message = f"{paths[kind].name}: gelecekteki maç sayısı {before} → {after} (yarıdan fazla düştü)"
+                if os.environ.get("CLUB_CALENDAR_ACCEPT_SHRINK") == "1":
+                    print(f"::warning::{message}; elle onaylandığı için kabul edildi")
+                else:
+                    problems.append(f"{message}. Düşüş gerçekse iş akışını elle 'accept_shrink' seçeneğiyle çalıştırın.")
     return problems
 
 

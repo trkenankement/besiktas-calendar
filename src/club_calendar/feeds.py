@@ -42,11 +42,11 @@ def coverage(club: Club, sport: str) -> str:
         return "Süper Lig, Türkiye Kupası, Süper Kupa ve UEFA kupaları"
     if club.euroleague_code:
         return "Süper Lig, kupalar ve EuroLeague/EuroCup"
-    return "Süper Lig ve kupalar; Avrupa maçları henüz yok"
+    return "Süper Lig ve kupalar; FIBA Avrupa maçları bu takvimde yok"
 
 
 def coverage_text(club: Club, sports: frozenset[str] = frozenset({FOOTBALL, BASKETBALL})) -> str:
-    """Ör. "Futbol: Süper Lig, .... Basketbol: Süper Lig ve kupalar; Avrupa maçları henüz yok"."""
+    """Ör. "Futbol: Süper Lig, .... Basketbol: Süper Lig ve kupalar; FIBA Avrupa maçları bu takvimde yok"."""
     return ". ".join(f"{SPORT_LABELS[sport]}: {coverage(club, sport)}" for sport in (FOOTBALL, BASKETBALL) if sport in sports)
 
 

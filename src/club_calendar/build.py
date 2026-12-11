@@ -82,6 +82,14 @@ def unique(matches: Iterable[Match]) -> list[Match]:
     return sorted(by_uid.values(), key=lambda m: m.sort_key)
 
 
+ACCEPT_SHRINK_ENV = "CLUB_CALENDAR_ACCEPT_SHRINK"
+
+
+def accept_shrink() -> bool:
+    """Sahibi maç sayısındaki büyük düşüşün gerçek olduğunu onayladıysa (tek çalışmalık elle seçim) True."""
+    return os.environ.get(ACCEPT_SHRINK_ENV) == "1"
+
+
 def shrink_problem(known: list[Match], fresh: list[Match], today: date) -> str | None:
     """Önceki takvimde bilinen gelecek maçlar kaynağın yeni yanıtında büyük ölçüde yoksa sorun bildirir.
 
@@ -91,7 +99,12 @@ def shrink_problem(known: list[Match], fresh: list[Match], today: date) -> str |
     future = {m.uid for m in known if m.day >= today}
     if not future:
         return None
+    if not fresh:
+        return f"kaynak hiç maç döndürmedi, oysa önceki takvimde {len(future)} gelecek maç vardı"
     missing = future - {m.uid for m in fresh}
+    if len(missing) < 2:
+        # Tek bir maçın kaybolması (ertelenen ya da yeniden numaralanan bir maç) bütün yayını durdurmaz.
+        return None
     if missing == future:
         return f"önceki takvimde bilinen {len(future)} gelecek maçın hiçbiri kaynakta bulunamadı"
     if len(missing) > MAX_DROPPED_SHARE * len(future):
@@ -112,8 +125,13 @@ def apply_published(outcomes: list[Outcome], published: list[Match], today: date
                 warn(f"{outcome.provider.name}: önceki takvimdeki {len(known)} maç korundu.")
         elif outcome.error is None and outcome.provider.required and outcome.provider.min_matches == 0:
             problem = shrink_problem(known, outcome.matches, today)
-            if problem:
-                outcome.error = f"SourceError: {problem}; kaynak eksik veri döndürmüş olabilir"
+            if problem and accept_shrink():
+                warn(f"{outcome.provider.name}: {problem}; {ACCEPT_SHRINK_ENV}=1 olduğu için yine de yayınlanıyor.")
+            elif problem:
+                outcome.error = (
+                    f"SourceError: {problem}; kaynak eksik veri döndürmüş olabilir. Düşüş gerçekse iş akışını "
+                    "elle 'accept_shrink' seçeneğiyle bir kez çalıştırın."
+                )
 
 
 def coverage_problems(matches: list[Match]) -> list[str]:
