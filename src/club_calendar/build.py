@@ -22,11 +22,12 @@ from .names import fan_name
 from .providers import Provider, providers_for, tff
 from .providers._league_history import read_league_history
 from .providers.bein import fetch_super_lig as fetch_backup_super_lig
-from .published import read_published_file
+from .published import in_season, read_published_file
 from .stats import load_stats
 
 MIN_MATCHES_PER_SPORT = 5  # bunun altı, kaynakların ciddi biçimde bozulduğu anlamına gelir
 MAX_DISTANCE_DAYS = 500  # bir sezonluk takvimde bugünden bundan uzak tarih, ayrıştırma hatası demektir
+MAX_DROPPED_SHARE = 0.5  # zorunlu kaynak bilinen gelecek maçların yarısından fazlasını döndürmezse yayın durur
 
 
 @dataclass
@@ -78,6 +79,40 @@ def unique(matches: Iterable[Match]) -> list[Match]:
         )
         by_uid.setdefault(match.uid, match)
     return sorted(by_uid.values(), key=lambda m: m.sort_key)
+
+
+def shrink_problem(known: list[Match], fresh: list[Match], today: date) -> str | None:
+    """Önceki takvimde bilinen gelecek maçlar kaynağın yeni yanıtında büyük ölçüde yoksa sorun bildirir.
+
+    En az maç sınırı olmayan zorunlu kaynaklar (UEFA, EuroLeague, TBF kupaları) boş ya da eksik yanıt
+    verdiğinde maçlar sessizce silinmesin; yayındaki son sağlam sürüm korunur.
+    """
+    future = {m.uid for m in known if m.day >= today}
+    if not future:
+        return None
+    missing = future - {m.uid for m in fresh}
+    if missing == future:
+        return f"önceki takvimde bilinen {len(future)} gelecek maçın hiçbiri kaynakta bulunamadı"
+    if len(missing) > MAX_DROPPED_SHARE * len(future):
+        return f"önceki takvimde bilinen {len(future)} gelecek maçın {len(missing)} tanesi kaynakta bulunamadı"
+    return None
+
+
+def apply_published(outcomes: list[Outcome], published: list[Match], today: date) -> None:
+    """Önceki takvime göre: okunamayan isteğe bağlı kaynağın maçlarını korur, zorunlu kaynağın küçülmesini durdurur."""
+    for outcome in outcomes:
+        owns = outcome.provider.owns
+        if owns is None:
+            continue
+        known = [m for m in published if owns(m) and in_season(m, today)]
+        if outcome.error is not None and not outcome.provider.required:
+            outcome.matches = known
+            if known:
+                warn(f"{outcome.provider.name}: önceki takvimdeki {len(known)} maç korundu.")
+        elif outcome.error is None and outcome.provider.required and outcome.provider.min_matches == 0:
+            problem = shrink_problem(known, outcome.matches, today)
+            if problem:
+                outcome.error = f"SourceError: {problem}; kaynak eksik veri döndürmüş olabilir"
 
 
 def coverage_problems(matches: list[Match]) -> list[str]:
@@ -209,6 +244,8 @@ def run(
                 outcome.error = None
             break
 
+    apply_published(outcomes, published, now.date())
+
     errors: list[str] = []
     for outcome in outcomes:
         name = outcome.provider.name
@@ -217,6 +254,8 @@ def run(
         elif outcome.provider.required:
             errors.append(f"{name}: {outcome.error}")
             log(f"✗ {name}: {outcome.error}")
+        elif outcome.matches:
+            warn(f"{name} okunamadı; önceki takvimdeki maçları korunarak yayınlanıyor: {outcome.error}")
         else:
             warn(f"{name} okunamadı, bu kaynak bu çalışmada atlandı: {outcome.error}")
 

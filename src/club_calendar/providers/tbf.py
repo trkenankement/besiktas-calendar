@@ -155,6 +155,11 @@ def fetch_bsl(session: requests.Session, today: date, club: Club) -> list[Match]
     return _club_matches(session, club, league_id, season_id, weeks)
 
 
+def is_cup(match: Match) -> bool:
+    """Kupa sağlayıcısının maçı mı? (Lig adı "... Basketbol Süper Ligi", kupalar "... Kupası" biçimindedir.)"""
+    return match.source == "tbf" and "Kupa" in match.competition
+
+
 def fetch_cups(session: requests.Session, today: date, club: Club) -> list[Match]:
     """Cumhurbaşkanlığı, Türkiye ve Federasyon kupaları; turnuva bu sezon için henüz oluşturulmadıysa atlanır."""
     _, season_id, _ = _current_season(session)
