@@ -23,7 +23,8 @@ CSS = """
 @media (prefers-color-scheme:dark){:root{--bg:#0e0e0e;--fg:#f2f2f2;--muted:#a0a0a0;--line:#2a2a2a;--card:#171717;--btn-bg:#f2f2f2;--btn-fg:#111;--warn:#ff8a80}}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 main{max-width:760px;margin:0 auto;padding:32px 16px 48px}
-h1{font-size:1.8rem;margin:0 0 .4rem}
+h1{font-size:1.8rem;margin:0}
+.subtitle{margin:0 0 .8rem;color:var(--muted);font-weight:600}
 h2{font-size:1.15rem;margin:2rem 0 .6rem}
 h3{margin:0;font-size:1.05rem}
 a{color:inherit}
@@ -203,9 +204,24 @@ def _stats_line(stats: RepoStats | None) -> str:
     return f'<p class="muted" id="stats">GitHub\'da <strong>{stats.watchers}</strong> takipçi · <strong>{stats.stars}</strong> yıldız</p>\n'
 
 
-def _sources_text(club: Club) -> str:
-    names = ["TFF", "UEFA", *(["EuroLeague Basketball"] if club.euroleague_code else []), "TBF"]
+def _organisations(club: Club) -> list[str]:
+    """Verisi kullanılan kuruluşlar (EuroLeague yalnızca orada oynayan kulüplerde)."""
+    return ["TFF", "UEFA", *(["EuroLeague"] if club.euroleague_code else []), "TBF"]
+
+
+def _join(names: list[str]) -> str:
     return f"{', '.join(names[:-1])} ve {names[-1]}"
+
+
+def _sources_text(club: Club) -> str:
+    return _join([name + (" Basketball" if name == "EuroLeague" else "") for name in _organisations(club)])
+
+
+def _unofficial_notice(club: Club) -> str:
+    return (
+        f"Bu site bağımsız bir taraftar projesidir; {_join([escape(club.name), *_organisations(club)])} "
+        "ile resmî bir bağlantısı yoktur."
+    )
 
 
 def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoStats | None = None) -> str:
@@ -235,6 +251,7 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
 <body>
 <main>
 <h1>{title}</h1>
+<p class="subtitle">Resmî olmayan taraftar takvimi</p>
 <p>Erkek A takım futbol ve basketbol maçları. Takvim her gün otomatik güncellenir; bir kez abone olmanız yeterli.</p>
 {_stats_line(stats)}<p id="stale" class="warn" role="alert" hidden></p>
 <h2>Takvime abone ol</h2>
@@ -247,6 +264,7 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
 <p class="muted">Saati henüz açıklanmamış maçlar, yanlış bir gece yarısı saati yazılmasın diye tüm gün etkinliği olarak gösterilir; saat kesinleşince aynı etkinlik güncellenir.</p>
 {_donate_section()}<p class="muted">Son kontrol: <span id="checked">yükleniyor…</span></p>
 <p class="muted">Kaynaklar: {_sources_text(club)}. <a id="repo" rel="noopener noreferrer" hidden>Kaynak kod (GitHub)</a></p>
+<p class="muted" id="unofficial">{_unofficial_notice(club)}</p>
 </main>
 <script>{SCRIPT}</script>
 </body>

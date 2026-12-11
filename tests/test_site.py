@@ -153,3 +153,14 @@ def test_each_feed_card_states_its_coverage_derived_from_the_club_profile(club):
     for feed in (all_feed, football_feed, basketball_feed):
         assert f'<p class="coverage">{feed.coverage}.</p>' in html
         assert feed.calendar_description == f"{feed.description}. {feed.coverage}."
+
+
+@pytest.mark.parametrize("club", list(CLUBS.values()), ids=list(CLUBS))
+def test_page_says_it_is_an_unofficial_fan_project(club):
+    html = render_index([], NOW, club)
+    assert '<h1>' in html and '<p class="subtitle">Resmî olmayan taraftar takvimi</p>' in html
+    organisations = "TFF, UEFA, EuroLeague ve TBF" if club.euroleague_code else "TFF, UEFA ve TBF"
+    assert (
+        f"Bu site bağımsız bir taraftar projesidir; {club.name}, {organisations} ile resmî bir bağlantısı yoktur." in html
+    )
+    assert html.count("<img") == 1  # yalnızca bağış QR'ı: arma ya da logo yok
