@@ -104,7 +104,10 @@ def write_outputs(out_dir: Path, matches: list[Match], now: datetime, club: Club
     page = site.render_index(matches, now, club, load_stats(out_dir / "stats.json"))
     changed["index.html"] = ics.write_if_changed(out_dir / "index.html", page)
     # Son kontrol zamanı her çalışmada değişir; bu yüzden git'te izlenmez (.gitignore) ama siteye girer.
-    (out_dir / "last_check.txt").write_text(now.strftime("%d.%m.%Y %H:%M (TSİ)") + "\n", encoding="utf-8")
+    # ISO 8601 ve saat farkıyla yazılır; sayfa betiği saat dilimini tahmin etmeden okur.
+    (out_dir / "last_check.txt").write_text(
+        now.astimezone(TURKEY_TZ).isoformat(timespec="seconds") + "\n", encoding="utf-8"
+    )
     return changed
 
 

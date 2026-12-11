@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import hashlib
 from dataclasses import dataclass
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 
-# Türkiye 2016'dan beri yıl boyunca UTC+3 kullanıyor (yaz saati uygulaması yok).
-TURKEY_TZ = timezone(timedelta(hours=3), "TRT")
+# Sabit +3 yerine IANA bölgesi: Türkiye saat kuralını değiştirirse tzdata güncellemesiyle doğru kalır.
+TURKEY_TZ = ZoneInfo("Europe/Istanbul")
 
 FOOTBALL = "football"
 BASKETBALL = "basketball"

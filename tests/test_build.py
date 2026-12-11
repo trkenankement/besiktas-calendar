@@ -59,7 +59,7 @@ def test_successful_run_writes_every_output_and_splits_the_feeds_by_sport(tmp_pa
     assert len(events_in(tmp_path / "besiktas-football.ics")) == 6
     assert len(events_in(tmp_path / "besiktas-basketball.ics")) == 6
     assert "Sıradaki maçlar" in (tmp_path / "index.html").read_text(encoding="utf-8")
-    assert (tmp_path / "last_check.txt").read_text(encoding="utf-8") == "20.09.2026 15:00 (TSİ)\n"
+    assert (tmp_path / "last_check.txt").read_text(encoding="utf-8") == "2026-09-20T15:00:00+03:00\n"
 
 
 def test_output_folder_is_created_when_missing(tmp_path):
@@ -76,7 +76,7 @@ def test_a_second_run_with_unchanged_data_rewrites_nothing_but_the_check_time(tm
     assert build.run(tmp_path, BESIKTAS, providers=working_providers(), session=object(), now=later) == 0
 
     assert {p.name: p.read_bytes() for p in tmp_path.iterdir() if p.name != "last_check.txt"} == before
-    assert (tmp_path / "last_check.txt").read_text(encoding="utf-8") == "20.09.2026 15:30 (TSİ)\n"
+    assert (tmp_path / "last_check.txt").read_text(encoding="utf-8") == "2026-09-20T15:30:00+03:00\n"
 
 
 def test_a_failing_required_source_keeps_the_last_good_files(tmp_path, capsys, monkeypatch):

@@ -129,3 +129,11 @@ def test_index_has_social_preview_and_accessibility_basics():
 def test_index_is_deterministic_for_the_same_input():
     matches = [match(1, at(20, 20)), match(2, at(25, 20), sport=BASKETBALL)]
     assert render_index(matches, NOW, BESIKTAS) == render_index(matches, NOW, BESIKTAS)
+
+
+def test_last_check_time_is_read_as_iso_8601_without_a_hard_coded_offset():
+    from club_calendar.site import CONTENT_SECURITY_POLICY, SCRIPT, _csp_hash
+
+    assert "new Date(text.trim())" in SCRIPT
+    assert "- 3" not in SCRIPT and "UTC+3" not in SCRIPT
+    assert _csp_hash(SCRIPT) in CONTENT_SECURITY_POLICY

@@ -19,8 +19,10 @@ def make_match(**overrides):
     return Match(**fields)
 
 
-def test_turkey_is_a_fixed_utc_plus_three():
-    assert TURKEY_TZ.utcoffset(None) == timedelta(hours=3)
+def test_turkey_time_uses_the_iana_zone_and_is_utc_plus_three_today():
+    assert str(TURKEY_TZ) == "Europe/Istanbul"
+    assert TURKEY_TZ.utcoffset(datetime(2026, 1, 15, 12)) == timedelta(hours=3)
+    assert TURKEY_TZ.utcoffset(datetime(2026, 7, 15, 12)) == timedelta(hours=3)
 
 
 def test_kickoff_or_day_returns_a_datetime_when_the_time_is_known():

@@ -11,6 +11,7 @@ requires-python = ">=3.11"
 dependencies = [
     "requests>=2.32,<3",
     "beautifulsoup4>=4.12,<5",
+    "tzdata; sys_platform == 'win32'",  # zoneinfo: Windows'ta sistem saat dilimi veritabanı yok
 ]
 
 [project.optional-dependencies]

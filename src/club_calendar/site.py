@@ -71,11 +71,12 @@ const checked = document.getElementById('checked');
 fetch('last_check.txt', { cache: 'no-store' })
   .then(r => (r.ok ? r.text() : Promise.reject(new Error(r.status))))
   .then(text => {
-    checked.textContent = text.trim();
-    const m = /^(\\d{2})\\.(\\d{2})\\.(\\d{4}) (\\d{2}):(\\d{2})/.exec(text.trim());
-    if (!m) return;
-    const when = Date.UTC(+m[3], +m[2] - 1, +m[1], +m[4] - 3, +m[5]); // TSİ = UTC+3
-    const hours = (Date.now() - when) / 36e5;
+    const when = new Date(text.trim()); // ISO 8601, saat farkı dosyada yazılı
+    if (Number.isNaN(when.getTime())) { checked.textContent = text.trim(); return; }
+    checked.textContent = when.toLocaleString('tr-TR', {
+      timeZone: 'Europe/Istanbul', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    }) + ' (TS\\u0130)';
+    const hours = (Date.now() - when.getTime()) / 36e5;
     if (hours > __STALE_AFTER_HOURS__) {
       const warn = document.getElementById('stale');
       warn.textContent = '\\u26a0 Son kontrol ' + Math.floor(hours / 24) + ' g\\u00fcn \\u00f6nce yap\\u0131ld\\u0131; ' +
