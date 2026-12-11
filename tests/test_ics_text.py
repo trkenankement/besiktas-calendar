@@ -49,3 +49,38 @@ def test_a_previous_file_with_raw_separators_is_read_by_crlf_only():
     events = ics._previous_events(poisoned)
     (event,) = events.values()
     assert any(" " in line for line in event)
+
+
+def _event_blocks(text: str) -> dict[str, str]:
+    blocks = {}
+    for chunk in text.split("BEGIN:VEVENT\r\n")[1:]:
+        body = chunk.split("END:VEVENT\r\n")[0]
+        uid = next(line for line in body.split("\r\n") if line.startswith("UID:"))
+        blocks[uid] = body
+    return blocks
+
+
+def test_all_and_sport_feeds_publish_the_same_revision_for_an_event(tmp_path):
+    from club_calendar import build
+    from club_calendar.feeds import feeds_for
+
+    all_feed, football_feed, _ = (tmp_path / feed.filename for feed in feeds_for(BESIKTAS))
+    match = sample()
+    build.write_outputs(tmp_path, [match], FIRST, BESIKTAS)
+    # Eski sürümlerde akışlar ayrı ayrı hesaplandığı için branş akışı -all'dan ileri gitmiş olabilir.
+    drifted = football_feed.read_bytes().replace(b"SEQUENCE:0", b"SEQUENCE:3")
+    football_feed.write_bytes(drifted)
+
+    build.write_outputs(tmp_path, [replace(match, result="2-1")], LATER, BESIKTAS)
+
+    all_events = _event_blocks(all_feed.read_bytes().decode("utf-8"))
+    football_events = _event_blocks(football_feed.read_bytes().decode("utf-8"))
+    assert all_events == football_events
+    (event,) = all_events.values()
+    assert "SEQUENCE:4" in event  # hiçbir akışta geri gitmez
+    assert "DTSTAMP:20260902T090000Z" in event and "LAST-MODIFIED:20260902T090000Z" in event
+
+    # Değişiklik yoksa ikinci çalışma hiçbir akışı değiştirmez.
+    snapshot = {p.name: p.read_bytes() for p in tmp_path.glob("*.ics")}
+    build.write_outputs(tmp_path, [replace(match, result="2-1")], LATER.replace(hour=12), BESIKTAS)
+    assert {p.name: p.read_bytes() for p in tmp_path.glob("*.ics")} == snapshot

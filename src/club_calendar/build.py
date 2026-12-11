@@ -109,12 +109,22 @@ def write_outputs(out_dir: Path, matches: list[Match], now: datetime, club: Club
     out_dir.mkdir(parents=True, exist_ok=True)
     changed: dict[str, bool] = {}
     calendars: dict[str, str] = {}
-    for feed in feeds_for(club):
-        path = out_dir / feed.filename
+    feeds = feeds_for(club)
+    previous = {
+        feed.filename: (out_dir / feed.filename).read_text(encoding="utf-8")
+        if (out_dir / feed.filename).exists() else None
+        for feed in feeds
+    }
+    # Revizyonlar (DTSTAMP/SEQUENCE/LAST-MODIFIED) UID başına bir kez, ilk akışta (tüm maçlar) hesaplanır;
+    # branş akışları aynı etkinliği aynı revizyonla yayınlar.
+    history = ics.merged_history(previous.values())
+    for feed in feeds:
         calendars[feed.filename] = ics.render_calendar(
             feed.select(matches), feed.calendar_name, feed.description, club, stamp=now.astimezone(UTC),
-            previous=path.read_text(encoding="utf-8") if path.exists() else None,
+            history=history,
         )
+        if feed is feeds[0]:
+            history = ics._previous_events(calendars[feed.filename])
     # Validate every feed's history before changing any published output.
     for filename, content in calendars.items():
         changed[filename] = ics.write_if_changed(out_dir / filename, content)

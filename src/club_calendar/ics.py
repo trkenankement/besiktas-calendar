@@ -170,12 +170,34 @@ def _previous_events(text: str) -> dict[str, list[str]]:
     return events
 
 
+def _revision(event: list[str]) -> tuple[int, str]:
+    latest = max(_property(event, "DTSTAMP") or "", _property(event, "LAST-MODIFIED") or "")
+    return int(_property(event, "SEQUENCE") or "0"), latest
+
+
+def merged_history(texts: Iterable[str | None]) -> dict[str, list[str]]:
+    """Birden çok akışın önceki etkinliklerini birleştirir; aynı UID için en ileri revizyon seçilir.
+
+    Aynı etkinlik hem `-all` hem branş akışında yayınlanır; revizyon (SEQUENCE/DTSTAMP) bir kez,
+    hepsinin en yenisi üzerinden hesaplanırsa akışlar birbirinden ayrışmaz ve hiçbirinde geri gitmez.
+    """
+    merged: dict[str, list[str]] = {}
+    for text in texts:
+        if text is None:
+            continue
+        for uid, event in _previous_events(text).items():
+            if uid not in merged or _revision(event) > _revision(merged[uid]):
+                merged[uid] = event
+    return merged
+
+
 def render_calendar(
     matches: Iterable[Match], name: str, description: str, club: Club, *,
-    stamp: datetime | None = None, previous: str | None = None,
+    stamp: datetime | None = None, previous: str | None = None, history: dict[str, list[str]] | None = None,
 ) -> str:
+    """`history` verilirse (ör. merged_history) önceki etkinlikler `previous` yerine oradan alınır."""
     stamp_text = _utc(stamp or datetime.now(UTC))
-    old_events = _previous_events(previous) if previous is not None else {}
+    old_events = history if history is not None else (_previous_events(previous) if previous is not None else {})
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
