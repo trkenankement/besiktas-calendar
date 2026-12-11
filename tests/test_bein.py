@@ -48,6 +48,18 @@ def test_fallback_updates_confirmed_kickoff_without_changing_published_uid(tmp_p
     assert updated.venue == "Tüpraş Stadyumu"
 
 
+def test_league_history_reads_team_names_without_the_sport_marker(tmp_path):
+    path = tmp_path / "fixture.ics"
+    text = ics.render_calendar([MATCH], "Futbol", "Test", BESIKTAS)
+    assert f"SUMMARY:{ics.SPORT_ICONS[MATCH.sport]} " in text
+    for content in (text, text.replace(f"SUMMARY:{ics.SPORT_ICONS[MATCH.sport]} ", "SUMMARY:")):  # eski yayınlar işaretsiz
+        path.write_bytes(content.encode("utf-8"))
+        old = read_league_history(path, DAY, BESIKTAS)[13]
+        assert (old.home, old.away) == (MATCH.home, MATCH.away)
+        # yeniden yazınca işaret ikilenmez
+        assert ics.summary(old) == ics.summary(MATCH)
+
+
 def test_fallback_keeps_provisional_fixture_all_day():
     rows = copy.deepcopy(ROWS)
     rows[1]["matchDate"] = rows[0]["matchDate"]

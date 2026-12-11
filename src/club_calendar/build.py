@@ -157,7 +157,7 @@ def write_outputs(out_dir: Path, matches: list[Match], now: datetime, club: Club
     history = ics.merged_history(previous.values())
     for feed in feeds:
         calendars[feed.filename] = ics.render_calendar(
-            feed.select(matches), feed.calendar_name, feed.description, club, stamp=now.astimezone(UTC),
+            feed.select(matches), feed.calendar_name, feed.calendar_description, club, stamp=now.astimezone(UTC),
             history=history,
         )
         if feed is feeds[0]:

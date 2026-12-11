@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .club import Club
-from .models import BASKETBALL, FOOTBALL, Match
+from .models import BASKETBALL, FOOTBALL, SPORT_LABELS, Match
 
 
 @dataclass(frozen=True)
@@ -15,19 +15,44 @@ class Feed:
     label: str  # web sayfasındaki başlık
     description: str
     sports: frozenset[str]
+    coverage: str = ""  # hangi müsabakaları içerdiği, ör. "Futbol: Süper Lig, ...; Basketbol: ..."
 
     @property
     def slug(self) -> str:
         """Sayfadaki bölümün bağlantı kimliği: `<kulüp>-football.ics` -> `football` (README düğmeleri `#football`a gider)."""
         return self.filename.removesuffix(".ics").split("-", 1)[1]
 
+    @property
+    def recommended(self) -> bool:
+        """Sayfada "Önerilen" olarak işaretlenen akış: futbol ve basketbol birlikte."""
+        return len(self.sports) > 1
+
+    @property
+    def calendar_description(self) -> str:
+        """Takvim uygulamasında görünen açıklama (X-WR-CALDESC): içerik ve kapsam."""
+        return f"{self.description}. {self.coverage}." if self.coverage else self.description
+
     def select(self, matches: list[Match]) -> list[Match]:
         return [m for m in matches if m.sport in self.sports]
 
 
+def coverage(club: Club, sport: str) -> str:
+    """Bir sporun takvime giren müsabakaları; kulüp ayarından (EuroLeague/EuroCup kodu) türetilir."""
+    if sport == FOOTBALL:
+        return "Süper Lig, Türkiye Kupası, Süper Kupa ve UEFA kupaları"
+    if club.euroleague_code:
+        return "Süper Lig, kupalar ve EuroLeague/EuroCup"
+    return "Süper Lig ve kupalar; Avrupa maçları henüz yok"
+
+
+def coverage_text(club: Club, sports: frozenset[str] = frozenset({FOOTBALL, BASKETBALL})) -> str:
+    """Ör. "Futbol: Süper Lig, .... Basketbol: Süper Lig ve kupalar; Avrupa maçları henüz yok"."""
+    return ". ".join(f"{SPORT_LABELS[sport]}: {coverage(club, sport)}" for sport in (FOOTBALL, BASKETBALL) if sport in sports)
+
+
 def feeds_for(club: Club) -> tuple[Feed, ...]:
     """Kulübün üç akışı: tümü, futbol, basketbol (dosya adları `<kulüp>-all.ics` gibi)."""
-    return (
+    feeds = (
         Feed(
             f"{club.key}-all.ics",
             f"{club.name} Tüm Maçlar",
@@ -50,3 +75,4 @@ def feeds_for(club: Club) -> tuple[Feed, ...]:
             frozenset({BASKETBALL}),
         ),
     )
+    return tuple(replace(feed, coverage=coverage_text(club, feed.sports)) for feed in feeds)

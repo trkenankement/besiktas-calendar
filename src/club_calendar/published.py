@@ -46,7 +46,9 @@ def _to_match(uid: str, event: list[str], club: Club) -> Match | None:
     digest, _, domain = uid.partition("@")
     categories = _categories(ics._property(event, "CATEGORIES") or "")
     description = _unescape(ics._property(event, "DESCRIPTION") or "").split("\n")
-    home, sep, away = _unescape(ics._property(event, "SUMMARY") or "").partition(" - ")
+    teams = ics.summary_teams(_unescape(ics._property(event, "SUMMARY") or ""))
+    home, away = teams or ("", "")
+    sep = teams is not None
     start = _start(event)
     if (
         domain != club.uid_domain or not _UID.fullmatch(digest) or len(categories) != 3 or not sep

@@ -19,12 +19,13 @@ from icalendar import Calendar
 from club_calendar.ics import escape_text, render_calendar
 from club_calendar.models import FOOTBALL, TURKEY_TZ, Match
 from club_calendar.names import display_name
-from club_calendar.site import CONTENT_SECURITY_POLICY, SCRIPT, STALE_AFTER_HOURS, render_index
+from club_calendar.site import SCRIPT, STALE_AFTER_HOURS, content_security_policy, page_style, render_index
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github" / "workflows" / "update-calendar.yml"
 STAMP = datetime(2026, 9, 20, 12, 0, tzinfo=UTC)
 NOW = datetime(2026, 9, 20, 15, 0, tzinfo=TURKEY_TZ)
+CONTENT_SECURITY_POLICY = content_security_policy(page_style(BESIKTAS))
 
 ICS_PAYLOAD = "Evil\r\nATTENDEE:mailto:evil@example.com\r\nX-INJECT:1\nEND:VEVENT\nBEGIN:VEVENT"
 HTML_PAYLOAD = "<img src=x onerror=alert(1)><script>alert(2)</script>"
@@ -163,13 +164,15 @@ def test_every_link_that_opens_another_tab_carries_noopener_noreferrer():
 def test_subscription_links_are_built_only_from_our_own_file_names():
     """Betik `data-feed`/`data-google` değerini adrese ekler; bu değerler yalnızca düz dosya adı olabilir."""
     parsed = _parse(render_index([match_with("Rakip")], NOW, BESIKTAS))
-    values = [attrs[name] for _, attrs in parsed.elements for name in ("data-feed", "data-google", "data-url") if name in attrs]
-    assert len(values) == 9  # 3 akış x (Apple, Google, adres kutusu)
+    names = ("data-feed", "data-google", "data-outlook", "data-copy", "data-url")
+    values = [attrs[name] for _, attrs in parsed.elements for name in names if name in attrs]
+    assert len(values) == 21  # 3 akış x (2 ana düğme, Google, Apple, Outlook, kopyala, adres kutusu)
     assert all(re.fullmatch(r"[a-z0-9]+-[a-z]+\.ics", value) for value in values)
 
 
 def test_script_only_adds_a_fixed_https_prefix_and_never_evaluates_text():
     assert "'https://calendar.google.com/calendar/r?cid=webcal://' + url.host + url.pathname" in SCRIPT
+    assert "'https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(url.href)" in SCRIPT
     for forbidden in ("eval(", "Function(", "document.write", "innerHTML", "insertAdjacentHTML", "setAttribute('on"):
         assert forbidden not in SCRIPT
 

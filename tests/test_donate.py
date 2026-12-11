@@ -69,3 +69,14 @@ def test_qr_file_scales_and_is_static_content_only():
     svg = QR_FILE.read_text(encoding="utf-8")
     assert 'viewBox="0 0 328 328"' in svg  # <img> içinde ölçeklenebilsin
     assert "<script" not in svg.lower() and "onload" not in svg.lower() and "href" not in svg.lower()
+
+
+def test_donation_sits_collapsed_at_the_very_bottom_after_the_last_check_line():
+    assert PAGE.index("Son kontrol") < PAGE.index(f'<details class="donate" id="{donate.ANCHOR}">')
+    assert "<summary>Projeyi destekle</summary>" in PAGE
+    assert PAGE.rindex("</details>") > PAGE.index('id="copy-address"')
+    assert PAGE.rindex("</details>") > PAGE.index('id="maintainer"')  # sayfanın en altındaki bölüm
+
+
+def test_page_names_who_runs_the_project():
+    assert '<a href="https://github.com/trkenankement" rel="noopener noreferrer">trkenankement</a>' in PAGE

@@ -8,7 +8,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from .club import Club
-from .models import MATCH_DURATION, SOURCE_LABELS, SPORT_LABELS, Match
+from .models import BASKETBALL, FOOTBALL, MATCH_DURATION, SOURCE_LABELS, SPORT_LABELS, Match
 
 TIMEZONE_ID = "Europe/Istanbul"
 CRLF = "\r\n"
@@ -16,6 +16,8 @@ CRLF = "\r\n"
 _CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 # Unicode satır ayırıcıları (NEL, LINE/PARAGRAPH SEPARATOR): bazı okuyucular bunlarda satırı böler.
 _UNICODE_LINE_BREAKS = re.compile("[\x85\u2028\u2029]")
+# Takvimde futbol ile basketbol bir bakışta ayrılsın diye başlığın başına konan işaret (web sayfası da kullanır).
+SPORT_ICONS = {FOOTBALL: "\u26bd", BASKETBALL: "\U0001f3c0"}
 
 
 def escape_text(value: str) -> str:
@@ -49,6 +51,19 @@ def fold_line(line: str) -> str:
     return (CRLF + " ").join(chunks)
 
 
+def summary(match: Match) -> str:
+    """Etkinlik başlığı, ör. "⚽ Ev sahibi - Deplasman"; UID'ye dokunmaz, yalnızca görünen başlıktır."""
+    return f"{SPORT_ICONS[match.sport]} {match.home} - {match.away}"
+
+
+def summary_teams(text: str) -> tuple[str, str] | None:
+    """`summary` çıktısından (ev sahibi, deplasman) okur; işaretsiz eski başlıkları da kabul eder."""
+    for icon in SPORT_ICONS.values():
+        text = text.removeprefix(icon + " ")
+    home, sep, away = text.partition(" - ")
+    return (home, away) if sep and home and away else None
+
+
 def _utc(moment: datetime) -> str:
     return moment.astimezone(UTC).strftime("%Y%m%dT%H%M%SZ")
 
@@ -75,7 +90,7 @@ def event_lines(match: Match, stamp: str, club: Club) -> list[str]:
         "BEGIN:VEVENT",
         f"UID:{match.uid}@{club.uid_domain}",
         f"DTSTAMP:{stamp}",
-        f"SUMMARY:{escape_text(f'{match.home} - {match.away}')}",
+        f"SUMMARY:{escape_text(summary(match))}",
         f"CATEGORIES:{categories}",
     ]
     if match.time_confirmed:
