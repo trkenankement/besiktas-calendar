@@ -37,7 +37,7 @@ def read_league_history(path: Path, today: date, club: Club) -> dict[int, Match]
     matches: dict[int, Match] = {}
     start_of_season = season_start(today)
     for uid, event in ics._previous_events(path.read_text(encoding="utf-8")).items():
-        description = _unescape(ics._property(event, "DESCRIPTION") or "").splitlines()
+        description = _unescape(ics._property(event, "DESCRIPTION") or "").split("\n")
         week_label = _LEAGUE_WEEK.fullmatch(description[0]) if description else None
         if week_label is None:
             continue

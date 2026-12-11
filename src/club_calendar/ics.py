@@ -14,11 +14,13 @@ TIMEZONE_ID = "Europe/Istanbul"
 CRLF = "\r\n"
 # RFC 5545 TEXT içinde yasak olan denetim karakterleri (sekme ve satır sonları hariç).
 _CONTROL_CHARS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+# Unicode satır ayırıcıları (NEL, LINE/PARAGRAPH SEPARATOR): bazı okuyucular bunlarda satırı böler.
+_UNICODE_LINE_BREAKS = re.compile("[\x85\u2028\u2029]")
 
 
 def escape_text(value: str) -> str:
     """TEXT değerini RFC 5545'e göre kaçışlar; kaynaktan gelen veri yeni bir özellik ekleyemez."""
-    value = _CONTROL_CHARS.sub("", value)
+    value = _UNICODE_LINE_BREAKS.sub("\n", _CONTROL_CHARS.sub("", value))
     return (
         value.replace("\\", "\\\\")
         .replace(";", "\\;")
@@ -126,7 +128,11 @@ def _previous_events(text: str) -> dict[str, list[str]]:
     to produce Match objects; only this generator's own published files are read.
     """
     lines: list[str] = []
-    for line in text.splitlines():
+    # Only CRLF/LF end a line; str.splitlines() would also split on U+0085/U+2028/U+2029 inside a value.
+    raw_lines = text.replace("\r\n", "\n").split("\n")
+    if raw_lines and raw_lines[-1] == "":
+        raw_lines.pop()
+    for line in raw_lines:
         if line.startswith((" ", "\t")):
             if not lines:
                 raise ValueError("Orphan folded line")
