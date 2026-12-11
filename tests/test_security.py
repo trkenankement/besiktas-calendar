@@ -261,8 +261,10 @@ def test_token_steps_run_no_project_code():
 def test_permissions_follow_least_privilege():
     workflow = _workflow()
     assert workflow["permissions"] == {"contents": "read"}
-    assert workflow["jobs"]["build"]["permissions"] == {"contents": "write"}
+    assert workflow["jobs"]["build"]["permissions"] == {"contents": "read"}  # paket ve proje kodu burada çalışır
+    assert workflow["jobs"]["publish"]["permissions"] == {"contents": "write"}  # yalnızca commit/push
     assert workflow["jobs"]["deploy"]["permissions"] == {"pages": "write", "id-token": "write"}
+    assert set(workflow["jobs"]) == {"build", "publish", "deploy"}
 
 
 def test_ci_is_read_only():
@@ -349,3 +351,63 @@ def test_ci_drift_check_compares_with_the_canonical_repository_anonymously():
     assert step["env"]["CANONICAL_REPOSITORY"] == "trkenankement/besiktas-calendar"
     assert 'git clone --quiet --depth 1 "https://github.com/$CANONICAL_REPOSITORY"' in step["run"]
     assert "ls-tree -r HEAD -- src tests scripts" in step["run"]
+
+
+def test_every_job_has_a_timeout():
+    for path in ALL_WORKFLOWS:
+        for name, job in _load(path)["jobs"].items():
+            assert isinstance(job.get("timeout-minutes"), int), f"{path.name}: {name}"
+
+
+def test_only_the_trusted_publish_job_can_write_and_it_installs_and_runs_nothing():
+    """Yazma yetkili iş paket kurmaz, proje kodu çalıştırmaz; yalnızca yapıtı denetler, commit atar ve yükler."""
+    jobs = _workflow()["jobs"]
+    publish = jobs["publish"]
+    allowed_actions = ("actions/checkout@", "actions/download-artifact@", "actions/upload-pages-artifact@")
+    for step in publish["steps"]:
+        if "uses" in step:
+            assert step["uses"].startswith(allowed_actions), step["uses"]
+        script = step.get("run", "")
+        assert not re.search(r"\b(python3?|pip3?|pytest|club-calendar|npm|npx|node|make|bash\s+\S+\.sh)\b", script), step["name"]
+    names = [step["name"] for step in publish["steps"]]
+    assert names == ["Checkout", "Download site files", "Check site files", "Commit changes", "Upload site"]
+    for name, job in jobs.items():
+        if name != "build":
+            assert job["if"] == "github.ref == 'refs/heads/main'", name
+    assert (publish["needs"], jobs["deploy"]["needs"]) == ("build", "publish")
+
+
+def test_site_files_travel_from_build_to_publish_as_an_artifact():
+    jobs = _workflow()["jobs"]
+    (upload,) = [s for s in jobs["build"]["steps"] if s.get("uses", "").startswith("actions/upload-artifact@")]
+    (download,) = [s for s in jobs["publish"]["steps"] if s.get("uses", "").startswith("actions/download-artifact@")]
+    assert upload["with"]["name"] == download["with"]["name"] == "site"
+    assert upload["with"]["path"] == "docs"
+    build_names = [step["name"] for step in jobs["build"]["steps"]]
+    assert build_names.index("Validate calendars") < build_names.index("Upload site files") == len(build_names) - 1
+
+
+def test_publish_checks_the_artifact_before_committing():
+    (check,) = [s for s in _workflow()["jobs"]["publish"]["steps"] if s["name"] == "Check site files"]
+    script = check["run"]
+    for allowed in ("*.ics", "index.html", "stats.json", "og.png"):
+        assert allowed in script
+    assert 'cmp -s "$file" "docs/$name"' in script  # diğer her dosya değişmemiş olmalı
+    assert "src/club_calendar/donate.py" in script and "USDT_ADDRESS" in script
+    assert script.rstrip().splitlines()[-2].strip() == 'cp -R "$SITE"/. docs/'
+
+
+def test_publish_uses_the_system_git_without_repository_hooks():
+    (commit,) = [s for s in _workflow()["jobs"]["publish"]["steps"] if s["name"] == "Commit changes"]
+    lines = [line.strip() for line in commit["run"].splitlines() if line.strip() and not line.strip().startswith("#")]
+    assert lines[:2] == ["set -euo pipefail", 'git() { /usr/bin/git -c core.hooksPath=/dev/null "$@"; }']
+    assert "command git" not in commit["run"] and "\\git" not in commit["run"]
+
+
+def test_checkouts_are_shallow_and_concurrency_is_serialised():
+    workflow = _workflow()
+    for name, job in workflow["jobs"].items():
+        for step in job["steps"]:
+            if step.get("uses", "").startswith("actions/checkout@"):
+                assert step["with"]["fetch-depth"] == 1, name
+    assert workflow["concurrency"] == {"group": "update-calendar", "cancel-in-progress": False}
