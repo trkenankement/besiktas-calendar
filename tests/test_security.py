@@ -163,13 +163,15 @@ def test_every_link_that_opens_another_tab_carries_noopener_noreferrer():
 def test_subscription_links_are_built_only_from_our_own_file_names():
     """Betik `data-feed`/`data-google` değerini adrese ekler; bu değerler yalnızca düz dosya adı olabilir."""
     parsed = _parse(render_index([match_with("Rakip")], NOW, BESIKTAS))
-    values = [attrs[name] for _, attrs in parsed.elements for name in ("data-feed", "data-google", "data-url") if name in attrs]
-    assert len(values) == 9  # 3 akış x (Apple, Google, adres kutusu)
+    names = ("data-feed", "data-google", "data-outlook", "data-copy", "data-url")
+    values = [attrs[name] for _, attrs in parsed.elements for name in names if name in attrs]
+    assert len(values) == 21  # 3 akış x (2 ana düğme, Google, Apple, Outlook, kopyala, adres kutusu)
     assert all(re.fullmatch(r"[a-z0-9]+-[a-z]+\.ics", value) for value in values)
 
 
 def test_script_only_adds_a_fixed_https_prefix_and_never_evaluates_text():
     assert "'https://calendar.google.com/calendar/r?cid=webcal://' + url.host + url.pathname" in SCRIPT
+    assert "'https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(url.href)" in SCRIPT
     for forbidden in ("eval(", "Function(", "document.write", "innerHTML", "insertAdjacentHTML", "setAttribute('on"):
         assert forbidden not in SCRIPT
 

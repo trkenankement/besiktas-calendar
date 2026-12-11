@@ -75,15 +75,21 @@ def test_index_lists_feeds_matches_and_source_information():
     assert '<html lang="tr">' in html
 
 
-def test_each_feed_has_an_apple_button_a_google_button_and_a_separate_download_link():
+def test_each_feed_has_named_primary_buttons_a_row_of_alternatives_and_a_download_link():
     html = render_index([], NOW, BESIKTAS)
     cards = re.findall(r'<section class="feed" id="[a-z]+"><h3>.*?</section>', html, re.DOTALL)
     assert len(cards) == 3  # bağış bölümünün kimliği ve <h3>'ü yok
     for card, kind in zip(cards, ("all", "football", "basketball"), strict=True):
         assert f'<section class="feed" id="{kind}">' in card  # README düğmeleri bu bölümlere bağlanır
         filename = f"besiktas-{kind}.ics"
-        assert f'data-feed="{filename}"' in card and "Apple Takvim'e abone ol" in card
-        assert f'data-google="{filename}"' in card and "Google Takvim'e abone ol" in card
+        assert f'<a class="btn for-apple" data-feed="{filename}" href="{filename}">Apple Takvim\'e ekle</a>' in card
+        assert f'class="btn for-google" data-google="{filename}"' in card and "Google Takvim'e ekle</a>" in card
+        assert "Takvime abone ol" not in card  # düğmeler hedefini söyler
+        assert '<p class="alt"><span>Başka bir takvim mi kullanıyorsunuz?</span>' in card
+        assert ">Google</a> · <a " in card and ">Apple</a> · <a " in card and ">Outlook</a> · <button " in card
+        assert f'<a data-outlook="{filename}" data-name="' in card and 'aria-label="Outlook\'a ekle"' in card
+        assert f'<button type="button" class="link" data-copy="{filename}" data-status="copied-{kind}">Bağlantıyı kopyala</button>' in card
+        assert f'<span class="status" id="copied-{kind}" role="status" aria-live="polite"></span>' in card
         assert f'<a class="dl" href="{filename}" download>.ics indir</a>' in card
 
 
@@ -101,14 +107,34 @@ def test_script_detects_apple_and_android_and_leaves_both_buttons_on_computers()
     assert "/iPhone|iPad|iPod/.test(ua)" in SCRIPT and "/Android/.test(ua)" in SCRIPT
     assert "navigator.maxTouchPoints > 1" in SCRIPT  # iPadOS masaüstü tarayıcı kimliğiyle gelir
     assert "document.documentElement.dataset.platform = platform" in SCRIPT
-    assert "if (platform !== 'other')" in SCRIPT and "a.textContent = 'Takvime abone ol'" in SCRIPT
+    assert "Takvime abone ol" not in SCRIPT  # düğme etiketleri cihaza göre genelleştirilmez
 
 
-def test_page_explains_why_android_goes_through_google_calendars_web_page():
+def test_only_the_all_matches_feed_is_recommended_and_the_page_says_to_pick_one():
     html = render_index([], NOW, BESIKTAS)
-    assert "Google Takvim uygulaması telefonda URL ile abone olmayı desteklemez" in html
-    assert "Masaüstü sitesi" in html
+    assert html.count('<span class="badge">Önerilen</span>') == 1
+    assert '<h3>Tüm maçlar <span class="badge">Önerilen</span></h3>' in html
+    assert 'Yalnızca birini seçin; "Tüm maçlar" futbol ve basketbolu birlikte içerir.' in html
+
+
+def test_script_builds_outlook_links_and_copies_the_feed_address():
+    assert "'https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(url.href)" in SCRIPT
+    assert "'&name=' + encodeURIComponent(a.dataset.name)" in SCRIPT
+    assert "navigator.clipboard.writeText(text)" in SCRIPT
+    assert "querySelectorAll('[data-copy]')" in SCRIPT and "getElementById('copy-address')" in SCRIPT
+
+
+def test_page_explains_android_outlook_notifications_and_unknown_kickoff_times():
+    html = render_index([], NOW, BESIKTAS)
+    assert "Android:</strong> Düğme Google Takvim'i tarayıcıda açar, \"Ekle\"ye dokunun." in html
+    assert "Masaüstü sitesi" in html and "\"Senkronize et\"i açın" in html
+    assert "outlook.office.com/calendar/0/addfromweb?url=…" in html  # iş ve okul hesapları
+    assert "Bildirim almak için:</strong> iPhone'da Ayarlar &gt; Takvim &gt; Varsayılan Uyarı Saatleri" in html
     assert "yalnızca bir kez ekler" in html  # .ics indirmek abonelik değildir
+    assert (
+        'Saati henüz açıklanmayan maçlar takviminizde "tüm gün" olarak görünür; '
+        "saat belli olunca kendiliğinden güncellenir." in html
+    )
 
 
 def test_match_list_marks_basketball_games_with_their_own_icon():

@@ -38,6 +38,11 @@ a{color:inherit}
 .feed .coverage{margin-top:-.4rem;font-size:.9rem}
 .btn{display:inline-block;padding:9px 14px;border-radius:10px;background:var(--btn-bg);color:var(--btn-fg);text-decoration:none;font-weight:600}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.badge{display:inline-block;margin-left:.4rem;padding:0 .5rem;border:1px solid currentColor;border-radius:999px;font-size:.75rem;font-weight:600;vertical-align:middle}
+.feed .alt{margin:.6rem 0 0;font-size:.9rem}
+.alt span{margin-right:.2rem}
+button.link{border:0;padding:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.status{display:block;min-height:1.2em;font-size:.9rem;font-weight:600}
 [data-platform="android"] .for-apple,[data-platform="apple"] .for-google{display:none}
 ul.how{margin:.2rem 0 .6rem;padding-left:1.2rem}
 .how li{margin:.35rem 0}
@@ -61,9 +66,6 @@ const ua = navigator.userAgent;
 const platform = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? 'apple'
   : /Android/.test(ua) ? 'android' : 'other';
 document.documentElement.dataset.platform = platform;
-if (platform !== 'other') {
-  for (const a of document.querySelectorAll('[data-feed], [data-google]')) a.textContent = 'Takvime abone ol';
-}
 for (const a of document.querySelectorAll('[data-feed]')) {
   const url = new URL(a.dataset.feed, location.href);
   a.href = 'webcal://' + url.host + url.pathname;
@@ -71,6 +73,11 @@ for (const a of document.querySelectorAll('[data-feed]')) {
 for (const a of document.querySelectorAll('[data-google]')) {
   const url = new URL(a.dataset.google, location.href);
   a.href = 'https://calendar.google.com/calendar/r?cid=webcal://' + url.host + url.pathname;
+}
+for (const a of document.querySelectorAll('[data-outlook]')) {
+  const url = new URL(a.dataset.outlook, location.href);
+  a.href = 'https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(url.href) +
+    '&name=' + encodeURIComponent(a.dataset.name);
 }
 for (const c of document.querySelectorAll('[data-url]')) {
   c.textContent = new URL(c.dataset.url, location.href).href;
@@ -96,15 +103,21 @@ const donate = document.getElementById('__ANCHOR__');
 const openDonate = () => { if (location.hash === '#__ANCHOR__') donate.open = true; };
 openDonate();
 window.addEventListener('hashchange', openDonate);
+// The result of a copy is announced in the aria-live element next to the button.
+const copyText = (text, status, failure) => {
+  status.textContent = '';
+  return Promise.resolve()
+    .then(() => navigator.clipboard.writeText(text))
+    .then(() => { status.textContent = 'Kopyaland\\u0131'; }, () => { status.textContent = failure; });
+};
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', () => copyText(new URL(b.dataset.copy, location.href).href,
+    document.getElementById(b.dataset.status), 'Kopyalanamad\\u0131; ba\\u011flant\\u0131y\\u0131 a\\u015fa\\u011f\\u0131dan se\\u00e7ip kopyalay\\u0131n'));
+}
 const copyButton = document.getElementById('copy-address');
 if (copyButton) {
-  copyButton.addEventListener('click', () => {
-    const address = document.getElementById('usdt-address').textContent.trim();
-    navigator.clipboard.writeText(address).then(
-      () => { copyButton.textContent = 'Kopyaland\\u0131'; },
-      () => { copyButton.textContent = 'Kopyalanamad\\u0131; adresi se\\u00e7ip kopyalay\\u0131n'; }
-    );
-  });
+  copyButton.addEventListener('click', () => copyText(document.getElementById('usdt-address').textContent.trim(),
+    document.getElementById('copy-address-status'), 'Kopyalanamad\\u0131; adresi se\\u00e7ip kopyalay\\u0131n'));
 }
 if (location.hostname.endsWith('.github.io')) {
   const owner = location.hostname.split('.')[0];
@@ -167,25 +180,36 @@ def _match_item(match: Match) -> str:
 
 
 def _feed_card(feed) -> str:
-    # Betik cihazı tanır: iPhone/iPad/Mac'te yalnızca Apple, Android'de yalnızca Google düğmesi kalır ("Takvime abone ol");
-    # bilgisayarda ikisi de görünür. Betik çalışmazsa iki düğme de dosyanın kendisine gider (indirme/açma).
+    # Betik cihazı tanır: iPhone/iPad/Mac'te Apple, Android'de Google düğmesi öne çıkar; bilgisayarda ikisi de görünür.
+    # Alttaki satır her cihazda tüm seçenekleri sunar. Betik çalışmazsa bağlantılar dosyanın kendisine gider.
+    file, name = feed.filename, escape(feed.calendar_name)
+    badge = ' <span class="badge">Önerilen</span>' if feed.recommended else ""
+    new_tab = 'target="_blank" rel="noopener noreferrer"'
     return (
-        f'<section class="feed" id="{feed.slug}"><h3>{escape(feed.label)}</h3><p>{escape(feed.description)}</p>'
+        f'<section class="feed" id="{feed.slug}"><h3>{escape(feed.label)}{badge}</h3><p>{escape(feed.description)}</p>'
         f'<p class="coverage">{escape(feed.coverage)}.</p>'
         '<div class="actions">'
-        f'<a class="btn for-apple" data-feed="{feed.filename}" href="{feed.filename}">Apple Takvim\'e abone ol</a>'
-        f'<a class="btn for-google" data-google="{feed.filename}" href="{feed.filename}" target="_blank" rel="noopener noreferrer">Google Takvim\'e abone ol</a>'
-        f'<a class="dl" href="{feed.filename}" download>.ics indir</a>'
+        f'<a class="btn for-apple" data-feed="{file}" href="{file}">Apple Takvim\'e ekle</a>'
+        f'<a class="btn for-google" data-google="{file}" href="{file}" {new_tab}>Google Takvim\'e ekle</a>'
         '</div>'
-        f'<code data-url="{feed.filename}">{feed.filename}</code></section>'
+        '<p class="alt"><span>Başka bir takvim mi kullanıyorsunuz?</span> '
+        f'<a data-google="{file}" href="{file}" {new_tab} aria-label="Google Takvim\'e ekle">Google</a> · '
+        f'<a data-feed="{file}" href="{file}" aria-label="Apple Takvim\'e ekle">Apple</a> · '
+        f'<a data-outlook="{file}" data-name="{name}" href="{file}" {new_tab} aria-label="Outlook\'a ekle">Outlook</a> · '
+        f'<button type="button" class="link" data-copy="{file}" data-status="copied-{feed.slug}">Bağlantıyı kopyala</button> · '
+        f'<a class="dl" href="{file}" download>.ics indir</a></p>'
+        f'<span class="status" id="copied-{feed.slug}" role="status" aria-live="polite"></span>'
+        f'<code data-url="{file}">{file}</code></section>'
     )
 
 
 def _how_to_subscribe() -> str:
     return """<ul class="how muted">
-<li class="for-apple"><strong>iPhone, iPad, Mac:</strong> düğme takvimi Apple Takvim'e doğrudan ekler.</li>
-<li class="for-google"><strong>Android:</strong> Google Takvim uygulaması telefonda URL ile abone olmayı desteklemez; düğme, ekleme onayının yapıldığı Google Takvim web sayfasını açar. Telefonda açılmazsa tarayıcı menüsünden "Masaüstü sitesi"ni seçin ya da sayfayı bilgisayarda açın. Eklenen takvim telefonunuza kendiliğinden gelir.</li>
-<li><strong>Outlook ve diğerleri:</strong> "URL ile takvim ekle" seçeneğine aşağıdaki bağlantıyı yapıştırın.</li>
+<li class="for-apple"><strong>iPhone, iPad, Mac:</strong> "Apple Takvim'e ekle" düğmesi takvimi doğrudan Apple Takvim'e ekler.</li>
+<li class="for-google"><strong>Android:</strong> Düğme Google Takvim'i tarayıcıda açar, "Ekle"ye dokunun. Sayfa açılmazsa tarayıcı menüsünden "Masaüstü sitesi"ni seçin. Maçlar telefonda görünmüyorsa Google Takvim uygulamasında Ayarlar &gt; takvim adı &gt; "Senkronize et"i açın. Google saat değişikliklerini birkaç saat gecikmeyle gösterebilir.</li>
+<li><strong>Outlook:</strong> "Outlook" bağlantısı kişisel Outlook.com hesapları içindir. İş veya okul hesabında outlook.office.com/calendar/0/addfromweb?url=… adresini kullanın ya da kopyaladığınız bağlantıyı Outlook'ta "Takvim ekle" bölümünde web'den abone olma seçeneğine yapıştırın.</li>
+<li><strong>Diğer takvimler:</strong> "Bağlantıyı kopyala" ile adresi alın ve takviminizin "URL ile takvim ekle" seçeneğine yapıştırın.</li>
+<li><strong>Bildirim almak için:</strong> iPhone'da Ayarlar &gt; Takvim &gt; Varsayılan Uyarı Saatleri, Google Takvim'de takvim ayarlarından "Etkinlik bildirimleri"ni ayarlayın.</li>
 <li><strong>.ics indir:</strong> maçları yalnızca bir kez ekler, sonradan güncellenmez.</li>
 </ul>"""
 
@@ -202,6 +226,7 @@ def _donate_section() -> str:
 <p><strong>Coin:</strong> USDT (Tether)<br><strong>Ağ:</strong> {escape(NETWORK_NAME)}</p>
 <code id="usdt-address">{USDT_ADDRESS}</code>
 <button type="button" class="btn" id="copy-address">Adresi kopyala</button>
+<span class="status" id="copy-address-status" role="status" aria-live="polite"></span>
 </div>
 </div>
 <p class="note">⚠ Yalnızca USDT'yi ve yalnızca <strong>BSC (BEP-20)</strong> ağı üzerinden gönderin. Başka bir ağdan ya da başka bir coin ile gönderilen tutarlar geri alınamaz.</p>
@@ -266,13 +291,14 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
 <p>Erkek A takım futbol ve basketbol maçları. Takvim her gün otomatik güncellenir; bir kez abone olmanız yeterli.</p>
 <p id="stale" class="warn" role="alert" hidden></p>
 <h2>Takvime abone ol</h2>
+<p class="pick">Yalnızca birini seçin; "Tüm maçlar" futbol ve basketbolu birlikte içerir.</p>
 {_how_to_subscribe()}
 {feeds}
 <h2>Sıradaki maçlar</h2>
 <ul class="matches">
 {items}
 </ul>
-<p class="muted">Saati henüz açıklanmamış maçlar, yanlış bir gece yarısı saati yazılmasın diye tüm gün etkinliği olarak gösterilir; saat kesinleşince aynı etkinlik güncellenir.</p>
+<p class="muted">Saati henüz açıklanmayan maçlar takviminizde "tüm gün" olarak görünür; saat belli olunca kendiliğinden güncellenir.</p>
 </main>
 <footer>
 <p class="muted">Son kontrol: <span id="checked">yükleniyor…</span></p>

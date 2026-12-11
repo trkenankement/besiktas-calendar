@@ -23,6 +23,11 @@ class Feed:
         return self.filename.removesuffix(".ics").split("-", 1)[1]
 
     @property
+    def recommended(self) -> bool:
+        """Sayfada "Önerilen" olarak işaretlenen akış: futbol ve basketbol birlikte."""
+        return len(self.sports) > 1
+
+    @property
     def calendar_description(self) -> str:
         """Takvim uygulamasında görünen açıklama (X-WR-CALDESC): içerik ve kapsam."""
         return f"{self.description}. {self.coverage}." if self.coverage else self.description
