@@ -1,5 +1,6 @@
 """Önceki takvime karşı korumalar: maçlar sessizce kaybolmaz (icalendar gerektirmez)."""
 
+from dataclasses import replace
 from datetime import datetime, timedelta
 
 import pytest
@@ -111,3 +112,19 @@ def test_the_owner_can_accept_a_real_drop_for_one_run(tmp_path, monkeypatch):
     assert build.run(tmp_path, BESIKTAS, providers=shrunk, session=object(), now=NOW) == 1
     monkeypatch.setenv(build.ACCEPT_SHRINK_ENV, "1")
     assert build.run(tmp_path, BESIKTAS, providers=shrunk, session=object(), now=NOW) == 0
+
+
+def test_a_source_that_omits_the_venue_keeps_the_published_one(tmp_path):
+    # TFF, oynanmış maçların stadyumunu tam taramada yeniden sorgulamaz; konum takvimden silinmemeli.
+    with_venue = [replace(m, venue="Beşiktaş Park, İstanbul") for m in matches(FOOTBALL, 6, source="tff")]
+    basketball = source("basketbol", matches(BASKETBALL, 6, source="tbf"))
+    assert build.run(tmp_path, BESIKTAS, providers=[source("futbol", with_venue), basketball],
+                     session=object(), now=NOW) == 0
+    without_venue = [replace(m, venue="") for m in with_venue]
+    moved = [replace(without_venue[0], venue="Başka Stat, Ankara"), *without_venue[1:]]
+    assert build.run(tmp_path, BESIKTAS, providers=[source("futbol", moved), basketball],
+                     session=object(), now=NOW) == 0
+
+    text = (tmp_path / "besiktas-football.ics").read_text(encoding="utf-8")
+    assert text.count("LOCATION:Beşiktaş Park\\, İstanbul") == 5
+    assert text.count("LOCATION:Başka Stat\\, Ankara") == 1

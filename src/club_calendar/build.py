@@ -82,6 +82,16 @@ def unique(matches: Iterable[Match]) -> list[Match]:
     return sorted(by_uid.values(), key=lambda m: m.sort_key)
 
 
+def keep_known_venues(matches: Iterable[Match], published: list[Match]) -> list[Match]:
+    """Kaynak bu çalışmada stadyum vermediyse (ör. TFF oynanmış maçın sayfasını artık sorgulamaz ya da maç
+    sayfası geçici olarak okunamadı) önceki takvimdeki aynı etkinliğin stadyumu korunur.
+
+    Aksi halde pazartesi tam taramasında oynanmış Süper Lig maçlarının konumu abonelerin takviminden silinir.
+    """
+    known = {m.uid: m.venue for m in published if m.venue}
+    return [m if m.venue or m.uid not in known else replace(m, venue=known[m.uid]) for m in matches]
+
+
 ACCEPT_SHRINK_ENV = "CLUB_CALENDAR_ACCEPT_SHRINK"
 
 
@@ -278,7 +288,7 @@ def run(
         else:
             warn(f"{name} okunamadı, bu kaynak bu çalışmada atlandı: {outcome.error}")
 
-    matches = unique(m for outcome in outcomes for m in outcome.matches)
+    matches = unique(keep_known_venues((m for outcome in outcomes for m in outcome.matches), published))
     errors += coverage_problems(matches) + date_problems(matches, now.date())
     warnings = name_warnings(matches, club)
     for message in warnings:
