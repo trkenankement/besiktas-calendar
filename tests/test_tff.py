@@ -130,9 +130,12 @@ def test_a_failed_venue_lookup_does_not_lose_the_match():
     def route(url, params):
         return None if params.get("pageId") == 29 else league_route()(url, params)
 
-    matches = tff.fetch_super_lig(FakeSession(route), TODAY, BESIKTAS)
+    session = FakeSession(route)
+    matches = tff.fetch_super_lig(session, TODAY, BESIKTAS)
     assert len(matches) == 4
     assert all(m.venue == "" for m in matches)
+    # Yavaş ya da kapalı maç sayfaları işi zaman aşımına uğratmasın: ilk hatadan sonra başka sayfa istenmez.
+    assert [p.get("macId") for _, p in session.requests if p.get("pageId") == 29] == ["317832"]
 
 
 def test_a_missing_week_page_fails_the_provider():

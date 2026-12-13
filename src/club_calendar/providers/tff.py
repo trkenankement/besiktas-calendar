@@ -141,17 +141,25 @@ def parse_venue(html: str) -> str:
 
 
 def _with_venues(session: requests.Session, matches: list[Match]) -> list[Match]:
-    """Oynanmamış maçlar için stadyum bilgisini maç sayfasından ekler (alınamazsa boş bırakılır)."""
+    """Oynanmamış maçlar için stadyum bilgisini maç sayfasından ekler (alınamazsa boş bırakılır).
+
+    İlk başarısız istekten sonra diğer maç sayfaları denenmez: her istek yeniden denemelerle dakikalar sürebilir ve
+    yalnızca stadyum için iş zaman aşımına uğrayıp hiçbir şey yayınlanmamalı. Bilinen stadyumlar önceki
+    takvimden korunur (build.keep_known_venues).
+    """
     if len(matches) > 200:
         raise SourceError("TFF: maç sayısı sınırı aşıldı")
     enriched: list[Match] = []
+    available = True
     for match in matches:
-        if match.result or not match.source_id.isdigit():
+        if not available or match.result or not match.source_id.isdigit():
             enriched.append(match)
             continue
         try:
             venue = parse_venue(get_html(session, BASE_URL, encoding=ENCODING, pageId=MATCH_PAGE, macId=match.source_id))
-        except SourceError:
+        except SourceError as exc:
+            warn(f"TFF: maç sayfası okunamadı, bu çalışmada stadyum bilgisi aranmayacak: {exc}")
+            available = False
             venue = ""
         enriched.append(replace(match, venue=venue) if venue else match)
     return enriched
