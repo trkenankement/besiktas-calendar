@@ -400,9 +400,9 @@ DESCRIPTION:Basketbol · EuroLeague · 16. Hafta\nSonuç: 103-82\nKaynak: E
 END:VEVENT
 BEGIN:VEVENT
 UID:655ca16f27f597979c2cf341@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261213T195159Z
+LAST-MODIFIED:20261213T195159Z
+SEQUENCE:3
 SUMMARY:🏀 Beşiktaş - Yukatel Denizli Basket
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART:20261213T150000Z
@@ -410,7 +410,8 @@ DTEND:20261213T170000Z
 STATUS:CONFIRMED
 LOCATION:Beşiktaş Akatlar Spor Kompleksi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 11. Haft
- a\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+ a\nSonuç: 76-71\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Fede
+ rasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:466c5c361d50f6df496fd24e@besiktas-calendar
