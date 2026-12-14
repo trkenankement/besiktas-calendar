@@ -160,6 +160,11 @@ def is_cup(match: Match) -> bool:
     return match.source == "tbf" and "Kupa" in match.competition
 
 
+def is_league(match: Match) -> bool:
+    """Basketbol Süper Ligi sağlayıcısının maçı mı? (TBF'nin kupa olmayan her maçı.)"""
+    return match.source == "tbf" and not is_cup(match)
+
+
 def fetch_cups(session: requests.Session, today: date, club: Club) -> list[Match]:
     """Cumhurbaşkanlığı, Türkiye ve Federasyon kupaları; turnuva bu sezon için henüz oluşturulmadıysa atlanır."""
     _, season_id, _ = _current_season(session)

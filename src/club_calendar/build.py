@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import itertools
 import os
 import time
 from collections.abc import Iterable
@@ -19,7 +20,7 @@ from .feeds import feeds_for
 from .http import SourceError, new_session
 from .models import BASKETBALL, FOOTBALL, SPORT_LABELS, TURKEY_TZ, Match
 from .names import fan_name
-from .providers import Provider, providers_for, tff
+from .providers import MAX_DROPPED_SHARE, Provider, providers_for, tff
 from .providers._league_history import read_league_history
 from .providers.bein import fetch_super_lig as fetch_backup_super_lig
 from .published import in_season, read_published_file
@@ -27,7 +28,6 @@ from .stats import load_stats
 
 MIN_MATCHES_PER_SPORT = 5  # bunun altı, kaynakların ciddi biçimde bozulduğu anlamına gelir
 MAX_DISTANCE_DAYS = 500  # bir sezonluk takvimde bugünden bundan uzak tarih, ayrıştırma hatası demektir
-MAX_DROPPED_SHARE = 0.5  # zorunlu kaynak bilinen gelecek maçların yarısından fazlasını döndürmezse yayın durur
 
 
 @dataclass
@@ -100,24 +100,48 @@ def accept_shrink() -> bool:
     return os.environ.get(ACCEPT_SHRINK_ENV) == "1"
 
 
-def shrink_problem(known: list[Match], fresh: list[Match], today: date) -> str | None:
+def ended_series_games(known: list[Match], fresh_uids: set[str]) -> set[str]:
+    """Erken biten bir serinin (ör. basketbol play-off'u) artık oynanmayacak son maçları.
+
+    Seri maçları aynı müsabakada aynı rakiple art arda oynanır; "gerekirse" oynanacak son maçlar seri erken
+    bitince kaynaktan silinir. Kaynak bu maçları ayrıca işaretlemediği için yapıdan tanınır: aynı iki takımın
+    art arda en az üç maçından baştakiler hâlâ kaynakta, yalnızca sondakiler yoksa ve kalanlar kaybolanlardan
+    fazlaysa (yediden dört, beşten üç, üçten iki maç: seri ancak böyle erken biter), bu kayıp normaldir.
+    Normal lig fikstüründe aynı rakiple art arda üç maç olmadığından lig maçlarının kaybı bu istisnaya girmez.
+    """
+    ended: set[str] = set()
+    ordered = sorted(known, key=lambda m: (m.competition, *m.sort_key))
+    for _, run in itertools.groupby(ordered, key=lambda m: (m.competition, frozenset((m.home, m.away)))):
+        games = list(run)
+        present = [m.uid in fresh_uids for m in games]
+        kept = present.index(False) if False in present else len(games)
+        dropped = len(games) - kept
+        if dropped and not any(present[kept:]) and kept > dropped:
+            ended.update(m.uid for m in games[kept:])
+    return ended
+
+
+def shrink_problem(
+    known: list[Match], fresh: list[Match], today: date, max_share: float = MAX_DROPPED_SHARE,
+) -> str | None:
     """Önceki takvimde bilinen gelecek maçlar kaynağın yeni yanıtında büyük ölçüde yoksa sorun bildirir.
 
-    En az maç sınırı olmayan zorunlu kaynaklar (UEFA, EuroLeague, TBF kupaları) boş ya da eksik yanıt
-    verdiğinde maçlar sessizce silinmesin; yayındaki son sağlam sürüm korunur.
+    Zorunlu kaynaklar (ligler, UEFA, EuroLeague, TBF kupaları) boş ya da eksik yanıt verdiğinde maçlar sessizce
+    silinmesin; yayındaki son sağlam sürüm korunur. Erken biten serilerin son maçları sayılmaz.
     """
-    future = {m.uid for m in known if m.day >= today}
+    fresh_uids = {m.uid for m in fresh}
+    future = {m.uid for m in known if m.day >= today} - ended_series_games(known, fresh_uids)
     if not future:
         return None
     if not fresh:
         return f"kaynak hiç maç döndürmedi, oysa önceki takvimde {len(future)} gelecek maç vardı"
-    missing = future - {m.uid for m in fresh}
+    missing = future - fresh_uids
     if len(missing) < 2:
         # Tek bir maçın kaybolması (ertelenen ya da yeniden numaralanan bir maç) bütün yayını durdurmaz.
         return None
     if missing == future:
         return f"önceki takvimde bilinen {len(future)} gelecek maçın hiçbiri kaynakta bulunamadı"
-    if len(missing) > MAX_DROPPED_SHARE * len(future):
+    if len(missing) > max_share * len(future):
         return f"önceki takvimde bilinen {len(future)} gelecek maçın {len(missing)} tanesi kaynakta bulunamadı"
     return None
 
@@ -133,8 +157,8 @@ def apply_published(outcomes: list[Outcome], published: list[Match], today: date
             outcome.matches = known
             if known:
                 warn(f"{outcome.provider.name}: önceki takvimdeki {len(known)} maç korundu.")
-        elif outcome.error is None and outcome.provider.required and outcome.provider.min_matches == 0:
-            problem = shrink_problem(known, outcome.matches, today)
+        elif outcome.error is None and outcome.provider.required:
+            problem = shrink_problem(known, outcome.matches, today, outcome.provider.max_dropped_share)
             if problem and accept_shrink():
                 warn(f"{outcome.provider.name}: {problem}; {ACCEPT_SHRINK_ENV}=1 olduğu için yine de yayınlanıyor.")
             elif problem:

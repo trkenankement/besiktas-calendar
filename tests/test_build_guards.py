@@ -9,7 +9,7 @@ from helpers import BESIKTAS
 from club_calendar import build
 from club_calendar.http import SourceError
 from club_calendar.models import BASKETBALL, FOOTBALL, TURKEY_TZ, Match
-from club_calendar.providers import Provider
+from club_calendar.providers import Provider, providers_for
 
 NOW = datetime(2026, 10, 1, 12, 0, tzinfo=TURKEY_TZ)
 CUP = "Ziraat Türkiye Kupası"
@@ -128,3 +128,84 @@ def test_a_source_that_omits_the_venue_keeps_the_published_one(tmp_path):
     text = (tmp_path / "besiktas-football.ics").read_text(encoding="utf-8")
     assert text.count("LOCATION:Beşiktaş Park\\, İstanbul") == 5
     assert text.count("LOCATION:Başka Stat\\, Ankara") == 1
+
+
+# --- Lig kaynakları (K-3) --------------------------------------------------------------------
+
+BSL = "Türkiye Sigorta Basketbol Süper Ligi"
+
+
+def league_provider(provider_id, result):
+    """Gerçek sağlayıcı yapılandırması (owns, eşik), yalnızca veri sahte."""
+    (provider,) = [p for p in providers_for(BESIKTAS) if p.id == provider_id]
+    return replace(provider, fetch=lambda session, today, club: list(result), min_matches=0)
+
+
+def series(count, *, first_day, opponent="Anadolu Efes", prefix="s"):
+    """Aynı rakiple art arda oynanan seri maçları (iki günde bir)."""
+    return [
+        Match(source="tbf", source_id=f"{prefix}{i}", sport=BASKETBALL, competition=BSL, round_label="Play-Off",
+              start=NOW + timedelta(days=first_day + 2 * i), home="Beşiktaş", away=opponent)
+        for i in range(count)
+    ]
+
+
+def test_league_providers_own_their_published_events():
+    owners = {p.id: p.owns for p in providers_for(BESIKTAS)}
+    league = matches(FOOTBALL, 1, source="tff", competition="Trendyol Süper Lig")[0]
+    assert owners["tff-super-lig"](league) and owners["tff-super-lig"](replace(league, source="bein"))
+    assert not owners["tff-super-lig"](replace(league, competition=CUP))
+    assert not owners["tff-super-lig"](replace(league, source="uefa"))
+    basket = matches(BASKETBALL, 1, source="tbf", competition=BSL)[0]
+    assert owners["tbf-bsl"](basket) and not owners["tbf-bsl"](replace(basket, competition="Türkiye Kupası"))
+    assert not owners["tbf-bsl"](league)
+
+
+@pytest.mark.parametrize("provider_id", ["tff-super-lig", "tbf-bsl"])
+def test_a_league_source_dropping_7_of_17_future_matches_stops_the_publication(tmp_path, provider_id, capsys):
+    sport = FOOTBALL if provider_id == "tff-super-lig" else BASKETBALL
+    src = "tff" if sport == FOOTBALL else "tbf"
+    competition = "Trendyol Süper Lig" if sport == FOOTBALL else BSL
+    full = matches(sport, 17, source=src, competition=competition, prefix="l")
+    other = source("diğer", matches(BASKETBALL if sport == FOOTBALL else FOOTBALL, 6, source="x"))
+    assert build.run(tmp_path, BESIKTAS, providers=[league_provider(provider_id, full), other],
+                     session=object(), now=NOW) == 0
+    before = feed_texts(tmp_path)
+
+    assert build.run(tmp_path, BESIKTAS, providers=[league_provider(provider_id, full[:10]), other],
+                     session=object(), now=NOW) == 1
+    assert feed_texts(tmp_path) == before
+    assert "17 gelecek maçın 7 tanesi" in capsys.readouterr().out
+    # Ertelenip tarihi silinen bir iki maç ise yayını durdurmaz.
+    assert build.run(tmp_path, BESIKTAS, providers=[league_provider(provider_id, full[:15]), other],
+                     session=object(), now=NOW) == 0
+
+
+@pytest.mark.parametrize(("length", "played"), [(3, 2), (5, 3), (7, 4)])
+def test_a_playoff_series_that_ends_early_does_not_stop_the_publication(tmp_path, length, played):
+    # Seri erken bitince TBF "gerekirse" maçlarını siler; kalan gelecek maç olmasa bile yayın sürmeli.
+    regular = matches(BASKETBALL, 6, source="tbf", competition=BSL, days=-60)
+    games = series(length, first_day=-2 * played)
+    football = source("futbol", matches(FOOTBALL, 6, source="tff"))
+    assert build.run(tmp_path, BESIKTAS, providers=[football, league_provider("tbf-bsl", regular + games)],
+                     session=object(), now=NOW) == 0
+
+    next_round = series(3, first_day=10, opponent="Sonraki Rakip", prefix="n")
+    for fresh in (regular + games[:played], regular + games[:played] + next_round):
+        assert build.run(tmp_path, BESIKTAS, providers=[football, league_provider("tbf-bsl", fresh)],
+                         session=object(), now=NOW) == 0
+    assert (tmp_path / "besiktas-basketball.ics").read_text(encoding="utf-8").count("BEGIN:VEVENT") == 6 + played + 3
+
+
+def test_only_the_last_games_of_a_series_may_vanish():
+    games = series(7, first_day=-3)  # 2 maç oynandı, 5'i gelecekte
+    today = NOW.date()
+    assert build.ended_series_games(games, {m.uid for m in games[:4]}) == {m.uid for m in games[4:]}
+    # Bir seri tek maçla ya da yarısından azıyla bitmez; ortadan kaybolan maç da seri sonu değildir.
+    assert build.ended_series_games(games, {m.uid for m in games[:3]}) == set()
+    assert build.ended_series_games(games, {m.uid for m in games[:4] + games[5:]}) == set()
+    assert build.shrink_problem(games, games[:2], today, 0.25) is not None
+    # Lig fikstüründe rakipler art arda gelmez; sondaki maçların kaybı istisna sayılmaz.
+    regular = matches(BASKETBALL, 6, source="tbf", competition=BSL)
+    assert build.ended_series_games(regular, {m.uid for m in regular[:4]}) == set()
+    assert build.shrink_problem(regular, regular[:4], today, 0.25) is not None
