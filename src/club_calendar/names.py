@@ -127,6 +127,15 @@ VENUE_ALIASES: dict[str, tuple[str, ...]] = {
     "Ali Sami Yen Spor Kompleksi Rams Park, İstanbul": ("Ali Sami Yen Spor Kompleksi", "Rams Park"),
     "Recep Tayyip Erdoğan Stadyumu, İstanbul": ("Recep Tayyip Erdoğan Stadyumu",),
     "Sinan Erdem Spor Salonu, İstanbul": ("Sinan Erdem Spor Salonu", "Sinan Erdem Dome"),
+    # TFF maç sayfası tesis adını kısaltır ya da şehri yazmaz (ör. "... Yaşam M.", "Çaykur Didi").
+    "Başakşehir Fatih Terim Stadyumu, İstanbul": ("Başakşehir Fatih Terim",),
+    "Çaykur Didi Stadyumu, Rize": ("Çaykur Didi",),
+    "Diyarbakır Stadyumu, Diyarbakır": ("Diyarbakır Stadyumu",),
+    "Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam Merkezi, İzmir": (
+        "Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam M.", "Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam Merkezi",
+    ),
+    "Kazım Karabekir Stadyumu, Erzurum": ("Erzurum Kazım Karabekir", "Kazım Karabekir Stadyumu"),
+    "Samsun Yeni 19 Mayıs Stadyumu, Samsun": ("Samsun Yeni 19 Mayıs",),
     "BMW Park, Münih": ("BMW Park",),
     "SAP Garden, Münih": ("SAP Garden",),
     "Accor Arena, Paris": ("Accor Arena",),
@@ -144,8 +153,10 @@ VENUE_ALIASES: dict[str, tuple[str, ...]] = {
     "Palau Blaugrana, Barselona": ("Palau Blaugrana",),
     "Barış ve Dostluk Stadyumu, Pire": ("Peace and Friendship Stadium",),
     "Roig Arena, Valensiya": ("Roig Arena",),
+    "Sunel Arena, Atina": ("Sunel Arena",),  # AEK'in Ano Liosia salonu; Olympiacos 2026'da geçici olarak burada
     "Telekom Center, Atina": ("Telekom Center Athens",),
     "Unipol Forum, Milano": ("Unipol Forum",),
+    "Unipol Hall, Bologna": ("Unipol Hall",),  # BolognaFiere
     "Žalgirio Arena, Kaunas": ("Zalgirio Arena", "Žalgirio Arena"),
     "Spyros Kyprianou Spor Merkezi, Limasol": ("Spyros Kyprianou Athletic Center",),
 }
