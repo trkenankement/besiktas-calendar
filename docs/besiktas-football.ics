@@ -421,15 +421,16 @@ DESCRIPTION:Futbol · Ziraat Türkiye Kupası · 5. Tur\nKaynak: TFF (Türk
 END:VEVENT
 BEGIN:VEVENT
 UID:1528efde1bddd0746c02a66a@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Göztepe - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20270117T160000Z
 DTEND:20270117T181500Z
 STATUS:CONFIRMED
-LOCATION:Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam M.
+LOCATION:Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam Merkezi\, İz
+ mir
 DESCRIPTION:Futbol · Trendyol Süper Lig · 17. Hafta\nKaynak: TFF (Türki
  ye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pageId=29&macI
  d=317932
@@ -494,9 +495,9 @@ DESCRIPTION:Futbol · Trendyol Süper Lig · 19. Hafta\nKaynak: TFF (Türki
 END:VEVENT
 BEGIN:VEVENT
 UID:1f2550dd3e6b8cfce682f1c0@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Arca Çorum FK - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270207
@@ -504,16 +505,17 @@ DTEND;VALUE=DATE:20270208
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Çorum Şehir Stadyumu\, Çorum
-DESCRIPTION:Futbol · Trendyol Süper Lig · 20. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317962
+DESCRIPTION:Futbol · Trendyol Süper Lig · 20. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317962
 END:VEVENT
 BEGIN:VEVENT
 UID:179bfdd3d24fda81a56e00f6@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Fenerbahçe
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270214
@@ -521,33 +523,35 @@ DTEND;VALUE=DATE:20270215
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 21. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317970
+DESCRIPTION:Futbol · Trendyol Süper Lig · 21. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317970
 END:VEVENT
 BEGIN:VEVENT
 UID:18cc0e55e31b033c92d3400b@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Erzurumspor FK - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-LOCATION:Erzurum Kazım Karabekir
-DESCRIPTION:Futbol · Trendyol Süper Lig · 22. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317980
+LOCATION:Kazım Karabekir Stadyumu\, Erzurum
+DESCRIPTION:Futbol · Trendyol Süper Lig · 22. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317980
 END:VEVENT
 BEGIN:VEVENT
 UID:678df17bedcee5dcb4555a27@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Amedspor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270228
@@ -555,16 +559,17 @@ DTEND;VALUE=DATE:20270301
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 23. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317985
+DESCRIPTION:Futbol · Trendyol Süper Lig · 23. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317985
 END:VEVENT
 BEGIN:VEVENT
 UID:27370c86c833f631d892b74d@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:⚽ Kocaelispor - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270307
@@ -572,16 +577,17 @@ DTEND;VALUE=DATE:20270308
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turka Araç Muayene Kocaeli Stadyumu\, Kocaeli
-DESCRIPTION:Futbol · Trendyol Süper Lig · 24. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317998
+DESCRIPTION:Futbol · Trendyol Süper Lig · 24. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317998
 END:VEVENT
 BEGIN:VEVENT
 UID:9a082da30570eccdc0117c09@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Trabzonspor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270314
@@ -589,33 +595,35 @@ DTEND;VALUE=DATE:20270315
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 25. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318000
+DESCRIPTION:Futbol · Trendyol Süper Lig · 25. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318000
 END:VEVENT
 BEGIN:VEVENT
 UID:0da23164565fbdcda0a25257@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ İstanbul Başakşehir FK - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-LOCATION:Başakşehir Fatih Terim\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 26. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318016
+LOCATION:Başakşehir Fatih Terim Stadyumu\, İstanbul
+DESCRIPTION:Futbol · Trendyol Süper Lig · 26. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318016
 END:VEVENT
 BEGIN:VEVENT
 UID:e31944120eac5d16960b25a8@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Kasımpaşa
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270404
@@ -623,16 +631,17 @@ DTEND;VALUE=DATE:20270405
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 27. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318019
+DESCRIPTION:Futbol · Trendyol Süper Lig · 27. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318019
 END:VEVENT
 BEGIN:VEVENT
 UID:93901f45022d42a94e45451e@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Gençlerbirliği - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270411
@@ -640,16 +649,17 @@ DTEND;VALUE=DATE:20270412
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Eryaman Stadyumu\, Ankara
-DESCRIPTION:Futbol · Trendyol Süper Lig · 28. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318034
+DESCRIPTION:Futbol · Trendyol Süper Lig · 28. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318034
 END:VEVENT
 BEGIN:VEVENT
 UID:681f582a1f4a947dd5bedce0@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Tümosan Konyaspor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270418
@@ -657,16 +667,17 @@ DTEND;VALUE=DATE:20270419
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 29. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318041
+DESCRIPTION:Futbol · Trendyol Süper Lig · 29. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318041
 END:VEVENT
 BEGIN:VEVENT
 UID:1fe0bad07adfc4c9726c64f4@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Galatasaray - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270425
@@ -674,33 +685,35 @@ DTEND;VALUE=DATE:20270426
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Ali Sami Yen Spor Kompleksi Rams Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 30. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318052
+DESCRIPTION:Futbol · Trendyol Süper Lig · 30. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318052
 END:VEVENT
 BEGIN:VEVENT
 UID:58e2521c0cb57473debab37b@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Samsunspor - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-LOCATION:Samsun Yeni 19 Mayıs\, Samsun
-DESCRIPTION:Futbol · Trendyol Süper Lig · 31. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318061
+LOCATION:Samsun Yeni 19 Mayıs Stadyumu\, Samsun
+DESCRIPTION:Futbol · Trendyol Süper Lig · 31. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318061
 END:VEVENT
 BEGIN:VEVENT
 UID:05fbeb3a3bd1ec3a98720b37@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Gaziantep FK
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270509
@@ -708,33 +721,35 @@ DTEND;VALUE=DATE:20270510
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 32. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318063
+DESCRIPTION:Futbol · Trendyol Süper Lig · 32. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318063
 END:VEVENT
 BEGIN:VEVENT
 UID:81839c5e3c9ec0d34db77452@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Çaykur Rizespor - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-LOCATION:Çaykur Didi
-DESCRIPTION:Futbol · Trendyol Süper Lig · 33. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318079
+LOCATION:Çaykur Didi Stadyumu\, Rize
+DESCRIPTION:Futbol · Trendyol Süper Lig · 33. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318079
 END:VEVENT
 BEGIN:VEVENT
 UID:4252cde5be2ed24d23a23267@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Göztepe
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270523
@@ -742,9 +757,10 @@ DTEND;VALUE=DATE:20270524
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 34. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318085
+DESCRIPTION:Futbol · Trendyol Süper Lig · 34. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318085
 END:VEVENT
 END:VCALENDAR

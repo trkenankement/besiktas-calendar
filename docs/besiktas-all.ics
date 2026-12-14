@@ -979,9 +979,9 @@ DESCRIPTION:Basketbol · EuroLeague · 23. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:59bf23c12d1aaa4ae4cfec99@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Beşiktaş - Anadolu Efes
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270116
@@ -990,21 +990,22 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 16. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:1528efde1bddd0746c02a66a@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Göztepe - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20270117T160000Z
 DTEND:20270117T181500Z
 STATUS:CONFIRMED
-LOCATION:Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam M.
+LOCATION:Isonem Park Gürsel Aksel Spor ve Sağlıklı Yaşam Merkezi\, İz
+ mir
 DESCRIPTION:Futbol · Trendyol Süper Lig · 17. Hafta\nKaynak: TFF (Türki
  ye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pageId=29&macI
  d=317932
@@ -1039,9 +1040,9 @@ DESCRIPTION:Basketbol · EuroLeague · 24. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:39f7fad323e48a3e9ce4b1f3@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Trabzonspor - Beşiktaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270123
@@ -1050,9 +1051,9 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Hayri Gür Spor Salonu\, Trabzon
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 17. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:64dd637f3dfa56e122cc90ce@besiktas-calendar
@@ -1099,9 +1100,9 @@ DESCRIPTION:Futbol · UEFA Avrupa Ligi · Lig Aşaması 8. Hafta\nKaynak: U
 END:VEVENT
 BEGIN:VEVENT
 UID:5012c35530fe84de7e9c7063@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Beşiktaş - Türk Telekom
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270130
@@ -1110,9 +1111,9 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 18. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:4c4dc01763f68763bc6d32c0@besiktas-calendar
@@ -1159,9 +1160,9 @@ DESCRIPTION:Basketbol · EuroLeague · 27. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:98ff170eab3858d02f5fba5a@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Galatasaray - Beşiktaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270206
@@ -1170,15 +1171,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Sinan Erdem Spor Salonu\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 19. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:1f2550dd3e6b8cfce682f1c0@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Arca Çorum FK - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270207
@@ -1186,10 +1187,11 @@ DTEND;VALUE=DATE:20270208
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Çorum Şehir Stadyumu\, Çorum
-DESCRIPTION:Futbol · Trendyol Süper Lig · 20. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317962
+DESCRIPTION:Futbol · Trendyol Süper Lig · 20. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317962
 END:VEVENT
 BEGIN:VEVENT
 UID:8af614b8cd2978ae8737f4a3@besiktas-calendar
@@ -1207,9 +1209,9 @@ DESCRIPTION:Basketbol · EuroLeague · 28. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:57466fdd700bfe8b0affcfbb@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Beşiktaş - Bahçeşehir Koleji
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270213
@@ -1218,15 +1220,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 20. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:179bfdd3d24fda81a56e00f6@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Fenerbahçe
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270214
@@ -1234,33 +1236,35 @@ DTEND;VALUE=DATE:20270215
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 21. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317970
+DESCRIPTION:Futbol · Trendyol Süper Lig · 21. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317970
 END:VEVENT
 BEGIN:VEVENT
 UID:18cc0e55e31b033c92d3400b@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Erzurumspor FK - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-LOCATION:Erzurum Kazım Karabekir
-DESCRIPTION:Futbol · Trendyol Süper Lig · 22. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317980
+LOCATION:Kazım Karabekir Stadyumu\, Erzurum
+DESCRIPTION:Futbol · Trendyol Süper Lig · 22. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317980
 END:VEVENT
 BEGIN:VEVENT
 UID:678df17bedcee5dcb4555a27@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Amedspor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270228
@@ -1268,10 +1272,11 @@ DTEND;VALUE=DATE:20270301
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 23. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317985
+DESCRIPTION:Futbol · Trendyol Süper Lig · 23. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317985
 END:VEVENT
 BEGIN:VEVENT
 UID:4980b992e216d6226c00c1d5@besiktas-calendar
@@ -1289,9 +1294,9 @@ DESCRIPTION:Basketbol · EuroLeague · 29. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:7a3a925cf468677762d5ea5b@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:3
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:4
 SUMMARY:🏀 Glint Çayırova Belediyesi - Beşiktaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270306
@@ -1300,15 +1305,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Çayırova Belediyesi Spor Kompleksi\, Kocaeli
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 21. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:27370c86c833f631d892b74d@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:⚽ Kocaelispor - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270307
@@ -1316,10 +1321,11 @@ DTEND;VALUE=DATE:20270308
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turka Araç Muayene Kocaeli Stadyumu\, Kocaeli
-DESCRIPTION:Futbol · Trendyol Süper Lig · 24. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=317998
+DESCRIPTION:Futbol · Trendyol Süper Lig · 24. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=317998
 END:VEVENT
 BEGIN:VEVENT
 UID:83f2eabd84fdf7e912f4e94c@besiktas-calendar
@@ -1351,9 +1357,9 @@ DESCRIPTION:Basketbol · EuroLeague · 31. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:b91da15d031c6aa17c07be20@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Beşiktaş - Karşıyaka
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270313
@@ -1362,15 +1368,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 22. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:9a082da30570eccdc0117c09@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Trabzonspor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270314
@@ -1378,10 +1384,11 @@ DTEND;VALUE=DATE:20270315
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 25. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318000
+DESCRIPTION:Futbol · Trendyol Süper Lig · 25. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318000
 END:VEVENT
 BEGIN:VEVENT
 UID:f531df13bf6f8b7855da57b7@besiktas-calendar
@@ -1399,9 +1406,9 @@ DESCRIPTION:Basketbol · EuroLeague · 32. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:d12d7954d9eb1bfa94381453@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Bursaspor Basketbol - Beşiktaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270320
@@ -1410,26 +1417,27 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Tofaş Spor Salonu\, Bursa
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 23. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:0da23164565fbdcda0a25257@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ İstanbul Başakşehir FK - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-LOCATION:Başakşehir Fatih Terim\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 26. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318016
+LOCATION:Başakşehir Fatih Terim Stadyumu\, İstanbul
+DESCRIPTION:Futbol · Trendyol Süper Lig · 26. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318016
 END:VEVENT
 BEGIN:VEVENT
 UID:bb47f8dac3afb5f541a5c5ff@besiktas-calendar
@@ -1461,9 +1469,9 @@ DESCRIPTION:Basketbol · EuroLeague · 34. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:1581f3128bd471c324163cbf@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Fenerbahçe - Beşiktaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270327
@@ -1472,9 +1480,9 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Ülker Spor ve Etkinlik Salonu\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 24. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:5b16e04124348894b3c1960f@besiktas-calendar
@@ -1492,9 +1500,9 @@ DESCRIPTION:Basketbol · EuroLeague · 35. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:10158f773ea1700067e49446@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Beşiktaş - Pizzabulls Bordo Bandırma
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270403
@@ -1503,15 +1511,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 25. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:e31944120eac5d16960b25a8@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Kasımpaşa
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270404
@@ -1519,10 +1527,11 @@ DTEND;VALUE=DATE:20270405
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 27. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318019
+DESCRIPTION:Futbol · Trendyol Süper Lig · 27. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318019
 END:VEVENT
 BEGIN:VEVENT
 UID:430025c5f064fd86a0942903@besiktas-calendar
@@ -1554,9 +1563,9 @@ DESCRIPTION:Basketbol · EuroLeague · 37. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:8b24fc1cff8697bee3e153e2@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Yukatel Denizli Basket - Beşiktaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270410
@@ -1565,15 +1574,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Pamukkale Üniversitesi Spor Salonu\, Denizli
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 26. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:93901f45022d42a94e45451e@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Gençlerbirliği - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270411
@@ -1581,10 +1590,11 @@ DTEND;VALUE=DATE:20270412
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Eryaman Stadyumu\, Ankara
-DESCRIPTION:Futbol · Trendyol Süper Lig · 28. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318034
+DESCRIPTION:Futbol · Trendyol Süper Lig · 28. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318034
 END:VEVENT
 BEGIN:VEVENT
 UID:ad5ce1ed5bc45abae2f69ad6@besiktas-calendar
@@ -1602,9 +1612,9 @@ DESCRIPTION:Basketbol · EuroLeague · 38. Hafta\nKaynak: EuroLeague Basket
 END:VEVENT
 BEGIN:VEVENT
 UID:290204b734ea643f5bbe973e@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Beşiktaş - Esenler Erokspor
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270417
@@ -1613,15 +1623,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 27. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:681f582a1f4a947dd5bedce0@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Tümosan Konyaspor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270418
@@ -1629,16 +1639,17 @@ DTEND;VALUE=DATE:20270419
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 29. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318041
+DESCRIPTION:Futbol · Trendyol Süper Lig · 29. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318041
 END:VEVENT
 BEGIN:VEVENT
 UID:3bdf88e8bbd6a25d8d31af95@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Biotekno Körfez Basket - Beşiktaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270424
@@ -1647,15 +1658,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Şehit Polis Recep Topaloğlu Spor Salonu\, Kocaeli
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 28. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:1fe0bad07adfc4c9726c64f4@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Galatasaray - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270425
@@ -1663,16 +1674,17 @@ DTEND;VALUE=DATE:20270426
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Ali Sami Yen Spor Kompleksi Rams Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 30. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318052
+DESCRIPTION:Futbol · Trendyol Süper Lig · 30. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318052
 END:VEVENT
 BEGIN:VEVENT
 UID:56c0a30c7fd9404f246f002c@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Beşiktaş - Aliağa Petkim Spor
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270501
@@ -1681,32 +1693,33 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 29. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:58e2521c0cb57473debab37b@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Samsunspor - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-LOCATION:Samsun Yeni 19 Mayıs\, Samsun
-DESCRIPTION:Futbol · Trendyol Süper Lig · 31. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318061
+LOCATION:Samsun Yeni 19 Mayıs Stadyumu\, Samsun
+DESCRIPTION:Futbol · Trendyol Süper Lig · 31. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318061
 END:VEVENT
 BEGIN:VEVENT
 UID:b7df42536a7bbcba4d1156df@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:2
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:3
 SUMMARY:🏀 Tofaş - Beşiktaş
 CATEGORIES:Beşiktaş,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
 DTSTART;VALUE=DATE:20270508
@@ -1715,15 +1728,15 @@ STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Tofaş Spor Salonu\, Bursa
 DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 30. Haft
- a\nMaç saati henüz açıklanmadı\; takvimde tüm gün etkinliği olarak
-  görünür. Saat kesinleşince etkinlik otomatik güncellenir.\nKaynak: T
- BF (Türkiye Basketbol Federasyonu)
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
 END:VEVENT
 BEGIN:VEVENT
 UID:05fbeb3a3bd1ec3a98720b37@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Gaziantep FK
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270509
@@ -1731,33 +1744,35 @@ DTEND;VALUE=DATE:20270510
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 32. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318063
+DESCRIPTION:Futbol · Trendyol Süper Lig · 32. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318063
 END:VEVENT
 BEGIN:VEVENT
 UID:81839c5e3c9ec0d34db77452@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Çaykur Rizespor - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
-LOCATION:Çaykur Didi
-DESCRIPTION:Futbol · Trendyol Süper Lig · 33. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318079
+LOCATION:Çaykur Didi Stadyumu\, Rize
+DESCRIPTION:Futbol · Trendyol Süper Lig · 33. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318079
 END:VEVENT
 BEGIN:VEVENT
 UID:4252cde5be2ed24d23a23267@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261214T080215Z
+LAST-MODIFIED:20261214T080215Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Göztepe
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART;VALUE=DATE:20270523
@@ -1765,9 +1780,10 @@ DTEND;VALUE=DATE:20270524
 STATUS:TENTATIVE
 TRANSP:TRANSPARENT
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 34. Hafta\nMaç saati henüz a
- çıklanmadı\; takvimde tüm gün etkinliği olarak görünür. Saat kesi
- nleşince etkinlik otomatik güncellenir.\nKaynak: TFF (Türkiye Futbol Fe
- derasyonu) — https://www.tff.org/Default.aspx?pageId=29&macId=318085
+DESCRIPTION:Futbol · Trendyol Süper Lig · 34. Hafta\nMaç günü ve saat
+ i henüz kesinleşmedi\; takvimde tahmini bir günde tüm gün etkinliği 
+ olarak görünür. Kesinleşince etkinlik otomatik güncellenir.\nKaynak: 
+ TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pag
+ eId=29&macId=318085
 END:VEVENT
 END:VCALENDAR
