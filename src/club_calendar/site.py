@@ -209,7 +209,7 @@ def format_when(match: Match) -> str:
     text = f"{day.day} {MONTHS[day.month - 1]} {WEEKDAYS[day.weekday()]}"  # ör. "10 Aralık Perşembe"
     if match.time_confirmed:
         return f"{text} · {match.start.astimezone(TURKEY_TZ):%H:%M}"
-    return f"{text} · saat belli değil"
+    return f"{text} · gün ve saat kesinleşmedi"
 
 
 def _match_item(match: Match) -> str:
@@ -347,7 +347,7 @@ def render_index(matches: list[Match], now: datetime, club: Club, stats: RepoSta
 <ul class="matches">
 {items}
 </ul>
-<p class="muted">Saati henüz açıklanmayan maçlar takviminizde "tüm gün" olarak görünür; saat belli olunca kendiliğinden güncellenir.</p>
+<p class="muted">Günü ve saati henüz kesinleşmeyen maçlar takviminizde tahmini bir günde "tüm gün" olarak görünür; kesinleşince kendiliğinden güncellenir.</p>
 </main>
 <footer>
 <p class="muted">Son kontrol: <span id="checked">yükleniyor…</span></p>

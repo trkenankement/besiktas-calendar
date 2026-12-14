@@ -69,7 +69,7 @@ def test_upcoming_is_limited():
 
 def test_format_when_uses_turkish_weekdays_and_flags_unknown_times():
     assert format_when(match(1, at(20, 20))) == "20 Eylül Pazar · 20:00"
-    assert format_when(match(2, date(2026, 10, 31))) == "31 Ekim Cumartesi · saat belli değil"
+    assert format_when(match(2, date(2026, 10, 31))) == "31 Ekim Cumartesi · gün ve saat kesinleşmedi"
     assert format_when(match(3, datetime(2026, 12, 10, 23, 0, tzinfo=TURKEY_TZ))) == "10 Aralık Perşembe · 23:00"
     assert format_when(match(4, datetime(2027, 2, 1, 1, 30, tzinfo=TURKEY_TZ))) == "1 Şubat Pazartesi · 01:30"
 
@@ -146,8 +146,8 @@ def test_page_explains_android_outlook_notifications_and_unknown_kickoff_times()
     assert "Bildirim almak için:</strong> iPhone'da Ayarlar &gt; Takvim &gt; Varsayılan Uyarı Saatleri" in html
     assert "yalnızca bir kez ekler" in html  # .ics indirmek abonelik değildir
     assert (
-        'Saati henüz açıklanmayan maçlar takviminizde "tüm gün" olarak görünür; '
-        "saat belli olunca kendiliğinden güncellenir." in html
+        'Günü ve saati henüz kesinleşmeyen maçlar takviminizde tahmini bir günde "tüm gün" olarak görünür; '
+        "kesinleşince kendiliğinden güncellenir." in html
     )
 
 

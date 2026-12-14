@@ -115,7 +115,9 @@ def test_unknown_time_becomes_a_tentative_all_day_event_not_a_midnight_match():
     _, events = parse(text)
     assert str(events[0]["STATUS"]) == "TENTATIVE"
     assert str(events[0]["TRANSP"]) == "TRANSPARENT"
-    assert "saati henüz açıklanmadı" in str(events[0]["DESCRIPTION"])
+    description = str(events[0]["DESCRIPTION"])
+    assert "Maç günü ve saati henüz kesinleşmedi" in description and "tahmini bir günde" in description
+    assert "saati henüz açıklanmadı" not in description  # tur günü (pazar/cumartesi) yalnızca yer tutucudur
 
 
 def test_categories_are_separate_values():

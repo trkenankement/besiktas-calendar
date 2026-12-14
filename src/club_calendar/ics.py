@@ -76,8 +76,10 @@ def _description(match: Match) -> str:
         lines.append(f"Yayın: {match.broadcast}")
     if not match.time_confirmed:
         lines.append(
-            "Maç saati henüz açıklanmadı; takvimde tüm gün etkinliği olarak görünür. "
-            "Saat kesinleşince etkinlik otomatik güncellenir."
+            # Kaynaklar saati belli olmayan turu tek bir yer tutucu güne (futbolda pazar, basketbolda cumartesi)
+            # yazar; maç o haftanın cuma-pazartesi arasındaki herhangi bir gününde oynanabilir.
+            "Maç günü ve saati henüz kesinleşmedi; takvimde tahmini bir günde tüm gün etkinliği olarak görünür. "
+            "Kesinleşince etkinlik otomatik güncellenir."
         )
     source = SOURCE_LABELS.get(match.source, match.source)
     lines.append(f"Kaynak: {source}" + (f" — {match.info_url}" if match.info_url else ""))
