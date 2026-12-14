@@ -414,3 +414,12 @@ def test_checkouts_are_shallow_and_concurrency_is_serialised():
             if step.get("uses", "").startswith("actions/checkout@"):
                 assert step["with"]["fetch-depth"] == 1, name
     assert workflow["concurrency"] == {"group": "update-calendar", "cancel-in-progress": False}
+
+
+def test_dependency_updates_wait_out_a_cooldown():
+    # Yeni yayımlanan sürümler (ele geçirilmiş paketler çoğunlukla ilk günlerde fark edilir) hemen önerilmez.
+    config = yaml.safe_load((ROOT / ".github" / "dependabot.yml").read_text(encoding="utf-8"))
+    updates = config["updates"]
+    assert {u["package-ecosystem"] for u in updates} == {"pip", "github-actions"}
+    for update in updates:
+        assert update["cooldown"]["default-days"] >= 5, update["package-ecosystem"]

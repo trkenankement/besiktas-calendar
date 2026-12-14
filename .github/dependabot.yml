@@ -1,10 +1,13 @@
 # Bağımlılık ve eylem güncellemeleri haftalık pull request olarak gelir; CI (ci.yml) her birini test eder.
+# Yeni sürümler 5 gün bekletilir (cooldown): ele geçirilmiş bir sürüm çoğunlukla bu sürede fark edilip geri çekilir.
 version: 2
 updates:
   - package-ecosystem: pip
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 5
     open-pull-requests-limit: 5
     groups:
       python:
@@ -14,6 +17,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 5
     open-pull-requests-limit: 5
     groups:
       actions:
