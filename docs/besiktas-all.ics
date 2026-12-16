@@ -780,18 +780,18 @@ DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 11. Haft
 END:VEVENT
 BEGIN:VEVENT
 UID:5bb220c86487a21917380795@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261216T161815Z
+LAST-MODIFIED:20261216T161815Z
+SEQUENCE:2
 SUMMARY:⚽ Gaziantep FK - Beşiktaş
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261214T170000Z
 DTEND:20261214T191500Z
 STATUS:CONFIRMED
 LOCATION:Gaziantep Stadyumu\, Gaziantep
-DESCRIPTION:Futbol · Trendyol Süper Lig · 15. Hafta\nKaynak: TFF (Türki
- ye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pageId=29&macI
- d=317910
+DESCRIPTION:Futbol · Trendyol Süper Lig · 15. Hafta\nSonuç: 1-3\nKaynak
+ : TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?p
+ ageId=29&macId=317910
 END:VEVENT
 BEGIN:VEVENT
 UID:466c5c361d50f6df496fd24e@besiktas-calendar
