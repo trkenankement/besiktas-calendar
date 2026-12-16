@@ -1,0 +1,23 @@
+name: diag-tbf (temporary)
+on:
+  push:
+    branches: [diag-tbf-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Probe
+        run: |
+          set +e
+          U="https://miniappapi.tbf.org.tr/webapi-service/api/League/get-leagues-and-seasons-by-prefix?prefix=bsl"
+          BROWSER="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          probe() { echo "=== $1"; shift; curl -sS -m 30 -D - -o body.txt "$@" "$U"; echo "--- body:"; head -c 600 body.txt; echo; }
+          probe "project UA" -A "club-calendar/1.0 (fan-made match calendar, one run per day; +https://github.com/${GITHUB_REPOSITORY})" -H "Accept: application/json"
+          probe "curl default UA"
+          probe "browser UA" -A "$BROWSER" -H "Accept: application/json"
+          probe "browser UA + origin/referer" -A "$BROWSER" -H "Accept: application/json, text/plain, */*" -H "Origin: https://www.tbf.org.tr" -H "Referer: https://www.tbf.org.tr/"
+          echo "=== tbf.org.tr home"; curl -sS -m 30 -A "$BROWSER" -D - -o home.html https://www.tbf.org.tr/ | head -20
+          grep -oE 'https?://[a-zA-Z0-9.-]*tbf[a-zA-Z0-9./_-]*' home.html | sort -u | head -40
