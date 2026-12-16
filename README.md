@@ -40,6 +40,9 @@ katman koymak gerekir; bu, adresi değiştirdiği ve bir dış hizmet gerektirdi
   takvimden alınır. Pazartesi bütün sezon yeniden taranır. Kupa ve UEFA akışları günlük kontrol edilir.
 - **Basketbol kupaları** (Cumhurbaşkanlığı, Türkiye ve Federasyon Kupası) TBF'den güncel sezonun turnuvası
   oluşturulur oluşturulmaz otomatik eklenir; henüz oluşturulmamış olanlar atlanır.
+- **Basketbol (TBF):** TBF sitesi Aralık 2026'dan beri GitHub sunucularından gelen istekleri bot denetimiyle
+  reddedebiliyor. TBF okunamazsa basketbol maçları son yayınlanan haliyle korunur, diğer akışlar güncellenmeye
+  devam eder ve çalışma özetinde uyarı görünür. TBF yanıt verip bilinen maçların çoğunu döndürmezse yayın yine durur.
 - **Ziraat Türkiye Kupası** (futbol): TFF sayfası yalnızca güncel turu gösterir; kupa maçları bu sayfada ilan
   edildikçe eklenir.
 - **Süper Kupa** (futbol): TFF'nin arşiv tablosunda maç göründüğünde eklenir. Tabloda saat olmadığı için tüm gün

@@ -35,6 +35,11 @@ class Outcome:
     provider: Provider
     matches: list[Match]
     error: str | None = None
+    shrunk: bool = False  # kaynak yanıt verdi ama bilinen maçların çoğunu döndürmedi: yayın her durumda durur
+
+    @property
+    def stops_publication(self) -> bool:
+        return self.error is not None and (self.shrunk or self.provider.stops_publication_on_error)
 
 
 def collect(providers: Iterable[Provider], session: requests.Session, today: date, club: Club) -> list[Outcome]:
@@ -153,7 +158,7 @@ def apply_published(outcomes: list[Outcome], published: list[Match], today: date
         if owns is None:
             continue
         known = [m for m in published if owns(m) and in_season(m, today)]
-        if outcome.error is not None and not outcome.provider.required:
+        if outcome.error is not None and not outcome.provider.stops_publication_on_error:
             outcome.matches = known
             if known:
                 warn(f"{outcome.provider.name}: önceki takvimdeki {len(known)} maç korundu.")
@@ -162,6 +167,7 @@ def apply_published(outcomes: list[Outcome], published: list[Match], today: date
             if problem and accept_shrink():
                 warn(f"{outcome.provider.name}: {problem}; {ACCEPT_SHRINK_ENV}=1 olduğu için yine de yayınlanıyor.")
             elif problem:
+                outcome.shrunk = True
                 outcome.error = (
                     f"SourceError: {problem}; kaynak eksik veri döndürmüş olabilir. Düşüş gerçekse iş akışını "
                     "elle 'accept_shrink' seçeneğiyle bir kez çalıştırın."
@@ -235,7 +241,7 @@ def write_step_summary(
         return
     lines = [f"### {club.name} takvimi", "", "| Kaynak | Durum | Maç |", "| --- | --- | ---: |"]
     for outcome in outcomes:
-        status = "✅" if outcome.error is None else ("❌" if outcome.provider.required else "⚠️")
+        status = "✅" if outcome.error is None else ("❌" if outcome.stops_publication else "⚠️")
         lines.append(f"| {outcome.provider.name} | {status} | {len(outcome.matches)} |")
     football = sum(1 for m in matches if m.sport == FOOTBALL)
     lines += ["", f"Toplam: **{football}** futbol, **{len(matches) - football}** basketbol maçı."]
@@ -304,7 +310,7 @@ def run(
         name = outcome.provider.name
         if outcome.error is None:
             log(f"✓ {name}: {len(outcome.matches)} maç")
-        elif outcome.provider.required:
+        elif outcome.stops_publication:
             errors.append(f"{name}: {outcome.error}")
             log(f"✗ {name}: {outcome.error}")
         elif outcome.matches:

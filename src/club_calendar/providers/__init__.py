@@ -31,6 +31,13 @@ class Provider:
     # döndürmezse yayın durdurulur.
     owns: Callable[[Match], bool] | None = None
     max_dropped_share: float = MAX_DROPPED_SHARE
+    # True: zorunlu kaynak hiç okunamazsa (ör. site otomatik istekleri engelliyor) yayın durmaz; önceki takvimdeki
+    # maçları korunur ve uyarı verilir. Kaynak yanıt verip eksik veri döndürürse küçülme denetimi yine yayını durdurur.
+    keep_published_on_error: bool = False
+
+    @property
+    def stops_publication_on_error(self) -> bool:
+        return self.required and not self.keep_published_on_error
 
 
 def _source(name: str) -> Callable[[Match], bool]:
@@ -65,8 +72,11 @@ def providers_for(club: Club) -> tuple[Provider, ...]:
     if club.euroleague_code:
         providers.append(Provider("euroleague", "EuroLeague Basketball", euroleague.fetch, owns=_source("euroleague")))
     providers += [
+        # TBF sitesi Aralık 2026'dan beri GitHub sunucularından gelen istekleri bot denetimiyle (Cloudflare) reddediyor.
+        # Okunamadığında basketbol maçları son yayınlanan haliyle kalır, futbol takvimi güncellenmeye devam eder.
         Provider("tbf-bsl", "TBF · Basketbol Süper Ligi", tbf.fetch_bsl, min_matches=20,
-                 owns=tbf.is_league, max_dropped_share=LEAGUE_MAX_DROPPED_SHARE),
-        Provider("tbf-kupalar", "TBF · Basketbol kupaları", tbf.fetch_cups, owns=tbf.is_cup),
+                 owns=tbf.is_league, max_dropped_share=LEAGUE_MAX_DROPPED_SHARE, keep_published_on_error=True),
+        Provider("tbf-kupalar", "TBF · Basketbol kupaları", tbf.fetch_cups, owns=tbf.is_cup,
+                 keep_published_on_error=True),
     ]
     return tuple(providers)

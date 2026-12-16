@@ -23,13 +23,13 @@ def matches(sport, count, *, source, competition="Test Ligi", days=1, prefix="")
     ]
 
 
-def source(id_, result=(), *, error=None, required=True, owns=None):
+def source(id_, result=(), *, error=None, required=True, owns=None, keep_published_on_error=False):
     def fetch(session, today, club):
         if error is not None:
             raise error
         return list(result)
 
-    return Provider(id_, id_, fetch, required=required, owns=owns)
+    return Provider(id_, id_, fetch, required=required, owns=owns, keep_published_on_error=keep_published_on_error)
 
 
 LEAGUES = [
@@ -64,6 +64,44 @@ def test_a_failing_optional_cup_source_keeps_its_published_events(tmp_path, monk
 
     assert feed_texts(tmp_path) == before  # kupa maçları (geçmiş ve gelecek) yerinde, revizyon değişmedi
     assert "2 maç korundu" in capsys.readouterr().out
+
+
+def is_tbf(match):
+    return match.source == "tbf"
+
+
+def test_an_unreachable_basketball_source_keeps_its_events_and_football_still_updates(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    football = source("futbol", matches(FOOTBALL, 6, source="tff"))
+    basketball = matches(BASKETBALL, 6, source="tbf")
+    working = [football, source("tbf-bsl", basketball, owns=is_tbf, keep_published_on_error=True)]
+    assert build.run(tmp_path, BESIKTAS, providers=working, session=object(), now=NOW) == 0
+
+    more_football = source("futbol", matches(FOOTBALL, 7, source="tff"))
+    blocked = SourceError("403 Client Error: Forbidden")
+    failing = [more_football, source("tbf-bsl", error=blocked, owns=is_tbf, keep_published_on_error=True)]
+    assert build.run(tmp_path, BESIKTAS, providers=failing, session=object(), now=NOW + timedelta(hours=1)) == 0
+
+    published = (tmp_path / "besiktas-all.ics").read_text(encoding="utf-8")
+    assert published.count("BEGIN:VEVENT") == 13  # 7 futbol (biri yeni) + korunan 6 basketbol
+    out = capsys.readouterr().out
+    assert "6 maç korundu" in out
+    assert "okunamadı; önceki takvimdeki maçları korunarak yayınlanıyor" in out
+
+
+def test_an_unreachable_basketball_source_still_stops_when_nothing_was_published(tmp_path, monkeypatch):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    failing = [source("futbol", matches(FOOTBALL, 6, source="tff")),
+               source("tbf-bsl", error=SourceError("403"), owns=is_tbf, keep_published_on_error=True)]
+    assert build.run(tmp_path, BESIKTAS, providers=failing, session=object(), now=NOW) == 1  # basketbol kapsamı yok
+
+
+def test_tbf_sources_keep_published_events_while_the_others_stop_the_publication():
+    by_id = {p.id: p for p in providers_for(BESIKTAS)}
+    assert not by_id["tbf-bsl"].stops_publication_on_error
+    assert not by_id["tbf-kupalar"].stops_publication_on_error
+    assert by_id["tff-super-lig"].stops_publication_on_error
+    assert by_id["uefa"].stops_publication_on_error
 
 
 def test_a_required_source_returning_nothing_stops_the_publication(tmp_path, monkeypatch, capsys):
