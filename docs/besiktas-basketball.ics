@@ -415,17 +415,17 @@ DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 11. Haft
 END:VEVENT
 BEGIN:VEVENT
 UID:466c5c361d50f6df496fd24e@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261217T014546Z
+LAST-MODIFIED:20261217T014546Z
+SEQUENCE:2
 SUMMARY:🏀 Beşiktaş - Milan
 CATEGORIES:Beşiktaş,Basketbol,EuroLeague
 DTSTART:20261216T170000Z
 DTEND:20261216T190000Z
 STATUS:CONFIRMED
 LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
-DESCRIPTION:Basketbol · EuroLeague · 17. Hafta\nKaynak: EuroLeague Basket
- ball
+DESCRIPTION:Basketbol · EuroLeague · 17. Hafta\nSonuç: 77-84\nKaynak: Eu
+ roLeague Basketball
 END:VEVENT
 BEGIN:VEVENT
 UID:1ce58206cd162a6916aa1e3f@besiktas-calendar
