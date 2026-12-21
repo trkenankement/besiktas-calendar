@@ -823,18 +823,18 @@ DESCRIPTION:Basketbol · EuroLeague · 18. Hafta\nSonuç: 113-73\nKaynak: E
 END:VEVENT
 BEGIN:VEVENT
 UID:4305901bf56deae5dc7c40e2@besiktas-calendar
-DTSTAMP:20261211T140457Z
-LAST-MODIFIED:20261211T140457Z
-SEQUENCE:1
+DTSTAMP:20261221T002158Z
+LAST-MODIFIED:20261221T002158Z
+SEQUENCE:2
 SUMMARY:⚽ Beşiktaş - Çaykur Rizespor
 CATEGORIES:Beşiktaş,Futbol,Trendyol Süper Lig
 DTSTART:20261220T160000Z
 DTEND:20261220T181500Z
 STATUS:CONFIRMED
 LOCATION:Beşiktaş Park\, İstanbul
-DESCRIPTION:Futbol · Trendyol Süper Lig · 16. Hafta\nKaynak: TFF (Türki
- ye Futbol Federasyonu) — https://www.tff.org/Default.aspx?pageId=29&macI
- d=317926
+DESCRIPTION:Futbol · Trendyol Süper Lig · 16. Hafta\nSonuç: 3-0\nKaynak
+ : TFF (Türkiye Futbol Federasyonu) — https://www.tff.org/Default.aspx?p
+ ageId=29&macId=317926
 END:VEVENT
 BEGIN:VEVENT
 UID:b81bc5e29f5861c82d95b07b@besiktas-calendar
