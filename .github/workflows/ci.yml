@@ -48,15 +48,18 @@ jobs:
         run: python -m pytest
 
       - name: Lint (ruff)
+        if: matrix.python-version == '3.12'
         run: ruff check src tests scripts
 
       - name: Security scan (bandit)
+        if: matrix.python-version == '3.12'
         run: bandit -r src scripts -q
 
   # Ortak motor (src/, tests/, scripts/) üç kulüp deposunda aynıdır ve önce besiktas-calendar'da değişir.
   # Diğer kopyalarda bu iş, kopyanın kaynakla birebir aynı olduğunu git nesne özetleriyle doğrular;
   # kaynağın kendisinde (ve onun çatallarında) hiçbir şey yapmaz. Klonlama anonimdir, belirteç kullanılmaz.
   drift:
+    if: github.event.repository.name != 'besiktas-calendar'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
 
