@@ -16,6 +16,7 @@ import yaml
 from helpers import BESIKTAS
 from icalendar import Calendar
 
+from club_calendar.club import load_club
 from club_calendar.ics import escape_text, render_calendar
 from club_calendar.models import FOOTBALL, TURKEY_TZ, Match
 from club_calendar.names import display_name
@@ -25,7 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS_DIR = ROOT / ".github" / "workflows"
 WORKFLOW = WORKFLOWS_DIR / "update-calendar.yml"  # takvimleri üretip yayınlayan iş akışı
 CI_WORKFLOW = WORKFLOWS_DIR / "ci.yml"  # pull request / dal gönderimi denetimi
-ALL_WORKFLOWS = (WORKFLOW, CI_WORKFLOW)
+GROUP_PREVIEW = WORKFLOWS_DIR / "compare-shared-calendars.yml"
+IS_CANONICAL = load_club(ROOT / "club.toml").key == "besiktas"
+ALL_WORKFLOWS = (WORKFLOW, CI_WORKFLOW, GROUP_PREVIEW) if IS_CANONICAL else (WORKFLOW, CI_WORKFLOW)
 STAMP = datetime(2026, 9, 20, 12, 0, tzinfo=UTC)
 NOW = datetime(2026, 9, 20, 15, 0, tzinfo=TURKEY_TZ)
 CONTENT_SECURITY_POLICY = content_security_policy(page_style(BESIKTAS))
@@ -225,7 +228,7 @@ def _steps(workflow):
 
 
 def test_the_expected_workflows_and_no_others_exist():
-    assert sorted(p.name for p in WORKFLOWS_DIR.iterdir()) == sorted([WORKFLOW.name, CI_WORKFLOW.name])
+    assert sorted(p.name for p in WORKFLOWS_DIR.iterdir()) == sorted(p.name for p in ALL_WORKFLOWS)
 
 
 def test_every_action_is_pinned_to_a_full_commit_sha():
@@ -246,12 +249,15 @@ def test_checkout_does_not_persist_the_token():
 
 def test_token_is_given_only_to_the_trusted_gh_and_git_steps():
     """Proje kodunu ve paket kurulumunu çalıştıran adımlar belirteci hiç görmez; CI belirteci hiç kullanmaz."""
-    trusted = {WORKFLOW.name: {"Fetch repository stats", "Commit changes"}, CI_WORKFLOW.name: set()}
+    trusted = {
+        WORKFLOW.name: {"Fetch repository stats", "Commit changes"},
+        GROUP_PREVIEW.name: {"Fetch repository stats", "Publish shared snapshot"},
+    }
     for path in ALL_WORKFLOWS:
         for step in _steps(_load(path)):
             has_token = "github.token" in str(step.get("env", {})) or "GITHUB_TOKEN" in str(step.get("with", {}))
             has_token = has_token or "token" in str(step.get("with", {})).lower()
-            assert has_token == (step["name"] in trusted[path.name]), f"{path.name}: {step['name']}"
+            assert has_token == (step["name"] in trusted.get(path.name, set())), f"{path.name}: {step['name']}"
 
 
 def test_token_steps_run_no_project_code():
@@ -271,16 +277,27 @@ def test_permissions_follow_least_privilege():
 
 
 def test_ci_is_read_only():
-    ci = _ci()
-    assert ci["permissions"] == {"contents": "read"}
-    for name, job in ci["jobs"].items():
-        assert job.get("permissions", {"contents": "read"}) == {"contents": "read"}, name
-        assert "environment" not in job, name
+    for path in ALL_WORKFLOWS:
+        if path == WORKFLOW:
+            continue
+        workflow = _load(path)
+        assert workflow["permissions"] == {"contents": "read"}
+        for name, job in workflow["jobs"].items():
+            if path == GROUP_PREVIEW and name == "publish-snapshot":
+                assert job["permissions"] == {"contents": "write"}
+                assert job["needs"] == "compare"
+                assert job["if"] == "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"
+                assert not re.search(r"\b(python|pip|pytest|club-calendar)\b", job["steps"][-1]["run"])
+                continue
+            assert job.get("permissions", {"contents": "read"}) == {"contents": "read"}, name
+            assert "environment" not in job, name
 
 
 def test_workflow_avoids_dangerous_triggers_and_secrets():
     assert set(_triggers(_workflow())) == {"push", "schedule", "workflow_dispatch"}
     assert set(_triggers(_ci())) == {"pull_request", "push"}  # pull_request_target / workflow_run yok
+    if IS_CANONICAL:
+        assert set(_triggers(_load(GROUP_PREVIEW))) == {"pull_request", "schedule", "workflow_dispatch"}
     for path in ALL_WORKFLOWS:
         text = path.read_text(encoding="utf-8")
         assert "secrets." not in text and "secrets: inherit" not in text, path.name

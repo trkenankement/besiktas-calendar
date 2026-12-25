@@ -1,4 +1,5 @@
 import pytest
+import requests
 from helpers import FakeSession
 from urllib3.response import HTTPResponse
 
@@ -42,3 +43,42 @@ def test_user_agent_reports_the_package_version(monkeypatch):
 
     monkeypatch.delenv("GITHUB_REPOSITORY", raising=False)
     assert http.user_agent().startswith(f"club-calendar/{__version__} ")
+
+
+def test_shared_collection_fetches_the_same_successful_query_once(monkeypatch):
+    calls = []
+
+    def request(session, url, *, params, **kwargs):
+        calls.append(params)
+        response = requests.Response()
+        response.status_code = 200
+        response._content = b'{"games": [{"id": 1}]}'
+        response._content_consumed = True
+        return response
+
+    monkeypatch.setattr(requests.Session, "get", request)
+    monkeypatch.setattr(http.time, "sleep", lambda _: None)
+    with http.new_session(share_responses=True) as session:
+        result = http.get_json(session, "https://example.test/schedule", week=1)
+        result["games"].clear()
+        assert http.get_json(session, "https://example.test/schedule", week=1) == {"games": [{"id": 1}]}
+        http.get_json(session, "https://example.test/schedule", week=2)
+    assert calls == [{"week": 1}, {"week": 2}]
+
+
+def test_shared_collection_does_not_cache_invalid_json(monkeypatch):
+    bodies = iter((b"not JSON", b'{"ok": true}'))
+
+    def request(session, url, **kwargs):
+        response = requests.Response()
+        response.status_code = 200
+        response._content = next(bodies)
+        response._content_consumed = True
+        return response
+
+    monkeypatch.setattr(requests.Session, "get", request)
+    monkeypatch.setattr(http.time, "sleep", lambda _: None)
+    with http.new_session(share_responses=True) as session:
+        with pytest.raises(http.SourceError, match="geçerli JSON"):
+            http.get_json(session, "https://example.test/schedule")
+        assert http.get_json(session, "https://example.test/schedule") == {"ok": True}

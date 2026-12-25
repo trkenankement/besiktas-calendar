@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import os
 import time
-from typing import Any
+from collections.abc import Callable
+from copy import deepcopy
+from typing import Any, TypeVar
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -17,6 +19,8 @@ REQUEST_PAUSE_SECONDS = 0.15  # kaynak sitelere art arda yüklenmemek için
 MAX_RESPONSE_BYTES = 4 * 1024 * 1024
 MAX_RETRY_AFTER_SECONDS = 30
 MAX_SESSION_RETRY_AFTER_SECONDS = 60
+MAX_SHARED_RESPONSE_BYTES = 64 * 1024 * 1024
+_T = TypeVar("_T")
 
 
 class SourceError(RuntimeError):
@@ -54,7 +58,18 @@ def user_agent() -> str:
     return f"club-calendar/{__version__} (fan-made match calendar, one run per day{contact})"
 
 
-def new_session() -> requests.Session:
+class SharedFetchSession(requests.Session):
+    """Reuse successful, decoded responses during one group collection."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.responses: dict[tuple[str | None, str, str | None], Any] = {}
+        self.response_bytes = 0
+        self.requests_made = 0
+        self.cache_hits = 0
+
+
+def new_session(*, share_responses: bool = False) -> requests.Session:
     retry = _BoundedRetry(
         total=4,
         backoff_factor=2.0,
@@ -63,7 +78,7 @@ def new_session() -> requests.Session:
         respect_retry_after_header=True,
     )
     adapter = HTTPAdapter(max_retries=retry)
-    session = requests.Session()
+    session = SharedFetchSession() if share_responses else requests.Session()
     session.mount("https://", adapter)
     session.mount("http://", adapter)
     session.headers.update(
@@ -93,16 +108,43 @@ def _get(session: requests.Session, url: str, params: dict[str, Any], accept: st
     return response
 
 
+def _read(
+    session: requests.Session, url: str, params: dict[str, Any], accept: str,
+    decode: Callable[[requests.Response], _T], encoding: str | None = None,
+) -> _T:
+    if not isinstance(session, SharedFetchSession):
+        return decode(_get(session, url, params, accept))
+
+    prepared_url = requests.Request("GET", url, params=params).prepare().url
+    key = (prepared_url, accept, encoding)
+    if key in session.responses:
+        session.cache_hits += 1
+        return deepcopy(session.responses[key])
+
+    session.requests_made += 1
+    response = _get(session, url, params, accept)
+    value = decode(response)
+    size = len(response.content)
+    if session.response_bytes + size <= MAX_SHARED_RESPONSE_BYTES:
+        session.responses[key] = deepcopy(value)
+        session.response_bytes += size
+    return value
+
+
 def get_json(session: requests.Session, url: str, **params: Any) -> Any:
-    response = _get(session, url, params, "application/json")
-    try:
-        return response.json()
-    except ValueError as exc:
-        raise SourceError(f"{url} geçerli JSON döndürmedi") from exc
+    def decode(response: requests.Response) -> Any:
+        try:
+            return response.json()
+        except ValueError as exc:
+            raise SourceError(f"{url} geçerli JSON döndürmedi") from exc
+
+    return _read(session, url, params, "application/json", decode)
 
 
 def get_html(session: requests.Session, url: str, *, encoding: str | None = None, **params: Any) -> str:
-    response = _get(session, url, params, "text/html,application/xhtml+xml")
-    if encoding:
-        response.encoding = encoding
-    return response.text
+    def decode(response: requests.Response) -> str:
+        if encoding:
+            response.encoding = encoding
+        return response.text
+
+    return _read(session, url, params, "text/html,application/xhtml+xml", decode, encoding)
