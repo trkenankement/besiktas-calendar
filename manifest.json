@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-26T02:10:40+03:00",
+  "clubs": {
+    "besiktas": {
+      "previous": {
+        "besiktas-all.ics": "3ef4358f25cd129a6bb53f8d9c1deb859c631f877079c23a971ff5bcb7f0d156",
+        "besiktas-football.ics": "1c9c4139410bc64fe82805aead9728c5ce1333a701c52d98fe7f669ec0f29da7",
+        "besiktas-basketball.ics": "8ad712f5edd439fb9e16c4ebed5e34d131135d3eb5c414f21ea8cea6a7a61230"
+      },
+      "output": {
+        "besiktas-all.ics": "3ef4358f25cd129a6bb53f8d9c1deb859c631f877079c23a971ff5bcb7f0d156",
+        "besiktas-football.ics": "1c9c4139410bc64fe82805aead9728c5ce1333a701c52d98fe7f669ec0f29da7",
+        "besiktas-basketball.ics": "8ad712f5edd439fb9e16c4ebed5e34d131135d3eb5c414f21ea8cea6a7a61230",
+        "index.html": "561416f6b009026a379f762a6e0714e700aeb0f93b72ce017c69a6de542b0f41",
+        "stats.json": "cc575ea679916f47ee17c6d5d0ca724faa8d7205d176a66b5da7ba92acd6e42e",
+        "last_check.txt": "a3a62f00bc3b407fe48240c77017743a38df19ac33687cbcbc01b6736aaad824"
+      }
+    },
+    "fenerbahce": {
+      "previous": {
+        "fenerbahce-all.ics": "2426b47b31255961a4387a495b0c4d190cec8e274e9d91b373f2445a2fc5cf14",
+        "fenerbahce-football.ics": "80abb706a8b6a8abab6d57bb7e102159b272742d4b2df8e3ea8e8e7c22d68d31",
+        "fenerbahce-basketball.ics": "31f630981f9de0c9f98d95086494f057ea342e2225d187d5a5f1aeac81aabd9c"
+      },
+      "output": {
+        "fenerbahce-all.ics": "2426b47b31255961a4387a495b0c4d190cec8e274e9d91b373f2445a2fc5cf14",
+        "fenerbahce-football.ics": "80abb706a8b6a8abab6d57bb7e102159b272742d4b2df8e3ea8e8e7c22d68d31",
+        "fenerbahce-basketball.ics": "31f630981f9de0c9f98d95086494f057ea342e2225d187d5a5f1aeac81aabd9c",
+        "index.html": "2ca9c738593ab243599f59df8da6c2cc600584458532a49134b94238c9764434",
+        "stats.json": "fea0bb6545523a23a3989cfb877fa7ae623bfeefb39c75a275a15a47d28a67c0",
+        "last_check.txt": "a3a62f00bc3b407fe48240c77017743a38df19ac33687cbcbc01b6736aaad824"
+      }
+    },
+    "galatasaray": {
+      "previous": {
+        "galatasaray-all.ics": "aa52ec993025164b29349eb5cf379c092ed2ce21f4cfc8f19b8abed21cd548e5",
+        "galatasaray-football.ics": "634ad6342ea9e09a869049bde66dc60c4f5de85de6e5258dec96b386709ab0a0",
+        "galatasaray-basketball.ics": "26f0ead5d19c50c38fb63e532154aa1ba74fe9e74048ad5f7d1b29b6c14f132a"
+      },
+      "output": {
+        "galatasaray-all.ics": "aa52ec993025164b29349eb5cf379c092ed2ce21f4cfc8f19b8abed21cd548e5",
+        "galatasaray-football.ics": "634ad6342ea9e09a869049bde66dc60c4f5de85de6e5258dec96b386709ab0a0",
+        "galatasaray-basketball.ics": "26f0ead5d19c50c38fb63e532154aa1ba74fe9e74048ad5f7d1b29b6c14f132a",
+        "index.html": "bfb725ceafd138d7e84b3cb35e6d2f99543963608548c2ae512a73430945fed4",
+        "stats.json": "fea0bb6545523a23a3989cfb877fa7ae623bfeefb39c75a275a15a47d28a67c0",
+        "last_check.txt": "a3a62f00bc3b407fe48240c77017743a38df19ac33687cbcbc01b6736aaad824"
+      }
+    }
+  }
+}

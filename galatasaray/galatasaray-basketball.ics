@@ -1,0 +1,492 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//galatasaray-calendar//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+NAME:Galatasaray Basketbol Maçları
+X-WR-CALNAME:Galatasaray Basketbol Maçları
+X-WR-CALDESC:Galatasaray erkek basketbol takımının maçları. Basketbol:
+  Süper Lig ve kupalar\; FIBA Avrupa maçları bu takvimde yok.
+X-WR-TIMEZONE:Europe/Istanbul
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:ebd58f0d73aeaab0790c2a60@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:1
+SUMMARY:🏀 Galatasaray - Glint Çayırova Belediyesi
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20260926T150000Z
+DTEND:20260926T170000Z
+STATUS:CONFIRMED
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 1. Hafta
+ \nSonuç: 102-79\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Fede
+ rasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:e780a23ab4228ea8898609f2@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:1
+SUMMARY:🏀 Karşıyaka - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261002T160000Z
+DTEND:20261002T180000Z
+STATUS:CONFIRMED
+LOCATION:Mustafa Kemal Atatürk Karşıyaka Spor Salonu\, İzmir
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 2. Hafta
+ \nSonuç: 78-71\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Feder
+ asyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:a349ea6804b4466b1b70a48a@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:1
+SUMMARY:🏀 Galatasaray - Bursaspor Basketbol
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261012T160000Z
+DTEND:20261012T180000Z
+STATUS:CONFIRMED
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 3. Hafta
+ \nSonuç: 88-93\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Feder
+ asyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:51ea79fd503501f397d2360a@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:2
+SUMMARY:🏀 Beşiktaş - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261018T173000Z
+DTEND:20261018T193000Z
+STATUS:CONFIRMED
+LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 4. Hafta
+ \nSonuç: 83-80\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Feder
+ asyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:d9eee1c860f41a47d7eef8eb@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:1
+SUMMARY:🏀 Galatasaray - Pizzabulls Bordo Bandırma
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261025T173000Z
+DTEND:20261025T193000Z
+STATUS:CONFIRMED
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 5. Hafta
+ \nSonuç: 102-68\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Fede
+ rasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:d3898f55bd20e46c228247ff@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:1
+SUMMARY:🏀 Yukatel Denizli Basket - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261031T173000Z
+DTEND:20261031T193000Z
+STATUS:CONFIRMED
+LOCATION:Pamukkale Üniversitesi Spor Salonu\, Denizli
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 6. Hafta
+ \nSonuç: 74-87\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Feder
+ asyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:3ccafa4088d0fbe69677e5d7@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:1
+SUMMARY:🏀 Galatasaray - Esenler Erokspor
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261108T150000Z
+DTEND:20261108T170000Z
+STATUS:CONFIRMED
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 7. Hafta
+ \nSonuç: 90-81\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Feder
+ asyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:fb598619dd7c3178ffb85c61@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:2
+SUMMARY:🏀 Biotekno Körfez Basket - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261114T150000Z
+DTEND:20261114T170000Z
+STATUS:CONFIRMED
+LOCATION:Şehit Polis Recep Topaloğlu Spor Salonu\, Kocaeli
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 8. Hafta
+ \nSonuç: 82-81\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Feder
+ asyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:9a8ff50460e61f4012c3b6ae@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Aliağa Petkim Spor
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261122T150000Z
+DTEND:20261122T170000Z
+STATUS:CONFIRMED
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 9. Hafta
+ \nSonuç: 81-64\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Feder
+ asyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:5fc946c2b790c7c8a8ca99b3@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:2
+SUMMARY:🏀 Tofaş - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261205T173000Z
+DTEND:20261205T193000Z
+STATUS:CONFIRMED
+LOCATION:Tofaş Spor Salonu\, Bursa
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 10. Haft
+ a\nSonuç: 59-68\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Fede
+ rasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:745bdc625d3937071ff96faf@galatasaray-calendar
+DTSTAMP:20261212T205624Z
+LAST-MODIFIED:20261212T205624Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Anadolu Efes
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261212T173000Z
+DTEND:20261212T193000Z
+STATUS:CONFIRMED
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 11. Haft
+ a\nSonuç: 63-84\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Fede
+ rasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:782dd3d246f0f45ff75cb4f5@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:1
+SUMMARY:🏀 Trabzonspor - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261218T160000Z
+DTEND:20261218T180000Z
+STATUS:CONFIRMED
+LOCATION:Hayri Gür Spor Salonu\, Trabzon
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 12. Haft
+ a\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:bad89fd8c27961da408d1c13@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Türk Telekom
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20261226T123000Z
+DTEND:20261226T143000Z
+STATUS:CONFIRMED
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 13. Haft
+ a\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:c08cceaa7d53532de8e151b3@galatasaray-calendar
+DTSTAMP:20261211T140511Z
+LAST-MODIFIED:20261211T140511Z
+SEQUENCE:2
+SUMMARY:🏀 Fenerbahçe - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART:20270102T123000Z
+DTEND:20270102T143000Z
+STATUS:CONFIRMED
+LOCATION:Ülker Spor ve Etkinlik Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 14. Haft
+ a\nYayın: beINSports\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:4ee0e9279bdb0fd364f4b05e@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Bahçeşehir Koleji - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270109
+DTEND;VALUE=DATE:20270110
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 15. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:a9d374f0661c1a1a8f3e05e9@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:3
+SUMMARY:🏀 Glint Çayırova Belediyesi - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270116
+DTEND;VALUE=DATE:20270117
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Çayırova Belediyesi Spor Kompleksi\, Kocaeli
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 16. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:e0830b9e2df25e24be492bf7@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Karşıyaka
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 17. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:27b33f8ae565462738bb2a83@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Bursaspor Basketbol - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Tofaş Spor Salonu\, Bursa
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 18. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:98ff170eab3858d02f5fba5a@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:3
+SUMMARY:🏀 Galatasaray - Beşiktaş
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 19. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:018fdc5dec8f8eed95659211@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Pizzabulls Bordo Bandırma - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Bandırma 17 Eylül Üniversitesi Spor Salonu\, Balıkesir
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 20. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:036ed67815bca098986eaced@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Yukatel Denizli Basket
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 21. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:0ef8ff1fdd8676d72f46b76f@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Esenler Erokspor - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Beşiktaş Akatlar Spor Kompleksi\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 22. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:d39a365e30a37e9a625cec84@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Biotekno Körfez Basket
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 23. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:ee7fa7cf2616ca1a8402de9a@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Aliağa Petkim Spor - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Enka Spor Salonu\, İzmir
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 24. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:991dfbfef1ad602970fe8bd8@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Tofaş
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 25. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:6612112eceec419478f14f21@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Anadolu Efes - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270410
+DTEND;VALUE=DATE:20270411
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Turkcell Basketbol Gelişim Merkezi\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 26. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:287a4ba3f35fe778a5dfd4ee@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Trabzonspor
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 27. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:b5cfcfcd3fe3c68e6e0ec701@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Türk Telekom - Galatasaray
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Ankara Spor Salonu\, Ankara
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 28. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:b661268e0ddcb1491a0337ed@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Fenerbahçe
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 29. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+BEGIN:VEVENT
+UID:fdc39c7068694d8fc655a513@galatasaray-calendar
+DTSTAMP:20261214T080230Z
+LAST-MODIFIED:20261214T080230Z
+SEQUENCE:2
+SUMMARY:🏀 Galatasaray - Bahçeşehir Koleji
+CATEGORIES:Galatasaray,Basketbol,Türkiye Sigorta Basketbol Süper Ligi
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+STATUS:TENTATIVE
+TRANSP:TRANSPARENT
+LOCATION:Sinan Erdem Spor Salonu\, İstanbul
+DESCRIPTION:Basketbol · Türkiye Sigorta Basketbol Süper Ligi · 30. Haft
+ a\nMaç günü ve saati henüz kesinleşmedi\; takvimde tahmini bir günde
+  tüm gün etkinliği olarak görünür. Kesinleşince etkinlik otomatik g
+ üncellenir.\nKaynak: TBF (Türkiye Basketbol Federasyonu)
+END:VEVENT
+END:VCALENDAR
