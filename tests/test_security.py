@@ -322,8 +322,9 @@ def test_data_has_a_nightly_refresh_and_a_morning_backup():
     assert full == [minute, "21", "*", "*", "0"]  # Pazartesi 00:xx TSİ
     assert backup == [minute, "5", "*", "*", "*"]  # Her gün 08:xx TSİ
     update = next(step for step in workflow["jobs"]["build"]["steps"] if step["name"] == "Update calendars")
-    assert "!endsWith(github.event.schedule, ' 0') && 'recent'" in update["env"]["CALENDAR_SCOPE"]
-    assert '"$CALENDAR_SCOPE"' in update["run"]
+    assert update["env"]["WAIT_FOR_CURRENT_SNAPSHOT"] == "${{ github.event_name == 'schedule' && '1' || '' }}"
+    assert "refs/heads/calendar-snapshots" in update["run"]
+    assert "python -m scripts.use_calendar_snapshot" in update["run"]
 
 
 def test_runners_are_pinned_to_a_specific_image():

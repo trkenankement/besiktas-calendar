@@ -31,7 +31,10 @@ def apply(snapshot: Path, docs: Path, club: str, now: datetime, *, scheduled: bo
     manifest = json.loads((snapshot / "manifest.json").read_text(encoding="utf-8"))
     if manifest["schema"] != 1 or set(manifest["clubs"]) != set(CLUBS):
         raise ValueError("Merkezi takvim bildiriminin sürümü veya kulüp listesi geçersiz.")
-    stamp = datetime.fromisoformat(manifest["generated_at"]).astimezone(TURKEY_TZ)
+    stamp = datetime.fromisoformat(manifest["generated_at"])
+    if stamp.utcoffset() is None:
+        raise ValueError("Merkezi çıktı zamanının saat dilimi yok.")
+    stamp = stamp.astimezone(TURKEY_TZ)
     if scheduled:
         hour = 8 if now.hour >= 8 else 0
         earliest = now.replace(hour=hour, minute=0, second=0, microsecond=0)
