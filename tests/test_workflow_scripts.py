@@ -18,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = yaml.safe_load((ROOT / ".github" / "workflows" / "update-calendar.yml").read_text(encoding="utf-8"))
 CI = yaml.safe_load((ROOT / ".github" / "workflows" / "ci.yml").read_text(encoding="utf-8"))
+COLLECTOR_PATH = ROOT / ".github" / "workflows" / "compare-shared-calendars.yml"
 MASKED_VALUE = "dummy-" * 3  # uydurma değer; günlükte görünmemesi sınanır
 ENV = {"GITHUB_TOKEN": MASKED_VALUE, "OWNER": "octo", "OWNER_ID": "42", "GITHUB_REPOSITORY": "octo/repo", "GH_TOKEN": MASKED_VALUE}
 
@@ -157,28 +158,40 @@ def test_a_rejected_push_is_retried_after_rebasing(tmp_path):
 # --- "Fetch repository stats" ----------------------------------------------------------------------
 
 
+def shared_stats(tmp_path: Path) -> str:
+    if not COLLECTOR_PATH.is_file():
+        pytest.skip("repository statistics are collected by the Beşiktaş workflow")
+    for club in ("besiktas", "fenerbahce", "galatasaray"):
+        (tmp_path / "reference" / club / "docs").mkdir(parents=True)
+    workflow = yaml.safe_load(COLLECTOR_PATH.read_text(encoding="utf-8"))
+    return next(step["run"] for step in workflow["jobs"]["compare"]["steps"] if step["name"] == "Fetch repository stats")
+
+
 def test_stats_are_written_when_gh_succeeds(tmp_path):
-    (tmp_path / "docs").mkdir()
+    script = shared_stats(tmp_path)
     fake_gh = "gh() { echo '{\"stars\":3,\"watchers\":2}'; }\n"
 
-    result = run_bash(fake_gh + step_script("Fetch repository stats"), tmp_path, ENV)
+    result = run_bash(fake_gh + script, tmp_path, {**ENV, "RUNNER_TEMP": str(tmp_path)})
 
     assert result.returncode == 0, result.stderr
-    assert json.loads((tmp_path / "docs" / "stats.json").read_text(encoding="utf-8")) == {"stars": 3, "watchers": 2}
-    assert not (tmp_path / "stats.tmp").exists()
+    for path in (tmp_path / "reference").glob("*/docs/stats.json"):
+        assert json.loads(path.read_text(encoding="utf-8")) == {"stars": 3, "watchers": 2}
+    assert len(list((tmp_path / "reference").glob("*/docs/stats.json"))) == 3
+    assert not list((tmp_path / "reference").glob("*/docs/stats.json.tmp"))
 
 
 def test_previous_stats_survive_a_failing_gh_and_the_job_goes_on(tmp_path):
-    (tmp_path / "docs").mkdir()
+    script = shared_stats(tmp_path)
+    stats = tmp_path / "reference" / "besiktas" / "docs" / "stats.json"
     previous = '{"stars":1,"watchers":1}'
-    (tmp_path / "docs" / "stats.json").write_text(previous, encoding="utf-8")
+    stats.write_text(previous, encoding="utf-8")
     fake_gh = "gh() { echo 'yarım kalan çıktı'; return 1; }\n"
 
-    result = run_bash(fake_gh + step_script("Fetch repository stats"), tmp_path, ENV)
+    result = run_bash(fake_gh + script, tmp_path, {**ENV, "RUNNER_TEMP": str(tmp_path)})
 
     assert result.returncode == 0, result.stderr  # istatistik alınamaması takvim güncellemesini durdurmaz
-    assert (tmp_path / "docs" / "stats.json").read_text(encoding="utf-8") == previous
-    assert not (tmp_path / "stats.tmp").exists()
+    assert stats.read_text(encoding="utf-8") == previous
+    assert not list((tmp_path / "reference").glob("*/docs/stats.json.tmp"))
     assert "::warning::" in result.stdout
 
 

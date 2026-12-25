@@ -12,11 +12,6 @@ on:
     - cron: "7 5 * * *"
   workflow_dispatch:
     inputs:
-      scope:
-        description: Fikstür tarama kapsamı
-        type: choice
-        options: [full, recent]
-        default: full
       accept_shrink:
         description: Maç sayısındaki büyük düşüş gerçek (örn. kaynak maçları yeniden numaraladı); bu çalışmada yine de yayınla
         type: boolean
@@ -34,7 +29,7 @@ concurrency:
 # commit numarasını bulup buradaki numarayı ve yorumu değiştirin (Dependabot da haftalık önerir).
 #
 # Üç iş vardır:
-# - build: yalnızca okuma yetkisiyle paketleri kurar, testleri ve üretici kodu çalıştırır, sonucu denetler ve
+# - build: yalnızca okuma yetkisiyle paketleri kurar, testleri çalıştırır, ortak çıktıyı alıp denetler ve
 #   docs/ klasörünü bir yapıt (artifact) olarak bırakır.
 # - publish: yazma yetkisi yalnızca buradadır; hiçbir paket kurmaz ve proje kodu çalıştırmaz. Yapıtta
 #   yalnızca beklenen dosyaların değiştiğini ve bağış adresinin doğru olduğunu denetleyip commit atar.
@@ -43,7 +38,7 @@ jobs:
   build:
     # ubuntu-latest 19 Ekim 2026'da Ubuntu 26'ya geçecek; günlük iş doğrulanmış imajda kalsın.
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 70
     permissions:
       contents: read
 
@@ -73,26 +68,36 @@ jobs:
       - name: Run tests
         run: python -m pytest
 
-      # Sayfada gösterilen GitHub izleyici ve yıldız sayısı. Alınamazsa önceki docs/stats.json korunur.
-      # Belirteç (bu işte yalnızca okuma yetkili) yalnızca güvenilir `gh` komutuna verilir; proje kodu bu adımda çalışmaz.
-      - name: Fetch repository stats
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if gh api "repos/${GITHUB_REPOSITORY}" --jq '{stars: .stargazers_count, watchers: .subscribers_count}' > stats.tmp; then
-            mv stats.tmp docs/stats.json
-          else
-            echo "::warning::Depo istatistikleri alınamadı; önceki değerler korunuyor."
-            rm -f stats.tmp
-          fi
-
-      # Kaynaklardan biri hata verirse bu adım başarısız olur; böylece eksik veri yayınlanmaz
-      # ve bir önceki sağlam site yayında kalır.
+      # Yerel yayın her zaman kendi kulübünün doğrulanmış merkezi çıktısını kullanır.
+      # Yeni çıktı hazır değilse zamanlanmış iş sınırlı süre bekler; eski site yayında kalır.
       - name: Update calendars
         env:
-          CALENDAR_SCOPE: ${{ (github.event_name == 'schedule' && !endsWith(github.event.schedule, ' 0') && 'recent') || inputs.scope || 'full' }}
-          CLUB_CALENDAR_ACCEPT_SHRINK: ${{ inputs.accept_shrink && '1' || '' }}
-        run: python -m club_calendar --scope "$CALENDAR_SCOPE"
+          WAIT_FOR_CURRENT_SNAPSHOT: ${{ github.event_name == 'schedule' && '1' || '' }}
+        run: |
+          set -euo pipefail
+          snapshot="$RUNNER_TEMP/calendar-snapshot"
+          git init --quiet "$snapshot"
+          git -C "$snapshot" remote add origin https://github.com/trkenankement/besiktas-calendar.git
+          options=()
+          deadline=$SECONDS
+          if [ "$WAIT_FOR_CURRENT_SNAPSHOT" = 1 ]; then
+            options+=(--scheduled)
+            deadline=$((SECONDS + 3300))
+          fi
+          while :; do
+            if GIT_TERMINAL_PROMPT=0 git -C "$snapshot" fetch --quiet --depth 1 --no-tags origin refs/heads/calendar-snapshots; then
+              git -C "$snapshot" -c core.hooksPath=/dev/null reset --hard --quiet FETCH_HEAD
+              status=0
+              python -m scripts.use_calendar_snapshot "$snapshot" docs "${options[@]}" || status=$?
+              if [ "$status" -eq 0 ]; then exit 0; fi
+              if [ "$status" -ne 75 ]; then exit "$status"; fi
+            fi
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo '::error::Geçerli merkezi çıktı alınamadı; yayındaki takvimler korunuyor.'
+              exit 1
+            fi
+            sleep 60
+          done
 
       # Yayından önce son bir denetim: her ICS icalendar ile ve yapısal olarak geçerli mi (VCALENDAR, benzersiz
       # UID, CRLF, ≤75 oktet satır, DTSTART), tüm-maçlar akışı futbol ∪ basketbol mu, gelecekteki maç sayısı
