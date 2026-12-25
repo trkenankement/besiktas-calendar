@@ -71,9 +71,14 @@ jobs:
 
       - name: Compare shared engine with the canonical repository
         env:
+          REPOSITORY: ${{ github.repository }}
           CANONICAL_REPOSITORY: trkenankement/besiktas-calendar
         run: |
           set -euo pipefail
+          if [ "${REPOSITORY#*/}" = "${CANONICAL_REPOSITORY#*/}" ]; then
+            echo "$REPOSITORY ortak motorun kaynağı; karşılaştırma gerekmiyor."
+            exit 0
+          fi
           canonical="$RUNNER_TEMP/canonical"
           rm -rf "$canonical"
           GIT_TERMINAL_PROMPT=0 git clone --quiet --depth 1 "https://github.com/$CANONICAL_REPOSITORY" "$canonical"
