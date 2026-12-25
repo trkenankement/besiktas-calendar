@@ -8,10 +8,11 @@ import shutil
 from datetime import datetime
 from pathlib import Path
 
-from club_calendar.build import run
+from club_calendar.build import accept_shrink, run
 from club_calendar.club import CLUBS
 from club_calendar.http import SharedFetchSession, new_session
 from club_calendar.models import TURKEY_TZ
+from scripts.use_calendar_snapshot import checksum, feed_names, output_names
 from scripts.validate_calendars import FEED_KINDS, find_feeds, is_future, parse, validate
 
 
@@ -58,7 +59,7 @@ def collect(reference: Path, output: Path, *, recent: bool) -> int:
                 continue
             comparison = compare_feeds(before, candidate, now)
             clubs[key] = comparison
-            if any(feed["removed_upcoming"] for feed in comparison.values()):
+            if not accept_shrink() and any(feed["removed_upcoming"] for feed in comparison.values()):
                 problems.append(f"{key}: at least one upcoming event disappeared from the candidate")
         if not isinstance(session, SharedFetchSession):
             raise RuntimeError("Group collection requires a shared HTTP session")
@@ -73,7 +74,31 @@ def collect(reference: Path, output: Path, *, recent: bool) -> int:
     summary = json.dumps(report, ensure_ascii=False, indent=2)
     (output / "comparison.json").write_text(summary + "\n", encoding="utf-8")
     print(summary)
-    return int(bool(problems))
+    if problems:
+        return 1
+    prepare_snapshot(reference, output, report["generated_at"])
+    return 0
+
+
+def prepare_snapshot(reference: Path, output: Path, generated_at: str) -> None:
+    snapshot = output / "snapshot"
+    clubs = {}
+    for key in CLUBS:
+        destination = snapshot / key
+        destination.mkdir(parents=True)
+        previous = reference / key / "docs"
+        source = output / key
+        files = {}
+        for name in output_names(key):
+            data = (source / name).read_bytes()
+            files[name] = checksum(data)
+            (destination / name).write_bytes(data)
+        clubs[key] = {
+            "previous": {name: checksum((previous / name).read_bytes()) for name in feed_names(key)},
+            "output": files,
+        }
+    manifest = {"schema": 1, "generated_at": generated_at, "clubs": clubs}
+    (snapshot / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> int:

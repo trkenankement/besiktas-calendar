@@ -249,7 +249,10 @@ def test_checkout_does_not_persist_the_token():
 
 def test_token_is_given_only_to_the_trusted_gh_and_git_steps():
     """Proje kodunu ve paket kurulumunu çalıştıran adımlar belirteci hiç görmez; CI belirteci hiç kullanmaz."""
-    trusted = {WORKFLOW.name: {"Fetch repository stats", "Commit changes"}}
+    trusted = {
+        WORKFLOW.name: {"Fetch repository stats", "Commit changes"},
+        GROUP_PREVIEW.name: {"Fetch repository stats", "Publish shared snapshot"},
+    }
     for path in ALL_WORKFLOWS:
         for step in _steps(_load(path)):
             has_token = "github.token" in str(step.get("env", {})) or "GITHUB_TOKEN" in str(step.get("with", {}))
@@ -280,6 +283,12 @@ def test_ci_is_read_only():
         workflow = _load(path)
         assert workflow["permissions"] == {"contents": "read"}
         for name, job in workflow["jobs"].items():
+            if path == GROUP_PREVIEW and name == "publish-snapshot":
+                assert job["permissions"] == {"contents": "write"}
+                assert job["needs"] == "compare"
+                assert job["if"] == "github.event_name != 'pull_request' && github.ref == 'refs/heads/main'"
+                assert not re.search(r"\b(python|pip|pytest|club-calendar)\b", job["steps"][-1]["run"])
+                continue
             assert job.get("permissions", {"contents": "read"}) == {"contents": "read"}, name
             assert "environment" not in job, name
 
@@ -288,7 +297,7 @@ def test_workflow_avoids_dangerous_triggers_and_secrets():
     assert set(_triggers(_workflow())) == {"push", "schedule", "workflow_dispatch"}
     assert set(_triggers(_ci())) == {"pull_request", "push"}  # pull_request_target / workflow_run yok
     if IS_CANONICAL:
-        assert set(_triggers(_load(GROUP_PREVIEW))) == {"pull_request", "workflow_dispatch"}
+        assert set(_triggers(_load(GROUP_PREVIEW))) == {"pull_request", "schedule", "workflow_dispatch"}
     for path in ALL_WORKFLOWS:
         text = path.read_text(encoding="utf-8")
         assert "secrets." not in text and "secrets: inherit" not in text, path.name
