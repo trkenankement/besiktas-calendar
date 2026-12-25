@@ -1,0 +1,63 @@
+name: Compare shared calendars
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/compare-shared-calendars.yml
+      - tools/collect_calendar_group.py
+      - src/club_calendar/**
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Fikstür tarama kapsamı
+        type: choice
+        options: [recent, full]
+        default: recent
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt
+
+      - name: Install
+        run: |
+          python -m pip install --require-hashes -r requirements-lock.txt
+          python -m pip install --no-deps --no-build-isolation -e .
+
+      - name: Fetch published baselines
+        run: |
+          for club in besiktas fenerbahce galatasaray; do
+            git clone --quiet --depth 1 --branch main \
+              "https://github.com/trkenankement/$club-calendar.git" "$RUNNER_TEMP/reference/$club"
+            git -C "$RUNNER_TEMP/reference/$club" log -1 --format="$club %H"
+          done
+
+      - name: Collect and compare all three clubs without publishing
+        env:
+          SCOPE: ${{ inputs.scope || 'recent' }}
+        run: |
+          python -m tools.collect_calendar_group "$RUNNER_TEMP/reference" "$RUNNER_TEMP/candidate" --scope "$SCOPE"
+
+      - name: Upload comparison report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: calendar-comparison
+          path: ${{ runner.temp }}/candidate/comparison.json
+          if-no-files-found: warn
+          retention-days: 3
